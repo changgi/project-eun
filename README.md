@@ -1,36 +1,105 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 은평구시설관리공단 기관변천사
 
-## Getting Started
+주차장·체육시설·공공시설을 관리하던 은평구시설관리공단이 구청사·보건소·하천·공원·박물관까지 맡게 되기까지, **20년의 기관변천사를 스크롤 서사와 타임라인으로 읽는 인터랙티브 웹사이트**입니다. Next.js 16 App Router 위에 GSAP ScrollTrigger와 Framer Motion을 얹었고, 모든 문구·연혁은 정적 데이터 한 곳(`src/data/content.ts`)에서 관리합니다.
 
-First, run the development server:
+| 구분 | 주소 |
+|---|---|
+| 🌐 **라이브 사이트 (Vercel)** | <https://project-eun.vercel.app> |
+| 📚 **쇼케이스 · 문서 (GitHub Pages)** | <https://changgi.github.io/project-eun/> |
+| 🧭 프로젝트 문서 | [docs/PROJECT.md](docs/PROJECT.md) |
+| 🛠 기술 문서 | [docs/TECHNICAL.md](docs/TECHNICAL.md) |
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+![첫 화면](docs/assets/hero.jpg)
+
+> GitHub Pages 쇼케이스(`docs/index.html`)에는 **단계별 연혁 타임라인 프리뷰**(24건 · 5단계, 연도 축에서 항목으로 바로 이동)와 실제 화면 캡처가 있습니다.
+
+---
+
+## 무엇을 담았나
+
+| 섹션 | 내용 |
+|---|---|
+| Hero | 설립 이후 20년 · 역대 이사장 8대 · 주차면 1,271면 · 체육시설 6개 |
+| 기관 개요 | 설립 근거(2005.8.10 조례) · 법인 설립(2006.8.22) · 소재 · 홈페이지 |
+| 연혁 | 2005~2025, **24건을 5단계**(설립 · 확장 · 인증 · 고도화 · 현재)로 구분 |
+| 갤러리 | 체육센터·수영장·축구장·암벽장 등 시설 사진 10장 |
+| 역대 이사장 | 초대 임상묵 ~ 제8대 정희석(현직) |
+| 사업현황 | 주차 · 체육 · 시설관리 3개 영역 |
+| 특징 | 관리 범위 확대 · 조직 내부화 · 인증 체계 · 사회서비스 진입 |
+
+---
+
+## 프로젝트 구조
+
+```
+project-eun/
+├── src/
+│   ├── app/
+│   │   ├── layout.tsx          # 메타데이터 · 폰트(Pretendard, Noto Serif KR)
+│   │   ├── page.tsx            # ClientApp 렌더
+│   │   └── globals.css         # 디자인 토큰(warm neutral) · 모션 키프레임
+│   ├── components/
+│   │   ├── ClientApp.tsx       # 섹션 조립
+│   │   ├── layout/             # Navigation · Footer · ScrollProgress
+│   │   ├── sections/           # Hero · Overview · Timeline · Gallery · Leaders · Business · Video · Features
+│   │   └── ui/                 # CountUp · ParallaxImage · SplitTextReveal · MagneticButton · Card3D · ParticleCanvas …
+│   ├── data/
+│   │   ├── content.ts          # 모든 문구·연혁·인사·사업 데이터
+│   │   └── images.ts           # 시설 이미지 URL
+│   ├── hooks/                  # useInView · useMagneticEffect · useScrollDirection
+│   └── lib/                    # gsap 등록 · 유틸
+├── docs/                       # GitHub Pages 쇼케이스 + 문서
+└── .github/workflows/          # deploy-prebuilt.yml (Vercel prebuilt 배포)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 실행
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm install
+npm run dev        # http://localhost:3000
+npm run build      # 프로덕션 빌드
+npm run lint
+```
 
-## Learn More
+Node 20 이상을 권장합니다. 환경변수는 필요하지 않습니다(완전 정적 데이터).
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 콘텐츠 수정
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+연혁·문구·인사 정보는 전부 `src/data/content.ts`에 있습니다.
 
-## Deploy on Vercel
+```ts
+// 연혁 한 건 추가
+{ phase: 5, date: "2026. 3. 1", title: "새 사업 개시",
+  desc: "설명 한 줄", highlight: true },
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+// 단계 라벨
+{ id: 5, label: "5단계 현재 (2018~)" }
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `highlight: true`는 타임라인에서 강조점(진한 점)으로 표시됩니다.
+- 사진은 `src/data/images.ts`의 URL을 바꾸면 됩니다. 현재는 공단 공개 이미지(efmc.or.kr)를 직접 참조합니다.
+- 색·타이포는 `src/app/globals.css`의 `@theme` 토큰에서 바꿉니다.
+
+---
+
+## 배포
+
+| 경로 | 설명 |
+|---|---|
+| Vercel | <https://project-eun.vercel.app> — `master` push 시 `.github/workflows/deploy-prebuilt.yml`이 GitHub Actions에서 빌드하고 `vercel deploy --prebuilt`로 업로드합니다(Vercel 빌드 CPU 미사용). |
+| GitHub Pages | `main` 브랜치 `/docs` 디렉터리를 그대로 게시합니다. 기본 개발 브랜치는 `master`이고, `main`은 Pages 게시용 미러입니다. 문서를 고친 뒤에는 `git push origin master:main`으로 반영합니다. |
+
+GitHub Actions에 필요한 secret은 `VERCEL_TOKEN` 하나입니다(`VERCEL_ORG_ID`·`VERCEL_PROJECT_ID`는 워크플로에 상수로 들어 있음).
+
+---
+
+## 출처와 기준
+
+- 연혁·인사·사업 정보: 은평구시설관리공단이 공개한 자료 (사이트 작성 기준일 **2026-04-08**)
+- 시설 사진: 은평구시설관리공단 공개 이미지
+- 공개 자료에 없는 항목은 비워 두었습니다 — 예: 제6대 이사장 재임 기간, 2019~2024년 연혁.
+- 이 저장소는 공단의 공식 사이트가 아니라, 공개 자료를 바탕으로 만든 **기관변천사 시각화 프로젝트**입니다.

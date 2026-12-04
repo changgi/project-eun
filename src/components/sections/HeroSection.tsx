@@ -35,7 +35,7 @@ export default function HeroSection() {
 
           {/* Title */}
           <h1
-            className="hero-anim heading-serif text-[clamp(2.8rem,7vw,5.5rem)] leading-[1.08] text-white mb-5"
+            className="hero-anim heading-serif text-[clamp(2.1rem,6.6vw,5.5rem)] leading-[1.08] text-white mb-5"
             style={{ animationDelay: '0.4s' }}
           >
             은평구시설관리공단

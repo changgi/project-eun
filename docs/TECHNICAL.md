@@ -1,0 +1,103 @@
+# 기술 문서 — project-eun
+
+## 1. 스택
+
+| 계층 | 사용 | 버전 |
+|---|---|---|
+| 프레임워크 | Next.js (App Router) | 16.2 |
+| UI | React · TypeScript | 19.2 · 5 |
+| 스타일 | Tailwind CSS | 4 (`@import "tailwindcss"` + `@theme`) |
+| 모션(A) | GSAP + ScrollTrigger | 3.14 |
+| 모션(B) | Framer Motion | 12 |
+| 폰트 | Pretendard Variable · Noto Serif KR | CDN |
+
+백엔드·데이터베이스가 없습니다. 모든 콘텐츠는 빌드 시점의 정적 데이터이며, Vercel이 정적 페이지로 제공합니다.
+
+## 2. 렌더링 구조
+
+```
+app/page.tsx
+└─ ClientApp (client)
+   ├─ Navigation        (고정 헤더 · 스크롤 방향 감지)
+   ├─ main
+   │  ├─ HeroSection      배경 이미지 + 카운트업 + 스태거 등장
+   │  ├─ OverviewSection  설립 근거 카드
+   │  ├─ TimelineSection  단계 탭 + 세로 타임라인
+   │  ├─ GallerySection   시설 사진 그리드
+   │  ├─ LeadersSection   역대 이사장
+   │  ├─ BusinessSection  사업 탭
+   │  ├─ VideoSection     영상 영역
+   │  └─ FeaturesSection  특징 4항목
+   └─ Footer
+```
+
+페이지 전체가 클라이언트 컴포넌트로 묶여 있는 이유는 GSAP ScrollTrigger가 DOM 측정과 스크롤 이벤트를 필요로 하기 때문입니다. 콘텐츠가 정적이고 양이 적어, 서버 렌더링 이점보다 모션 일관성을 택했습니다.
+
+## 3. 모션 설계
+
+두 라이브러리를 역할로 나눕니다.
+
+- **GSAP + ScrollTrigger** — 스크롤 위치에 종속된 등장. 섹션 헤더 스태거, 타임라인 항목의 좌측 슬라이드 인, 패럴랙스 이미지.
+- **Framer Motion** — 상태 전환과 제스처. 단계 탭 전환 시 `AnimatePresence`로 목록 교체, 버튼·카드의 hover/tap.
+
+```tsx
+// TimelineSection — 단계가 바뀔 때마다 항목을 다시 등장시킨다
+useLayoutEffect(() => {
+  const ctx = gsap.context(() => {
+    gsap.from(items, { x: -30, opacity: 0, duration: .5, stagger: .08, ease: 'power3.out',
+      scrollTrigger: { trigger: timelineRef.current, start: 'top 80%' } });
+  }, timelineRef);
+  return () => ctx.revert();   // 정리하지 않으면 탭 전환마다 트리거가 누적된다
+}, [activePhase]);
+```
+
+`gsap.context()`와 `ctx.revert()`는 필수입니다. 컴포넌트가 다시 렌더될 때 이전 트리거가 남아 있으면, 항목이 사라진 뒤에도 애니메이션이 실행되어 화면이 비는 현상이 생깁니다.
+
+## 4. 디자인 토큰
+
+`src/app/globals.css`의 `@theme`에 정의합니다.
+
+```css
+--color-warm-50: #faf9f7;   /* 배경 */
+--color-warm-200: #e8e5e1;  /* 보더 */
+--color-brand: #222222;     /* 본문·제목 */
+--color-brand-muted: #999999;
+--font-sans: 'Pretendard Variable', system-ui, …;
+--font-serif: 'Noto Serif KR', Georgia, serif;
+```
+
+제목은 세리프(`heading-serif`), 본문은 산세리프입니다. 색은 무채색 계열만 쓰고, 강조는 굵기와 여백으로 만듭니다.
+
+## 5. 성능
+
+- 이미지는 `next/image` 대신 `<img>` + `loading` 속성을 사용합니다(외부 도메인 이미지 최적화 회피). 첫 화면 이미지만 `loading="eager"`.
+- 폰트는 CDN 스타일시트 두 개로 제한하고, `display=swap`으로 텍스트 지연을 막습니다.
+- 스크롤 리스너는 `useScrollDirection` 훅에서 `passive`로 등록하고, 상태 변경은 방향이 바뀔 때만 합니다.
+- 파티클·캔버스 계열 컴포넌트는 뷰포트에 들어올 때만 초기화합니다.
+
+## 6. 접근성
+
+- 모든 섹션은 시맨틱 태그(`section`, `ol`, `figure`)로 구성했습니다.
+- 모션은 `prefers-reduced-motion`에서 끌 수 있어야 합니다. GSAP 호출을 조건부로 감싸는 것이 다음 과제입니다(현재 일부만 적용).
+- 탭 UI는 `aria-selected`·키보드 이동을 지원하지 않습니다. 접근성 보강 시 `role="tablist"`로 바꾸는 것이 우선입니다.
+
+## 7. 배포
+
+```
+push (master)
+  └─ GitHub Actions: deploy-prebuilt.yml
+       ├─ vercel pull --environment=production
+       ├─ vercel build --prod          (빌드 = Actions, Vercel 빌드 머신 미사용)
+       ├─ vercel deploy --prebuilt --prod
+       └─ 운영 도메인 HTTP 200 확인
+```
+
+Vercel 프로젝트의 Ignored Build Step을 “Don’t build anything”으로 두면 Git push 시 Vercel이 중복 빌드하지 않습니다.
+
+GitHub Pages는 별도 경로입니다. `main` 브랜치의 `/docs`를 그대로 게시하며, `docs/index.html`은 빌드 도구 없이 열리는 단일 HTML입니다.
+
+## 8. 알려진 개선 지점
+
+1. `package.json`의 이름이 `efmc-temp`로 남아 있습니다. 배포에는 영향이 없지만 저장소 이름과 맞추는 편이 좋습니다.
+2. 사이트의 타임라인은 한 번에 한 단계(5건)만 보여 줍니다. 전체 24건을 훑는 보기(누적 타임라인)를 추가하면 변천의 밀도를 더 잘 보여 줄 수 있습니다. — 쇼케이스 페이지의 타임라인 프리뷰가 이 방식의 예시입니다.
+3. 외부 이미지(efmc.or.kr) 의존. 저장소 내부로 옮기면 외부 변경에 영향받지 않습니다.
