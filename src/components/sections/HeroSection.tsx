@@ -58,7 +58,7 @@ export default function HeroSection() {
           />
 
           {/* Stats */}
-          <div className="flex flex-wrap justify-center gap-10 sm:gap-14">
+          <div className="grid grid-cols-2 gap-8 sm:flex sm:flex-wrap sm:justify-center sm:gap-14">
             {heroData.stats.map((stat, i) => (
               <div
                 key={i}
