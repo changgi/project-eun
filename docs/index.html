@@ -70,6 +70,7 @@
   .hero-in{position:relative;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:52px;align-items:center;padding-bottom:56px}
   .hero h1{font-family:var(--serif);font-size:clamp(30px,3.6vw,46px);line-height:1.32;letter-spacing:-.035em;color:var(--ink);font-weight:600;margin-top:14px}
   .hero h1 span{color:var(--soft);display:block}
+  .hero h1 .h1-a{color:var(--ink)}
   .hero .lead{margin-top:18px;font-size:15px;line-height:1.9;color:var(--muted);max-width:26em}
   .hero .actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:26px}
   .hero .meta{margin-top:24px;display:flex;flex-wrap:wrap;gap:6px}
@@ -145,8 +146,22 @@
   .ev .c b{display:block;font-size:14.5px;color:var(--ink);font-weight:600;letter-spacing:-.015em;line-height:1.5}
   .ev .c span{display:block;font-size:13px;color:var(--muted);line-height:1.7;margin-top:2px}
   .ev .ph{font-family:var(--mono);font-size:10px;color:var(--soft);border:1px solid var(--line);border-radius:3px;padding:0 5px;margin-right:7px;vertical-align:1px}
-  .ev.focus{background:var(--copper-t);box-shadow:0 0 0 1px #e8d7c9 inset}
+      .ev.focus{background:var(--copper-t);box-shadow:0 0 0 1px #e8d7c9 inset}
   .ev.focus .c b{color:var(--copper-d)}
+  .ev.sel-a{box-shadow:inset 2px 0 0 var(--copper)}
+  .ev.sel-b{box-shadow:inset 2px 0 0 var(--ink)}
+  .ev{padding-right:38px}
+  .ev .cmp-btn{position:absolute;right:0;top:12px;min-width:26px;height:26px;padding:0 7px;border:1px solid var(--line2);border-radius:999px;
+    background:#fff;color:var(--soft);font-family:var(--mono);font-size:10.5px;line-height:1;display:inline-flex;align-items:center;justify-content:center;transition:.16s}
+  .ev .cmp-btn:hover{border-color:var(--ink);color:var(--ink);background:var(--paper2)}
+  .ev .cmp-btn:focus-visible{outline:2px solid var(--copper);outline-offset:2px}
+  .ev.sel-a .cmp-btn{background:var(--copper);border-color:var(--copper);color:#fff}
+  .ev.sel-b .cmp-btn{background:var(--ink);border-color:var(--ink);color:#faf9f7}
+  @media (max-width:700px){
+    .ev{padding-right:34px}
+    .ev .cmp-btn{top:10px;height:24px;min-width:24px;padding:0 6px}
+  }
+  .tl-cmp.flash{box-shadow:0 0 0 2px var(--copper) inset;transition:box-shadow .3s}
   @media (max-width:700px){
     .events::before{left:9px}
     .ev{grid-template-columns:minmax(0,1fr);gap:2px;padding:12px 0 12px 26px}
@@ -346,22 +361,115 @@
   .reveal{opacity:0;transform:translateY(10px);transition:opacity .6s ease,transform .6s ease}
   .reveal.in{opacity:1;transform:none}
   @media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important} .reveal{opacity:1;transform:none} html{scroll-behavior:auto} }
+
+  /* language toggle */
+  .lang{display:inline-flex;align-items:center;border:1px solid var(--line2);border-radius:999px;background:#fff;padding:2px;flex:none}
+  .lang button{border-radius:999px;padding:4px 9px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;color:var(--muted);line-height:1.4;transition:.16s}
+  .lang button:hover{color:var(--ink)}
+  .lang button.on{background:var(--ink);color:#faf9f7}
+  .lang button:focus-visible{outline:2px solid var(--copper);outline-offset:2px}
+  @media (max-width:760px){
+    .head-cta{display:none}
+    .lang{margin-left:auto}
+  }
+
+  /* two-period comparison */
+  .tl-cmp{border:1px solid var(--line);background:#fff;margin:0 0 14px;scroll-margin-top:92px}
+  .cmp-head{padding:14px 16px 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 12px}
+  .cmp-title{display:flex;align-items:baseline;gap:8px;font-size:12.5px;font-weight:600;color:var(--ink);letter-spacing:-.01em}
+  .cmp-title .k{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:var(--copper);font-weight:500;text-transform:uppercase}
+  .cmp-note{margin-left:auto;font-family:var(--mono);font-size:9.5px;color:var(--soft);letter-spacing:0;line-height:1.5}
+  .cmp-body{padding:0 16px 14px}
+  .cmp-pick{display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr);gap:8px;align-items:end;margin:12px 0 0;padding:11px 0 0;border-top:1px solid var(--line)}
+  .cmp-field{display:block;min-width:0}
+  .cmp-field .fl{display:flex;align-items:center;gap:6px;font-family:var(--mono);font-size:9.5px;letter-spacing:.13em;color:var(--soft);text-transform:uppercase;margin-bottom:5px}
+  .cmp-field .tag{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;font-family:var(--mono);font-size:9.5px;letter-spacing:0;color:#fff;text-transform:none}
+  .cmp-field[data-side="a"] .tag{background:var(--copper)}
+  .cmp-field[data-side="b"] .tag{background:var(--ink)}
+  .cmp-field select{width:100%;max-width:100%;border:1px solid var(--line2);background-color:var(--paper);border-radius:3px;
+    padding:8px 26px 8px 9px;font:inherit;font-size:12px;color:var(--ink);letter-spacing:-.01em;line-height:1.5;
+    -webkit-appearance:none;appearance:none;text-overflow:ellipsis;
+    background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='6' viewBox='0 0 9 6'%3E%3Cpath d='M1 1l3.5 3.5L8 1' fill='none' stroke='%2378716c' stroke-width='1.3'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 9px center}
+  .cmp-field select:focus-visible{outline:2px solid var(--copper);outline-offset:1px}
+  .cmp-swap{align-self:end;width:34px;height:34px;border:1px solid var(--line2);border-radius:50%;background:#fff;color:var(--muted);
+    display:inline-flex;align-items:center;justify-content:center;font-size:13px;transition:.16s}
+  .cmp-swap:hover{border-color:var(--ink);color:var(--ink)}
+  .cmp-presets{display:flex;flex-wrap:wrap;gap:5px;margin:9px 0 0}
+  .cmp-presets button{border:1px solid var(--line2);border-radius:999px;padding:3px 10px;font-size:11px;color:var(--muted);background:var(--paper);transition:.16s;white-space:nowrap}
+  .cmp-presets button:hover{border-color:var(--ink);color:var(--ink);background:#fff}
+  .cmp-presets button.on{border-color:var(--copper);color:var(--copper-d);background:var(--copper-t)}
+  .cmp-grid{border-top:1px solid var(--line2);margin-top:13px}
+  .cg-row{display:grid;grid-template-columns:96px minmax(0,1fr) minmax(0,1fr);border-bottom:1px solid var(--line)}
+  html[lang="en"] .cg-row{grid-template-columns:104px minmax(0,1fr) minmax(0,1fr)}
+  html[lang="en"] .cg-lab{font-size:8.5px;letter-spacing:.08em}
+  .cg-row:last-child{border-bottom:0}
+  .cg-lab{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:var(--copper);text-transform:uppercase;padding:12px 10px 11px 0;border-right:1px solid var(--line);line-height:1.5}
+  .cg-lab .sub{display:block;font-size:8.5px;letter-spacing:.04em;color:var(--soft);margin-top:2px;text-transform:none}
+  .cg-cell{padding:11px 12px 12px 14px;border-right:1px solid var(--line);min-width:0;font-size:12.5px;line-height:1.72;color:var(--body)}
+  .cg-row > *:last-child{border-right:0}
+  .cg-cell p + p{margin-top:6px}
+  .cg-cell .side-tag{display:none;font-family:var(--mono);font-size:9px;letter-spacing:0;color:#fff;border-radius:3px;padding:1px 5px;margin-right:5px;vertical-align:1px}
+  .cg-cell[data-side="a"] .side-tag{background:var(--copper)}
+  .cg-cell[data-side="b"] .side-tag{background:var(--ink)}
+  .cg-top .cg-cell{padding-top:12px;padding-bottom:13px}
+  .cg-top .cg-lab{border-right:1px solid var(--line)}
+  .cc-tag{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;border-radius:50%;font-family:var(--mono);font-size:9.5px;color:#fff;vertical-align:2px;margin-right:6px}
+  .cg-cell[data-side="a"] .cc-tag{background:var(--copper)}
+  .cg-cell[data-side="b"] .cc-tag{background:var(--ink)}
+  .cc-date{font-family:var(--serif);font-size:17px;font-weight:600;color:var(--ink);letter-spacing:-.02em;line-height:1.35;display:inline}
+  .cc-meta{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+  .cc-meta span{font-family:var(--mono);font-size:9.5px;color:var(--muted);border:1px solid var(--line2);border-radius:999px;padding:1px 7px;background:var(--paper)}
+  .cc-meta .mj{color:var(--copper-d);border-color:#e3cdbc;background:var(--copper-t)}
+  .cc-title{font-size:12px;color:var(--body);line-height:1.6;margin-top:6px}
+  .cg-cell .em{color:var(--ink);font-weight:600}
+  .cmp-foot{font-size:10.5px;color:var(--soft);line-height:1.65;padding:9px 16px 11px;border-top:1px solid var(--line)}
+  .cmp-status{margin:10px 0 0;font-family:var(--mono);font-size:10px;color:var(--soft);letter-spacing:0;line-height:1.6;min-height:1.6em}
+  .cmp-status b{color:var(--muted);font-weight:600}
+  .cmp-empty{padding:22px 4px;text-align:center;font-size:12.5px;color:var(--muted)}
+  @media (max-width:760px){
+    .cmp-head{padding:13px 12px 0}
+    .cmp-note{margin-left:0;flex-basis:100%}
+    .cmp-body{padding:0 12px 12px}
+    .cmp-pick{grid-template-columns:minmax(0,1fr);gap:7px}
+    .cmp-swap{justify-self:start;width:auto;height:auto;border-radius:999px;padding:4px 12px;font-size:11px;gap:5px}
+    .cg-row{grid-template-columns:minmax(0,1fr)}
+    html[lang="en"] .cg-row{grid-template-columns:minmax(0,1fr)}
+    .cg-top .cg-lab{display:none}
+    .cmp-field[data-side="a"]{order:1}
+    .cmp-field[data-side="b"]{order:2}
+    .cmp-swap{order:3;margin-top:2px}
+    .cg-lab{grid-column:1 / -1;border-right:0;border-bottom:1px solid var(--line);padding:9px 0 6px;border-top:1px solid var(--line)}
+    html[lang="en"] .cg-lab{font-size:9px}
+    .cg-row:first-child .cg-lab{border-top:0}
+    .cg-cell{border-right:0;padding:8px 0 10px}
+    .cg-cell + .cg-cell{border-top:1px dashed var(--line)}
+    .cg-cell .side-tag{display:inline-block}
+    .cg-top .cg-cell{padding-top:10px}
+    .cc-date{font-size:15.5px}
+    .cmp-foot{padding:8px 12px 10px}
+  }
 </style>
 </head>
 <body>
-<a class="skip" href="#main">본문으로 건너뛰기</a>
+<a class="skip" href="#main" data-en="Skip to content">본문으로 건너뛰기</a>
 
 <header class="top">
   <div class="top-in">
-    <a class="brand" href="#top"><b>은평구시설관리공단 기관변천사</b><span>2005 — 2025</span></a>
-    <nav class="main" aria-label="주요 섹션">
-      <a href="#project">프로젝트</a>
-      <a href="#timeline">연혁</a>
-      <a href="#preview">미리보기</a>
-      <a href="#org">기관</a>
-      <a href="#tech">기술</a>
+    <a class="brand" href="#top"><b data-en="Eunpyeong Facilities History">은평구시설관리공단 기관변천사</b><span>2005 — 2025</span></a>
+    <nav class="main" aria-label="주요 섹션" data-en-aria="Main sections">
+      <a href="#project" data-en="Project">프로젝트</a>
+      <a href="#timeline" data-en="Timeline">연혁</a>
+      <a href="#compare" data-en="Compare">비교</a>
+      <a href="#preview" data-en="Preview">미리보기</a>
+      <a href="#org" data-en="Agency">기관</a>
+      <a href="#tech" data-en="Tech">기술</a>
     </nav>
-    <div class="head-cta"><a class="cta" href="https://project-eun.vercel.app" target="_blank" rel="noopener">라이브 사이트 ↗</a></div>
+    <div class="lang" role="group" aria-label="언어 선택" data-en-aria="Language">
+      <button type="button" class="lg on" data-setlang="ko" aria-pressed="true">KO</button>
+      <button type="button" class="lg" data-setlang="en" aria-pressed="false">EN</button>
+    </div>
+    <div class="head-cta"><a class="cta" href="https://project-eun.vercel.app" target="_blank" rel="noopener"><span data-en="Live site ↗">라이브 사이트 ↗</span></a></div>
   </div>
 </header>
 
@@ -369,12 +477,12 @@
 <div class="hero" id="top">
   <div class="wrap hero-in">
     <div>
-      <p class="eyebrow">Archive · 은평구시설관리공단</p>
-      <h1>은평구시설관리공단<span>기관변천사</span></h1>
-      <p class="lead">주차장과 체육시설을 관리하던 공단이 구청사·보건소·하천·공원·박물관까지 맡게 되기까지. 24건의 연혁과 5단계 변화를 스크롤 서사로 읽는 인터랙티브 웹사이트입니다.</p>
+      <p class="eyebrow"><span data-en="Archive · Eunpyeong-gu Facilities">Archive · 은평구시설관리공단</span></p>
+      <h1><span class="h1-a" data-en="Eunpyeong-gu Facilities">은평구시설관리공단</span><span data-en="A 20-year institutional history">기관변천사</span></h1>
+      <p class="lead" data-en="From car parks and sports centres to the district office, health centre, streams, parks and a museum. Twenty-four records and five phases, read as a scrolling narrative in an interactive site.">주차장과 체육시설을 관리하던 공단이 구청사·보건소·하천·공원·박물관까지 맡게 되기까지. 24건의 연혁과 5단계 변화를 스크롤 서사로 읽는 인터랙티브 웹사이트입니다.</p>
       <div class="actions">
-        <a class="cta" href="https://project-eun.vercel.app" target="_blank" rel="noopener">사이트 열기 ↗</a>
-        <a class="cta ghost" href="https://github.com/changgi/project-eun" target="_blank" rel="noopener">소스 보기</a>
+        <a class="cta" href="https://project-eun.vercel.app" target="_blank" rel="noopener"><span data-en="Open the site ↗">사이트 열기 ↗</span></a>
+        <a class="cta ghost" href="https://github.com/changgi/project-eun" target="_blank" rel="noopener"><span data-en="View source">소스 보기</span></a>
       </div>
       <div class="meta"><span>Next.js 16</span><span>GSAP 3</span><span>Framer Motion</span><span>Tailwind 4</span></div>
     </div>
@@ -386,10 +494,10 @@
   </div>
   <div class="wrap">
     <div class="stats" aria-label="기관 요약">
-      <div class="stat"><p class="num"><b data-count="20">20</b><small>년</small></p><span>설립 이후</span></div>
-      <div class="stat"><p class="num"><b data-count="8">8</b><small>대</small></p><span>역대 이사장</span></div>
-      <div class="stat"><p class="num"><b data-count="1271">1,271</b><small>면</small></p><span>주차면수</span></div>
-      <div class="stat"><p class="num"><b data-count="6">6</b><small>개</small></p><span>체육시설</span></div>
+      <div class="stat"><p class="num"><b data-count="20">20</b><small data-en="yrs">년</small></p><span data-en="Since founding">설립 이후</span></div>
+      <div class="stat"><p class="num"><b data-count="8">8</b><small data-en="chairs">대</small></p><span data-en="Chairs to date">역대 이사장</span></div>
+      <div class="stat"><p class="num"><b data-count="1271">1,271</b><small data-en="spaces">면</small></p><span data-en="Parking spaces">주차면수</span></div>
+      <div class="stat"><p class="num"><b data-count="6">6</b><small data-en="sites">개</small></p><span data-en="Sports facilities">체육시설</span></div>
     </div>
   </div>
 </div>
@@ -398,31 +506,31 @@
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <p class="sec-no">01 / 프로젝트</p>
-        <h2>숫자와 날짜를, 읽히는 서사로</h2>
-        <p>연혁은 보통 표로 정리됩니다. 이 사이트는 같은 데이터를 스크롤·타임라인·갤러리로 다시 배열해, “무엇이 언제 시작되었고 조직이 어떻게 넓어졌는지”를 한 번에 읽히게 합니다.</p>
+        <p class="sec-no" data-en="01 / Project">01 / 프로젝트</p>
+        <h2 data-en="Numbers and dates, turned into a readable narrative">숫자와 날짜를, 읽히는 서사로</h2>
+        <p data-en="A history is usually a table. Here the same data is rearranged into scroll, timeline and gallery, so what began when — and how the organisation widened — reads at once.">연혁은 보통 표로 정리됩니다. 이 사이트는 같은 데이터를 스크롤·타임라인·갤러리로 다시 배열해, “무엇이 언제 시작되었고 조직이 어떻게 넓어졌는지”를 한 번에 읽히게 합니다.</p>
       </div>
     </div>
     <div class="three">
       <div class="col">
-        <p class="k">한눈에</p>
+        <p class="k" data-en="At a glance">한눈에</p>
         <h3>2005 — 2025</h3>
-        <p>「은평구시설관리공단 설치 및 운영에 관한 조례」 제정(2005.8.10)부터 제8대 이사장 취임(2025.10.1)까지, 공개 자료로 확인되는 24건의 연혁을 5단계로 묶었습니다.</p>
+        <p data-en="From the founding ordinance (10 Aug 2005) to the eighth chair taking office (1 Oct 2025): twenty-four records confirmed in public sources, grouped into five phases.">「은평구시설관리공단 설치 및 운영에 관한 조례」 제정(2005.8.10)부터 제8대 이사장 취임(2025.10.1)까지, 공개 자료로 확인되는 24건의 연혁을 5단계로 묶었습니다.</p>
       </div>
       <div class="col">
-        <p class="k">무엇을 담았나</p>
-        <h3>조직 · 사업 · 사람</h3>
+        <p class="k" data-en="What it holds">무엇을 담았나</p>
+        <h3 data-en="Organisation · services · people">조직 · 사업 · 사람</h3>
         <ul>
-          <li>5단계 연혁 타임라인 (설립 · 확장 · 인증 · 고도화 · 현재)</li>
-          <li>주차 · 체육 · 시설관리 3개 사업 영역</li>
-          <li>역대 이사장 7인 기록</li>
-          <li>시설 사진 갤러리</li>
+          <li data-en="A five-phase timeline (founding, expansion, certification, refinement, present)">5단계 연혁 타임라인 (설립 · 확장 · 인증 · 고도화 · 현재)</li>
+          <li data-en="Three service areas: parking, sport, facility management">주차 · 체육 · 시설관리 3개 사업 영역</li>
+          <li data-en="Seven chairs to date">역대 이사장 7인 기록</li>
+          <li data-en="A gallery of facility photographs">시설 사진 갤러리</li>
         </ul>
       </div>
       <div class="col">
-        <p class="k">어떻게 만들었나</p>
-        <h3>정적 데이터 + 모션</h3>
-        <p>모든 문구와 연혁은 <span class="mono">src/data/content.ts</span> 한 곳에 모으고, 화면은 GSAP·Framer Motion으로 스크롤 위치에 반응합니다. 내용을 고치면 코드 수정 없이 데이터만 바꾸면 됩니다.</p>
+        <p class="k" data-en="How it was built">어떻게 만들었나</p>
+        <h3 data-en="Static data, with motion">정적 데이터 + 모션</h3>
+        <p data-en-html="Every sentence and record sits in one place, <span class='mono'>src/data/content.ts</span>, and the page answers your scroll with GSAP and Framer Motion. Change the data and the site follows, with no code edits.">모든 문구와 연혁은 <span class="mono">src/data/content.ts</span> 한 곳에 모으고, 화면은 GSAP·Framer Motion으로 스크롤 위치에 반응합니다. 내용을 고치면 코드 수정 없이 데이터만 바꾸면 됩니다.</p>
       </div>
     </div>
   </div>
@@ -432,21 +540,21 @@
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <p class="sec-no">02 / 연혁 타임라인</p>
-        <h2>24건을 찾고, 걸러 보고, 내려받습니다</h2>
-        <p>아래 축의 점은 연혁 한 건입니다. 키워드로 찾거나 연대·단계로 좁힌 뒤, 지금 보이는 목록을 엑셀에서 바로 열리는 CSV로, 또는 문서번호와 요약표를 갖춘 Word 조사 보고서(.doc)로 내려받을 수 있습니다.</p>
+        <p class="sec-no" data-en="02 / Timeline">02 / 연혁 타임라인</p>
+        <h2 data-en="Find, filter and export twenty-four records">24건을 찾고, 걸러 보고, 내려받습니다</h2>
+        <p data-en="Each dot on the axis below is one record. Search by keyword or narrow the list by era and phase, then export what you see as a CSV that opens cleanly in Excel, or as a Word research report (.doc) with a document number and summary tables.">아래 축의 점은 연혁 한 건입니다. 키워드로 찾거나 연대·단계로 좁힌 뒤, 지금 보이는 목록을 엑셀에서 바로 열리는 CSV로, 또는 문서번호와 요약표를 갖춘 Word 조사 보고서(.doc)로 내려받을 수 있습니다.</p>
       </div>
       <p class="mono" id="tlCount" style="font-size:11px;color:var(--soft)">24건 · 5단계</p>
     </div>
 
-    <div class="tl-dist" id="tlDist" aria-label="연대별 연혁 분포">
+    <div class="tl-dist" id="tlDist" aria-label="연대별 연혁 분포" data-en-aria="Records by era">
       <div class="td-head">
-        <p class="td-title"><span class="k">Distribution</span> 연대별 분포 <b id="tdTotal">24건</b></p>
+        <p class="td-title"><span class="k">Distribution</span> <span data-en="Records by era">연대별 분포</span> <b id="tdTotal">24건</b></p>
         <p class="td-note" id="tdNote">막대나 범례를 누르면 그 연대만 봅니다</p>
       </div>
-      <div class="td-bar" id="tdBar" role="group" aria-label="연대별 분포 막대"></div>
+      <div class="td-bar" id="tdBar" role="group" aria-label="연대별 분포 막대" data-en-aria="Era distribution bar"></div>
       <ul class="td-legend" id="tdLegend"></ul>
-      <p class="td-gap"><b>공백</b> — 2019 — 2024년 연혁은 공개 자료에 없습니다. 그래서 2020 — 2025년 구간은 2025년 한 건만 확인됩니다.</p>
+      <p class="td-gap" data-en-html="<b>Gap</b> — the public record has nothing for 2019–2024, so the 2020–2025 era holds just one record, from 2025."><b>공백</b> — 2019 — 2024년 연혁은 공개 자료에 없습니다. 그래서 2020 — 2025년 구간은 2025년 한 건만 확인됩니다.</p>
     </div>
 
     <div class="tl-search" id="timeline-search">
@@ -455,33 +563,62 @@
           <span class="ico" aria-hidden="true">🔍</span>
           <input id="tlQuery" type="search" inputmode="search" autocomplete="off" spellcheck="false"
             placeholder="20년 연혁 24건 키워드 검색 — 주차, 인증, 이사장…"
-            aria-label="연혁 키워드 검색" aria-controls="events" aria-describedby="tlLive">
-          <button class="ts-clear" id="tlClear" type="button" aria-label="검색어 지우기" hidden>×</button>
+            data-en-placeholder="Search 24 records — parking, certification, chair…"
+            aria-label="연혁 키워드 검색" data-en-aria="Search records by keyword" aria-controls="events" aria-describedby="tlLive">
+          <button class="ts-clear" id="tlClear" type="button" aria-label="검색어 지우기" data-en-aria="Clear search" hidden>×</button>
         </form>
-        <button class="ts-csv" id="tlCsv" type="button" title="지금 보이는 연혁을 UTF-8 BOM CSV로 내려받기">
-          <span aria-hidden="true">⤓</span> <span id="csvLabel">CSV 내려받기</span> <i id="csvCount">24건</i>
+        <button class="ts-csv" id="tlCsv" type="button" title="지금 보이는 연혁을 UTF-8 BOM CSV로 내려받기" data-en-title="Download the records shown as a UTF-8 BOM CSV">
+          <span aria-hidden="true">⤓</span> <span id="csvLabel" data-en="Download CSV">CSV 내려받기</span> <i id="csvCount">24건</i>
         </button>
-        <button class="ts-csv ts-doc" id="tlDoc" type="button" title="지금 보이는 연혁을 Word 조사 보고서(.doc)로 내려받기 — 브라우저 안에서만 생성, 외부 전송 없음">
-          <span aria-hidden="true">📄</span> <span id="docLabel">연혁 조사 보고서(.doc) 내보내기</span> <i id="docCount">24건</i>
+        <button class="ts-csv ts-doc" id="tlDoc" type="button" title="지금 보이는 연혁을 Word 조사 보고서(.doc)로 내려받기 — 브라우저 안에서만 생성, 외부 전송 없음" data-en-title="Download the records shown as a Word report (.doc), built in the browser with no transfer">
+          <span aria-hidden="true">📄</span> <span id="docLabel" data-en="Records report (.doc)">연혁 조사 보고서(.doc) 내보내기</span> <i id="docCount">24건</i>
         </button>
       </div>
       <div class="ts-filters">
-        <div class="ts-group" id="eraChips" role="group" aria-label="연대 필터"><span class="lbl">연대</span></div>
-        <div class="ts-group" id="phases" role="group" aria-label="단계 선택"><span class="lbl">단계</span></div>
+        <div class="ts-group" id="eraChips" role="group" aria-label="연대 필터" data-en-aria="Era filter"><span class="lbl" data-en="Era">연대</span></div>
+        <div class="ts-group" id="phases" role="group" aria-label="단계 선택" data-en-aria="Phase filter"><span class="lbl" data-en="Phase">단계</span></div>
       </div>
       <p class="ts-live" id="tlLive" aria-live="polite">전체 <b>24건</b> · 5단계<span class="sep">·</span>엑셀에서 한글 깨짐 없이 열리는 UTF-8 BOM CSV · Word 조사 보고서(.doc)<span class="ts-hint"><kbd>/</kbd> 검색 · <kbd>Esc</kbd> 지우기</span></p>
     </div>
 
     <div class="tl-empty" id="tlEmpty" hidden>
-      <p><b>조건에 맞는 연혁이 없습니다.</b>다른 낱말로 찾거나, 연대·단계 필터를 풀어 보세요.</p>
-      <p>예: <button class="lnk" type="button" data-q="주차">주차</button> · <button class="lnk" type="button" data-q="인증">인증</button> · <button class="lnk" type="button" data-q="이사장">이사장</button></p>
-      <button class="mini-btn" id="tlReset" type="button">필터 모두 지우기</button>
+      <p><b data-en="No records match.">조건에 맞는 연혁이 없습니다.</b><span data-en="Try another word, or clear the era and phase filters.">다른 낱말로 찾거나, 연대·단계 필터를 풀어 보세요.</span></p>
+      <p><span data-en="e.g.">예:</span> <button class="lnk" type="button" data-q="주차" data-en="parking">주차</button> · <button class="lnk" type="button" data-q="인증" data-en="certification">인증</button> · <button class="lnk" type="button" data-q="이사장" data-en="chair">이사장</button></p>
+      <button class="mini-btn" id="tlReset" type="button" data-en="Clear all filters">필터 모두 지우기</button>
     </div>
 
     <div class="axis" id="axis" aria-hidden="true"></div>
     <ol class="events" id="events"></ol>
 
-    <p class="foot-note">표시된 연혁은 공단이 공개한 연혁 자료를 기준으로 정리했습니다(확인 2026-04-08). 공개 자료에 없는 항목(예: 제6대 이사장 재임 기간)은 비워 두었습니다.</p>
+    <div class="tl-cmp" id="compare" aria-labelledby="cmpTitle">
+      <div class="cmp-head">
+        <p class="cmp-title"><span class="k">Compare</span> <b id="cmpTitle" data-en="Two periods, side by side">두 시기 나란히</b></p>
+        <p class="cmp-note" data-en="Pick two records and set context, achievement and turning point against each other.">연혁 카드 두 건을 골라 배경·성과·전환점을 대조합니다</p>
+      </div>
+      <div class="cmp-body">
+        <div class="cmp-pick">
+          <label class="cmp-field" data-side="a">
+            <span class="fl"><span class="tag" aria-hidden="true">A</span> <span data-en="Record">연혁 카드</span></span>
+            <select id="cmpA" aria-label="비교할 첫 번째 연혁" data-en-aria="First record to compare"></select>
+          </label>
+          <button class="cmp-swap" id="cmpSwap" type="button" aria-label="A와 B 바꾸기" data-en-aria="Swap A and B" title="A ↔ B" data-en-title="A ↔ B">⇄</button>
+          <label class="cmp-field" data-side="b">
+            <span class="fl"><span class="tag" aria-hidden="true">B</span> <span data-en="Record">연혁 카드</span></span>
+            <select id="cmpB" aria-label="비교할 두 번째 연혁" data-en-aria="Second record to compare"></select>
+          </label>
+        </div>
+        <div class="cmp-presets" id="cmpPresets" role="group" aria-label="빠른 비교" data-en-aria="Quick comparisons">
+          <button type="button" data-a="0" data-b="22" data-en="Phase 1 ↔ Phase 5">1단계 ↔ 5단계</button>
+          <button type="button" data-a="5" data-b="17" data-en="Phase 2 ↔ Phase 4">2단계 ↔ 4단계</button>
+          <button type="button" data-a="10" data-b="22" data-en="Phase 3 ↔ Phase 5">3단계 ↔ 5단계</button>
+        </div>
+        <p class="cmp-status" id="cmpStatus" aria-live="polite"></p>
+        <div class="cmp-grid" id="cmpGrid"></div>
+      </div>
+      <p class="cmp-foot" data-en="Context and turning point are computed from the published records. Achievement quotes the source description; nothing unconfirmed is filled in. You can also pick with ⇄ in the list above — the first pick fills A, the next B.">배경과 전환점은 공개 연혁 기록에서 계산한 값이고, 성과는 공개 자료의 설명을 그대로 옮겼습니다. 확인되지 않은 내용은 채우지 않았습니다. 위 목록의 ⇄를 눌러 담을 수도 있습니다 — 첫 번째가 A, 다음이 B입니다.</p>
+    </div>
+
+    <p class="foot-note" data-en="Records follow the corporation's published history (checked 8 Apr 2026). Items missing from public sources — such as the sixth chair's term — are left blank. Records and the exported CSV or report keep the original Korean wording.">표시된 연혁은 공단이 공개한 연혁 자료를 기준으로 정리했습니다(확인 2026-04-08). 공개 자료에 없는 항목(예: 제6대 이사장 재임 기간)은 비워 두었습니다.</p>
   </div>
 </section>
 
@@ -489,28 +626,28 @@
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <p class="sec-no">03 / 미리보기</p>
-        <h2>실제 화면</h2>
-        <p>Vercel에 배포된 사이트를 그대로 캡처했습니다. 데스크톱은 스크롤에 따라 섹션이 이어지고, 모바일에서는 같은 서사가 세로로 이어집니다.</p>
+        <p class="sec-no" data-en="03 / Preview">03 / 미리보기</p>
+        <h2 data-en="The real screens">실제 화면</h2>
+        <p data-en="Captured from the site deployed on Vercel. On desktop the sections follow your scroll; on a phone the same narrative runs vertically.">Vercel에 배포된 사이트를 그대로 캡처했습니다. 데스크톱은 스크롤에 따라 섹션이 이어지고, 모바일에서는 같은 서사가 세로로 이어집니다.</p>
       </div>
     </div>
     <div class="shots">
       <figure>
         <img src="assets/timeline.jpg" alt="연혁 섹션 — 단계 탭과 세로 타임라인" width="1200" height="600">
-        <figcaption><span>연혁 · 단계 탭과 세로 타임라인</span><span>1440 × 900</span></figcaption>
+        <figcaption><span data-en="Timeline · phase tabs and a vertical list">연혁 · 단계 탭과 세로 타임라인</span><span>1440 × 900</span></figcaption>
       </figure>
       <div class="band">
         <div class="phone"><img src="assets/mobile.jpg" alt="모바일 화면" width="390" height="844"></div>
         <div>
           <p class="bk">Mobile · 390px</p>
-          <h3>같은 서사가 세로로 이어집니다</h3>
-          <p>고정 헤더와 섹션 스냅, 카운트업이 모바일 화면에서도 유지됩니다. 타임라인은 날짜 → 사건 → 설명 순으로 한 열에 쌓이고, 단계 탭은 가로 스크롤로 넘깁니다.</p>
-          <ul><li>viewport 390 × 844</li><li>터치 스크롤</li><li>가로 넘침 없음</li></ul>
+          <h3 data-en="The same story, running vertically">같은 서사가 세로로 이어집니다</h3>
+          <p data-en="The fixed header, section snapping and count-ups hold on a phone. Records stack in one column — date, event, description — and the phase tabs scroll sideways.">고정 헤더와 섹션 스냅, 카운트업이 모바일 화면에서도 유지됩니다. 타임라인은 날짜 → 사건 → 설명 순으로 한 열에 쌓이고, 단계 탭은 가로 스크롤로 넘깁니다.</p>
+          <ul><li>viewport 390 × 844</li><li data-en="touch scroll">터치 스크롤</li><li data-en="no horizontal overflow">가로 넘침 없음</li></ul>
         </div>
       </div>
       <figure>
         <img src="assets/gallery.jpg" alt="시설 갤러리 섹션" width="1200" height="566">
-        <figcaption><span>시설 갤러리 · 체육센터 · 수영장 · 축구장 · 암벽장</span><span>1440 × 900</span></figcaption>
+        <figcaption><span data-en="Facility gallery · sports centre · pool · football ground · climbing wall">시설 갤러리 · 체육센터 · 수영장 · 축구장 · 암벽장</span><span>1440 × 900</span></figcaption>
       </figure>
     </div>
   </div>
@@ -520,28 +657,28 @@
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <p class="sec-no">04 / 기관</p>
-        <h2>설립 근거와 사람</h2>
+        <p class="sec-no" data-en="04 / The corporation">04 / 기관</p>
+        <h2 data-en="The legal basis, and the people">설립 근거와 사람</h2>
       </div>
     </div>
     <div class="two">
       <div>
         <ul class="info">
-          <li><span class="kk">설립 근거</span><span class="vv">서울특별시 은평구 시설관리공단 설치 및 운영에 관한 조례 (2005.8.10 제정)</span></li>
-          <li><span class="kk">법인 설립</span><span class="vv">2006년 8월 22일 법인 설립 등기 완료 · 자본금 5억 원</span></li>
-          <li><span class="kk">소재</span><span class="vv">서울특별시 은평구 통일로 684, 미래청 4층 (녹번동, 서울혁신파크)</span></li>
-          <li><span class="kk">홈페이지</span><span class="vv"><a href="https://efmc.or.kr" target="_blank" rel="noopener" style="border-bottom:1px solid var(--line2)">efmc.or.kr</a> — 주차·체육·시설관리 통합 서비스</span></li>
+          <li><span class="kk" data-en="Legal basis">설립 근거</span><span class="vv" data-en="Seoul Metropolitan City Eunpyeong-gu Facility Management Corporation Establishment and Operation Ordinance (enacted 10 Aug 2005)">서울특별시 은평구 시설관리공단 설치 및 운영에 관한 조례 (2005.8.10 제정)</span></li>
+          <li><span class="kk" data-en="Incorporation">법인 설립</span><span class="vv" data-en="Registered 22 Aug 2006 · capital KRW 500 million">2006년 8월 22일 법인 설립 등기 완료 · 자본금 5억 원</span></li>
+          <li><span class="kk" data-en="Address">소재</span><span class="vv" data-en="4F Miraecheong, 684 Tongil-ro, Eunpyeong-gu, Seoul (Nokbeon-dong, Seoul Innovation Park)">서울특별시 은평구 통일로 684, 미래청 4층 (녹번동, 서울혁신파크)</span></li>
+          <li><span class="kk" data-en="Website">홈페이지</span><span class="vv"><a href="https://efmc.or.kr" target="_blank" rel="noopener" style="border-bottom:1px solid var(--line2)">efmc.or.kr</a> <span data-en=" — parking, sport and facility management in one place">— 주차·체육·시설관리 통합 서비스</span></span></li>
         </ul>
-        <p class="foot-note">출처: 은평구시설관리공단 공개 자료 · 사이트 작성 기준일 2026-04-08</p>
+        <p class="foot-note" data-en="Source: Eunpyeong-gu Facility Management Corporation public materials · site data as of 8 Apr 2026">출처: 은평구시설관리공단 공개 자료 · 사이트 작성 기준일 2026-04-08</p>
         <div class="org-tools">
-          <a class="mini-btn" href="#timeline-search">🔍 연혁 24건 검색·필터</a>
-          <button class="mini-btn" id="orgCsv" type="button">⤓ 전체 연혁 CSV</button>
-          <button class="mini-btn" id="orgDoc" type="button">📄 전체 연혁 조사 보고서(.doc)</button>
+          <a class="mini-btn" href="#timeline-search"><span data-en="🔍 Search and filter 24 records">🔍 연혁 24건 검색·필터</span></a>
+          <button class="mini-btn" id="orgCsv" type="button"><span data-en="⤓ All records (CSV)">⤓ 전체 연혁 CSV</span></button>
+          <button class="mini-btn" id="orgDoc" type="button"><span data-en="📄 Full research report (.doc)">📄 전체 연혁 조사 보고서(.doc)</span></button>
         </div>
       </div>
       <div>
         <div class="leaders" id="leaders"></div>
-        <p class="foot-note">제6대 이사장 기록은 공개 자료에서 재임 기간이 확인되지 않아 제외했습니다. 제8대 정희석 이사장이 현직입니다.</p>
+        <p class="foot-note" data-en="The sixth chair is left out: public sources give no term dates. Jeong Hee-seok, the eighth chair, is in office.">제6대 이사장 기록은 공개 자료에서 재임 기간이 확인되지 않아 제외했습니다. 제8대 정희석 이사장이 현직입니다.</p>
       </div>
     </div>
   </div>
@@ -551,39 +688,39 @@
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <p class="sec-no">05 / 사업</p>
-        <h2>관리 범위가 넓어진 방식</h2>
-        <p>주차와 체육에서 출발해, 2010년 시설운영팀 신설과 2018년 청사·보건소 환경관리 수탁을 거치며 생활밀착형 공공서비스로 확장했습니다.</p>
+        <p class="sec-no" data-en="05 / Services">05 / 사업</p>
+        <h2 data-en="How the remit widened">관리 범위가 넓어진 방식</h2>
+        <p data-en="Starting from parking and sport, the corporation added a facility operations team in 2010 and took on housekeeping for the district office and health centre in 2018, moving into everyday public services.">주차와 체육에서 출발해, 2010년 시설운영팀 신설과 2018년 청사·보건소 환경관리 수탁을 거치며 생활밀착형 공공서비스로 확장했습니다.</p>
       </div>
     </div>
     <div class="biz">
       <article>
-        <div class="bh"><b>주차사업</b><span>1,271면</span></div>
+        <div class="bh"><b data-en="Parking">주차사업</b><span data-en="1,271 spaces">1,271면</span></div>
         <ul>
-          <li><em>01</em><span>공영주차장 직영 8개소</span></li>
-          <li><em>02</em><span>민간위탁 주차장 3개소</span></li>
-          <li><em>03</em><span>거주자우선주차구획 사업</span></li>
-          <li><em>04</em><span>봉산도시자연공원 지하 공영주차장</span></li>
+          <li><em>01</em><span data-en="Eight public car parks run directly">공영주차장 직영 8개소</span></li>
+          <li><em>02</em><span data-en="Three privately operated car parks">민간위탁 주차장 3개소</span></li>
+          <li><em>03</em><span data-en="Resident-priority parking zones">거주자우선주차구획 사업</span></li>
+          <li><em>04</em><span data-en="Underground public car park, Bongsan Urban Nature Park">봉산도시자연공원 지하 공영주차장</span></li>
         </ul>
       </article>
       <article>
-        <div class="bh"><b>체육사업</b><span>6개 시설</span></div>
+        <div class="bh"><b data-en="Sport">체육사업</b><span data-en="6 facilities">6개 시설</span></div>
         <ul>
-          <li><em>01</em><span>은평구민체육센터</span></li>
-          <li><em>02</em><span>은평구립축구장 · 다목적체육관</span></li>
-          <li><em>03</em><span>은평구립테니스장</span></li>
-          <li><em>04</em><span>은평 청여울수영장</span></li>
-          <li><em>05</em><span>은평인공암벽장 · 익스트림은평 (2025 신규)</span></li>
+          <li><em>01</em><span data-en="Eunpyeong Residents' Sports Centre">은평구민체육센터</span></li>
+          <li><em>02</em><span data-en="Municipal football ground · multi-purpose gymnasium">은평구립축구장 · 다목적체육관</span></li>
+          <li><em>03</em><span data-en="Municipal tennis courts">은평구립테니스장</span></li>
+          <li><em>04</em><span data-en="Eunpyeong Cheongyeoul swimming pool">은평 청여울수영장</span></li>
+          <li><em>05</em><span data-en="Artificial climbing wall · Extreme Eunpyeong (new in 2025)">은평인공암벽장 · 익스트림은평 (2025 신규)</span></li>
         </ul>
       </article>
       <article>
-        <div class="bh"><b>시설관리</b><span>지역 밀착</span></div>
+        <div class="bh"><b data-en="Facility management">시설관리</b><span data-en="Close to home">지역 밀착</span></div>
         <ul>
-          <li><em>01</em><span>은평구청사 · 구의회 환경관리</span></li>
-          <li><em>02</em><span>보건소(보건지소) · 은평역사한옥박물관</span></li>
-          <li><em>03</em><span>불광천 · 어린이공원 · 마을마당</span></li>
-          <li><em>04</em><span>은평뉴타운 실개천 · 교통섬</span></li>
-          <li><em>05</em><span>구립경로당 · 자원업사이클링</span></li>
+          <li><em>01</em><span data-en="District office and council housekeeping">은평구청사 · 구의회 환경관리</span></li>
+          <li><em>02</em><span data-en="Public health centre (branch) · Eunpyeong History Hanok Museum">보건소(보건지소) · 은평역사한옥박물관</span></li>
+          <li><em>03</em><span data-en="Bulgwangcheon · children's parks · village yards">불광천 · 어린이공원 · 마을마당</span></li>
+          <li><em>04</em><span data-en="Eunpyeong New Town stream · traffic islands">은평뉴타운 실개천 · 교통섬</span></li>
+          <li><em>05</em><span data-en="Senior community centres · resource upcycling">구립경로당 · 자원업사이클링</span></li>
         </ul>
       </article>
     </div>
@@ -594,27 +731,27 @@
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <p class="sec-no">06 / 변천의 특징</p>
-        <h2>20년의 변화를 네 문장으로</h2>
+        <p class="sec-no" data-en="06 / What changed">06 / 변천의 특징</p>
+        <h2 data-en="Twenty years in four sentences">20년의 변화를 네 문장으로</h2>
       </div>
     </div>
     <div class="feat">
       <ol class="flist">
-        <li><span class="n">01</span><div><b>관리 범위의 단계적 확대</b><p>초기 주차장·체육시설 중심에서 구청사·보건소·하천·공원·한옥박물관·암벽장까지 점진적으로 넓혔습니다.</p></div></li>
-        <li><span class="n">02</span><div><b>조직 내부화</b><p>민간위탁으로 운영되던 시설을 직영으로 전환하는 흐름이 반복됩니다.</p></div></li>
-        <li><span class="n">03</span><div><b>인증 체계 구축</b><p>ISO 9001, ISO 14001, 날씨경영 인정, 가족친화기업 인증을 단계적으로 취득했습니다.</p></div></li>
-        <li><span class="n">04</span><div><b>사회서비스 영역 진입</b><p>2018년 이후 청사 환경관리·공중화장실 등 생활밀착형 공공서비스로 역할을 확장했습니다.</p></div></li>
+        <li><span class="n">01</span><div><b data-en="A remit widened step by step">관리 범위의 단계적 확대</b><p data-en="From car parks and sports facilities to the district office, health centre, streams, parks, the hanok museum and a climbing wall.">초기 주차장·체육시설 중심에서 구청사·보건소·하천·공원·한옥박물관·암벽장까지 점진적으로 넓혔습니다.</p></div></li>
+        <li><span class="n">02</span><div><b data-en="Bringing work in-house">조직 내부화</b><p data-en="Facilities once run by private contractors keep coming back under direct operation.">민간위탁으로 운영되던 시설을 직영으로 전환하는 흐름이 반복됩니다.</p></div></li>
+        <li><span class="n">03</span><div><b data-en="A certification system">인증 체계 구축</b><p data-en="ISO 9001, ISO 14001, weather-management recognition and family-friendly certification, taken up in stages.">ISO 9001, ISO 14001, 날씨경영 인정, 가족친화기업 인증을 단계적으로 취득했습니다.</p></div></li>
+        <li><span class="n">04</span><div><b data-en="Into social services">사회서비스 영역 진입</b><p data-en="Since 2018 the role has extended to everyday public services such as district office housekeeping and public toilets.">2018년 이후 청사 환경관리·공중화장실 등 생활밀착형 공공서비스로 역할을 확장했습니다.</p></div></li>
       </ol>
       <aside class="chart">
-        <h4>단계별 연혁 항목 수</h4>
+        <h4 data-en="Records per phase">단계별 연혁 항목 수</h4>
         <div class="bars" id="bars">
-          <div class="bar"><span>1 설립</span><span class="track"><i class="fill" data-w="5"></i></span><em>5</em></div>
-          <div class="bar"><span>2 확장</span><span class="track"><i class="fill" data-w="5"></i></span><em>5</em></div>
-          <div class="bar"><span>3 인증</span><span class="track"><i class="fill" data-w="7"></i></span><em>7</em></div>
-          <div class="bar"><span>4 고도화</span><span class="track"><i class="fill" data-w="5"></i></span><em>5</em></div>
-          <div class="bar"><span>5 현재</span><span class="track"><i class="fill" data-w="2"></i></span><em>2</em></div>
+          <div class="bar"><span data-en="1 Founding">1 설립</span><span class="track"><i class="fill" data-w="5"></i></span><em>5</em></div>
+          <div class="bar"><span data-en="2 Expansion">2 확장</span><span class="track"><i class="fill" data-w="5"></i></span><em>5</em></div>
+          <div class="bar"><span data-en="3 Certification">3 인증</span><span class="track"><i class="fill" data-w="7"></i></span><em>7</em></div>
+          <div class="bar"><span data-en="4 Refinement">4 고도화</span><span class="track"><i class="fill" data-w="5"></i></span><em>5</em></div>
+          <div class="bar"><span data-en="5 Present">5 현재</span><span class="track"><i class="fill" data-w="2"></i></span><em>2</em></div>
         </div>
-        <p class="foot-note">연혁 24건을 단계별로 센 값입니다. 인증 단계(2010~2013)에 기록이 가장 많습니다.</p>
+        <p class="foot-note" data-en="Counts of the 24 records by phase. The certification phase (2010–2013) holds the most.">연혁 24건을 단계별로 센 값입니다. 인증 단계(2010~2013)에 기록이 가장 많습니다.</p>
       </aside>
     </div>
   </div>
@@ -624,29 +761,29 @@
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <p class="sec-no">07 / 기술</p>
-        <h2>어떤 조합으로 만들었나</h2>
-        <p>Next.js 16 App Router 위에 GSAP ScrollTrigger와 Framer Motion을 역할별로 나눠 얹었습니다. 데이터는 모두 정적이며, 별도 백엔드 없이 Vercel에 배포됩니다.</p>
+        <p class="sec-no" data-en="07 / Technology">07 / 기술</p>
+        <h2 data-en="The stack behind it">어떤 조합으로 만들었나</h2>
+        <p data-en="GSAP ScrollTrigger and Framer Motion are layered on Next.js 16 App Router, each with its own job. All data is static and the site deploys to Vercel with no backend.">Next.js 16 App Router 위에 GSAP ScrollTrigger와 Framer Motion을 역할별로 나눠 얹었습니다. 데이터는 모두 정적이며, 별도 백엔드 없이 Vercel에 배포됩니다.</p>
       </div>
     </div>
     <div class="stack">
       <div class="tech"><p class="k">Framework</p><b>Next.js</b><span>16.2 · App Router</span></div>
       <div class="tech"><p class="k">UI</p><b>React</b><span>19.2 · TypeScript</span></div>
       <div class="tech"><p class="k">Motion</p><b>GSAP</b><span>3.14 · ScrollTrigger</span></div>
-      <div class="tech"><p class="k">Motion</p><b>Framer Motion</b><span>12 · 전환·제스처</span></div>
+      <div class="tech"><p class="k">Motion</p><b>Framer Motion</b><span data-en="12 · transitions and gestures">12 · 전환·제스처</span></div>
     </div>
     <div style="overflow-x:auto;border:1px solid var(--line);background:#fff">
       <table style="width:100%;border-collapse:collapse;font-size:12.5px;min-width:560px">
         <thead><tr style="background:var(--paper2)">
-          <th style="text-align:left;padding:9px 12px;font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--soft);font-weight:500">구성 요소</th>
-          <th style="text-align:left;padding:9px 12px;font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--soft);font-weight:500">역할</th>
-          <th style="text-align:left;padding:9px 12px;font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--soft);font-weight:500">파일</th>
+          <th style="text-align:left;padding:9px 12px;font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--soft);font-weight:500" data-en="Component">구성 요소</th>
+          <th style="text-align:left;padding:9px 12px;font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--soft);font-weight:500" data-en="Role">역할</th>
+          <th style="text-align:left;padding:9px 12px;font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--soft);font-weight:500" data-en="File">파일</th>
         </tr></thead>
         <tbody>
-          <tr><td style="padding:9px 12px;border-top:1px solid var(--line);color:var(--ink)">섹션 서사</td><td style="padding:9px 12px;border-top:1px solid var(--line)">히어로 · 개요 · 연혁 · 갤러리 · 이사장 · 사업 · 특징</td><td style="padding:9px 12px;border-top:1px solid var(--line)" class="mono">src/components/sections/*</td></tr>
-          <tr><td style="padding:9px 12px;border-top:1px solid var(--line);color:var(--ink)">모션 유틸</td><td style="padding:9px 12px;border-top:1px solid var(--line)">텍스트 분할 등장 · 패럴랙스 · 카운트업 · 마그네틱 버튼</td><td style="padding:9px 12px;border-top:1px solid var(--line)" class="mono">src/components/ui/*</td></tr>
-          <tr><td style="padding:9px 12px;border-top:1px solid var(--line);color:var(--ink)">데이터</td><td style="padding:9px 12px;border-top:1px solid var(--line)">연혁 24건 · 단계 5 · 이사장 7 · 사업 3분류 · 특징 4</td><td style="padding:9px 12px;border-top:1px solid var(--line)" class="mono">src/data/content.ts</td></tr>
-          <tr><td style="padding:9px 12px;border-top:1px solid var(--line);color:var(--ink)">이미지</td><td style="padding:9px 12px;border-top:1px solid var(--line)">시설 사진 10장 (공단 공개 이미지)</td><td style="padding:9px 12px;border-top:1px solid var(--line)" class="mono">src/data/images.ts</td></tr>
+          <tr><td style="padding:9px 12px;border-top:1px solid var(--line);color:var(--ink)" data-en="Sections">섹션 서사</td><td style="padding:9px 12px;border-top:1px solid var(--line)" data-en="Hero · overview · timeline · gallery · chairs · services · features">히어로 · 개요 · 연혁 · 갤러리 · 이사장 · 사업 · 특징</td><td style="padding:9px 12px;border-top:1px solid var(--line)" class="mono">src/components/sections/*</td></tr>
+          <tr><td style="padding:9px 12px;border-top:1px solid var(--line);color:var(--ink)" data-en="Motion">모션 유틸</td><td style="padding:9px 12px;border-top:1px solid var(--line)" data-en="Text reveal · parallax · count-up · magnetic buttons">텍스트 분할 등장 · 패럴랙스 · 카운트업 · 마그네틱 버튼</td><td style="padding:9px 12px;border-top:1px solid var(--line)" class="mono">src/components/ui/*</td></tr>
+          <tr><td style="padding:9px 12px;border-top:1px solid var(--line);color:var(--ink)" data-en="Data">데이터</td><td style="padding:9px 12px;border-top:1px solid var(--line)" data-en="24 records · 5 phases · 7 chairs · 3 service areas · 4 traits">연혁 24건 · 단계 5 · 이사장 7 · 사업 3분류 · 특징 4</td><td style="padding:9px 12px;border-top:1px solid var(--line)" class="mono">src/data/content.ts</td></tr>
+          <tr><td style="padding:9px 12px;border-top:1px solid var(--line);color:var(--ink)" data-en="Images">이미지</td><td style="padding:9px 12px;border-top:1px solid var(--line)" data-en="10 facility photographs (corporation public images)">시설 사진 10장 (공단 공개 이미지)</td><td style="padding:9px 12px;border-top:1px solid var(--line)" class="mono">src/data/images.ts</td></tr>
         </tbody>
       </table>
     </div>
@@ -655,11 +792,11 @@
 
 <section class="closing">
   <div class="wrap">
-    <h2>20년의 기록은, 아직 진행 중입니다.</h2>
-    <p>사이트는 Vercel에서 바로 열 수 있고, 연혁·문구·사진은 <span class="mono">content.ts</span>에서 수정하면 그대로 반영됩니다. 이 문서는 GitHub Pages에서 제공됩니다.</p>
+    <h2 data-en="Twenty years of records, still in progress.">20년의 기록은, 아직 진행 중입니다.</h2>
+    <p data-en-html="The site opens directly on Vercel, and records, copy and photographs change with <span class='mono'>content.ts</span>. This page is served from GitHub Pages.">사이트는 Vercel에서 바로 열 수 있고, 연혁·문구·사진은 <span class="mono">content.ts</span>에서 수정하면 그대로 반영됩니다. 이 문서는 GitHub Pages에서 제공됩니다.</p>
     <div class="actions">
       <a class="cta" href="https://project-eun.vercel.app" target="_blank" rel="noopener">project-eun.vercel.app ↗</a>
-      <a class="cta ghost" href="https://github.com/changgi/project-eun" target="_blank" rel="noopener">GitHub 저장소</a>
+      <a class="cta ghost" href="https://github.com/changgi/project-eun" target="_blank" rel="noopener" data-en="GitHub repository">GitHub 저장소</a>
     </div>
   </div>
 </section>
@@ -667,12 +804,12 @@
 
 <footer>
   <div class="fwrap">
-    <span>은평구시설관리공단 기관변천사 · 쇼케이스</span>
+    <span data-en="Eunpyeong-gu Facility Management Corporation · institutional history · showcase">은평구시설관리공단 기관변천사 · 쇼케이스</span>
     <span>·</span>
-    <a href="https://efmc.or.kr" target="_blank" rel="noopener">공단 공식 홈페이지</a>
-    <a href="https://project-eun.vercel.app" target="_blank" rel="noopener">라이브</a>
-    <a href="https://github.com/changgi/project-eun" target="_blank" rel="noopener">저장소</a>
-    <span class="sp">만든 사람 송창기 · 2026-12-04</span>
+    <a href="https://efmc.or.kr" target="_blank" rel="noopener" data-en="Corporation website">공단 공식 홈페이지</a>
+    <a href="https://project-eun.vercel.app" target="_blank" rel="noopener" data-en="Live site">라이브</a>
+    <a href="https://github.com/changgi/project-eun" target="_blank" rel="noopener" data-en="Repository">저장소</a>
+    <span class="sp" data-en="Built by Song Chang-gi · 2026-12-05">만든 사람 송창기 · 2026-12-05</span>
   </div>
 </footer>
 
@@ -681,61 +818,162 @@
   "use strict";
 
   var TL = [
-    {phase:1,date:"2005. 8. 10",title:"「은평구시설관리공단 설치 및 운영에 관한 조례」 제정",desc:"법적 설립 근거 마련 — 은평구 공공시설 전문관리의 첫 걸음",hi:true},
-    {phase:1,date:"2006. 8. 1",title:"임상묵 초대 이사장 취임",desc:"공단의 초석을 놓은 초대 이사장 취임",hi:true},
-    {phase:1,date:"2006. 8. 22",title:"법인 설립 등기 완료",desc:"자본금 5억 원으로 공단 공식 출범",hi:true},
-    {phase:1,date:"2006. 10. 1",title:"영업 개시",desc:"공영주차장 · 은평문화예술회관 · 은평구민체육센터 운영 시작",hi:true},
-    {phase:1,date:"2006. 10. 15",title:"은평구립축구장 운영 개시",desc:"체육시설 운영의 시작",hi:false},
-    {phase:2,date:"2007. 1. 2",title:"거주자우선주차구획 사업 개시",desc:"주민 밀착형 주차서비스 확대",hi:false},
-    {phase:2,date:"2007. 1. 24",title:"K3 리그 축구대회 유치",desc:"지역 스포츠 활성화에 기여",hi:false},
-    {phase:2,date:"2008. 5. 6",title:"제1차 중장기경영전략 수립",desc:"체계적 경영 기반 마련",hi:false},
-    {phase:2,date:"2008. 12. 24",title:"한국서비스품질 우수기업 인증 획득",desc:"지식경제부 인증 — 서비스 품질 우수성 공인",hi:true},
-    {phase:2,date:"2009. 8. 22",title:"이원석 제2대 이사장 취임",desc:"사업 확장기를 이끈 2대 이사장",hi:true},
-    {phase:3,date:"2010. 1. 1",title:"시설운영팀 신설",desc:"불광천 · 은평터널 · 어린이공원 · 마을마당 시설관리 및 구청사 환경관리 담당",hi:true},
-    {phase:3,date:"2011. 6. 7",title:"황홍연 제3대 이사장 취임",desc:"조직 확대 및 인증 체계 구축기의 리더",hi:false},
-    {phase:3,date:"2012. 2. 14",title:"ISO 9001 (품질경영시스템) 인증 취득",desc:"국제 표준 품질경영 시스템 도입",hi:true},
-    {phase:3,date:"2013. 4. 23",title:"날씨경영 인정 획득",desc:"기상청 주관 — 기후변화 대응 경영 인정",hi:true},
-    {phase:3,date:"2013. 7. 9",title:"ISO 9001 / ISO 14001 재인증",desc:"품질경영 + 환경경영 동시 인증 달성",hi:true},
-    {phase:3,date:"2013. 11. 15",title:"은평다목적체육관 사업 개시",desc:"체육시설 포트폴리오 확대",hi:false},
-    {phase:3,date:"2013. 12. 9",title:"가족친화기업 인증",desc:"여성가족부 인증 — 일-가정 양립 문화 조성",hi:false},
-    {phase:4,date:"2014. 2. 18",title:"대한민국 녹색기후상 수상",desc:"국회기후변화포럼 — 친환경 경영 성과 인정",hi:false},
-    {phase:4,date:"2014. 6. 24",title:"대한민국 기상산업대상 수상",desc:"기상청 — 기상정보 활용 우수 사례",hi:false},
-    {phase:4,date:"2014. 9. 1",title:"이성일 제4대 이사장 취임",desc:"조직 고도화기의 리더",hi:true},
-    {phase:4,date:"2015. 2. 2",title:"봉산도시자연공원 지하 공영주차장 사업 개시",desc:"도시공원 내 주차 인프라 구축",hi:false},
-    {phase:4,date:"2017. 9. 1",title:"황도연 제5대 이사장 취임",desc:"사회서비스 영역 확장의 전환점",hi:true},
-    {phase:5,date:"2018. 1. 1",title:"청사·보건소 환경관리 수탁 운영 개시",desc:"은평구청사, 보건소, 공중화장실, 은평역사한옥박물관 환경관리 포함",hi:true},
-    {phase:5,date:"2025. 10. 1",title:"정희석 제8대 이사장 취임",desc:"현직 이사장 — 새로운 시대를 이끌다",hi:true}
+    {phase:1,date:"2005. 8. 10",title:"「은평구시설관리공단 설치 및 운영에 관한 조례」 제정",desc:"법적 설립 근거 마련 — 은평구 공공시설 전문관리의 첫 걸음",hi:true,en:{t:"Ordinance on the Establishment and Operation of the Eunpyeong-gu Facility Management Corporation enacted",d:"A legal basis for a dedicated manager of district public facilities — the first step."}},
+    {phase:1,date:"2006. 8. 1",title:"임상묵 초대 이사장 취임",desc:"공단의 초석을 놓은 초대 이사장 취임",hi:true,en:{t:"Lim Sang-muk takes office as the first chair",d:"The chair who laid the corporation's foundation."}},
+    {phase:1,date:"2006. 8. 22",title:"법인 설립 등기 완료",desc:"자본금 5억 원으로 공단 공식 출범",hi:true,en:{t:"Incorporation registered",d:"The corporation formally launched with KRW 500 million in capital."}},
+    {phase:1,date:"2006. 10. 1",title:"영업 개시",desc:"공영주차장 · 은평문화예술회관 · 은평구민체육센터 운영 시작",hi:true,en:{t:"Operations begin",d:"Public car parks, the Eunpyeong Culture and Arts Hall and the Eunpyeong Residents' Sports Centre opened."}},
+    {phase:1,date:"2006. 10. 15",title:"은평구립축구장 운영 개시",desc:"체육시설 운영의 시작",hi:false,en:{t:"Eunpyeong municipal football ground opens",d:"The start of sports facility operations."}},
+    {phase:2,date:"2007. 1. 2",title:"거주자우선주차구획 사업 개시",desc:"주민 밀착형 주차서비스 확대",hi:false,en:{t:"Resident-priority parking zones launched",d:"Parking services brought closer to residents."}},
+    {phase:2,date:"2007. 1. 24",title:"K3 리그 축구대회 유치",desc:"지역 스포츠 활성화에 기여",hi:false,en:{t:"K3 League football match hosted",d:"Contributing to local sport."}},
+    {phase:2,date:"2008. 5. 6",title:"제1차 중장기경영전략 수립",desc:"체계적 경영 기반 마련",hi:false,en:{t:"First mid- to long-term management strategy adopted",d:"A systematic management base."}},
+    {phase:2,date:"2008. 12. 24",title:"한국서비스품질 우수기업 인증 획득",desc:"지식경제부 인증 — 서비스 품질 우수성 공인",hi:true,en:{t:"Korea Service Quality Excellence certification",d:"Ministry of Knowledge Economy certification for service quality."}},
+    {phase:2,date:"2009. 8. 22",title:"이원석 제2대 이사장 취임",desc:"사업 확장기를 이끈 2대 이사장",hi:true,en:{t:"Lee Won-seok takes office as the second chair",d:"Led the expansion period."}},
+    {phase:3,date:"2010. 1. 1",title:"시설운영팀 신설",desc:"불광천 · 은평터널 · 어린이공원 · 마을마당 시설관리 및 구청사 환경관리 담당",hi:true,en:{t:"Facility operations team created",d:"Taking on Bulgwangcheon, the Eunpyeong tunnel, children's parks and village yards, plus district office housekeeping."}},
+    {phase:3,date:"2011. 6. 7",title:"황홍연 제3대 이사장 취임",desc:"조직 확대 및 인증 체계 구축기의 리더",hi:false,en:{t:"Hwang Hong-yeon takes office as the third chair",d:"Leader of the expansion and certification period."}},
+    {phase:3,date:"2012. 2. 14",title:"ISO 9001 (품질경영시스템) 인증 취득",desc:"국제 표준 품질경영 시스템 도입",hi:true,en:{t:"ISO 9001 quality management certification",d:"An international quality management standard adopted."}},
+    {phase:3,date:"2013. 4. 23",title:"날씨경영 인정 획득",desc:"기상청 주관 — 기후변화 대응 경영 인정",hi:true,en:{t:"Weather management recognition",d:"Korea Meteorological Administration recognition for climate-responsive management."}},
+    {phase:3,date:"2013. 7. 9",title:"ISO 9001 / ISO 14001 재인증",desc:"품질경영 + 환경경영 동시 인증 달성",hi:true,en:{t:"ISO 9001 and ISO 14001 recertified",d:"Quality and environmental management certified together."}},
+    {phase:3,date:"2013. 11. 15",title:"은평다목적체육관 사업 개시",desc:"체육시설 포트폴리오 확대",hi:false,en:{t:"Eunpyeong multi-purpose gymnasium opens",d:"The sports facility portfolio widened."}},
+    {phase:3,date:"2013. 12. 9",title:"가족친화기업 인증",desc:"여성가족부 인증 — 일-가정 양립 문화 조성",hi:false,en:{t:"Family-friendly company certification",d:"Ministry of Gender Equality and Family certification for work-family balance."}},
+    {phase:4,date:"2014. 2. 18",title:"대한민국 녹색기후상 수상",desc:"국회기후변화포럼 — 친환경 경영 성과 인정",hi:false,en:{t:"Korea Green Climate Award",d:"National Assembly climate forum — recognition for green management."}},
+    {phase:4,date:"2014. 6. 24",title:"대한민국 기상산업대상 수상",desc:"기상청 — 기상정보 활용 우수 사례",hi:false,en:{t:"Korea Meteorological Industry Award",d:"KMA — outstanding use of weather information."}},
+    {phase:4,date:"2014. 9. 1",title:"이성일 제4대 이사장 취임",desc:"조직 고도화기의 리더",hi:true,en:{t:"Lee Seong-il takes office as the fourth chair",d:"Leader of the refinement period."}},
+    {phase:4,date:"2015. 2. 2",title:"봉산도시자연공원 지하 공영주차장 사업 개시",desc:"도시공원 내 주차 인프라 구축",hi:false,en:{t:"Underground public car park opens under Bongsan Urban Nature Park",d:"Parking infrastructure inside a city park."}},
+    {phase:4,date:"2017. 9. 1",title:"황도연 제5대 이사장 취임",desc:"사회서비스 영역 확장의 전환점",hi:true,en:{t:"Hwang Do-yeon takes office as the fifth chair",d:"A turning point toward social services."}},
+    {phase:5,date:"2018. 1. 1",title:"청사·보건소 환경관리 수탁 운영 개시",desc:"은평구청사, 보건소, 공중화장실, 은평역사한옥박물관 환경관리 포함",hi:true,en:{t:"Housekeeping for the district office and health centre begins",d:"Includes the district office, public health centre, public toilets and the Eunpyeong History Hanok Museum."}},
+    {phase:5,date:"2025. 10. 1",title:"정희석 제8대 이사장 취임",desc:"현직 이사장 — 새로운 시대를 이끌다",hi:true,en:{t:"Jeong Hee-seok takes office as the eighth chair",d:"The current chair — leading a new era."}}
   ];
   var PHASES = [
-    {id:1,label:"1단계 설립",range:"2005 — 2006"},
-    {id:2,label:"2단계 확장",range:"2007 — 2009"},
-    {id:3,label:"3단계 인증",range:"2010 — 2013"},
-    {id:4,label:"4단계 고도화",range:"2014 — 2017"},
-    {id:5,label:"5단계 현재",range:"2018 — 2025"}
+    {id:1,label:"1단계 설립",range:"2005 — 2006",en:"Phase 1 · Founding"},
+    {id:2,label:"2단계 확장",range:"2007 — 2009",en:"Phase 2 · Expansion"},
+    {id:3,label:"3단계 인증",range:"2010 — 2013",en:"Phase 3 · Certification"},
+    {id:4,label:"4단계 고도화",range:"2014 — 2017",en:"Phase 4 · Refinement"},
+    {id:5,label:"5단계 현재",range:"2018 — 2025",en:"Phase 5 · Present"}
+  ];
+  var PHASE_CTX = [
+    "조례 제정으로 근거를 세우고, 법인 설립과 영업 개시까지 1년 남짓에 마친 구간입니다.",
+    "거주자우선주차와 축구대회 유치로 사업을 넓히고, 첫 품질 인증을 받은 구간입니다.",
+    "시설운영팀을 신설해 구청사·하천·공원까지 관리 대상을 넓히고, ISO 인증 체계를 세운 구간입니다.",
+    "기후·환경 수상이 이어지고, 도시공원 지하주차장과 지도부 교체가 겹친 구간입니다.",
+    "청사·보건소·박물관 환경관리까지 수탁을 넓힌 뒤 2019~2024년 기록 공백을 지나, 제8대 이사장 취임으로 이어지는 구간입니다."
+  ];
+  var PHASE_CTX_EN = [
+    "Just over a year from the founding ordinance to incorporation and the start of operations.",
+    "Services widened to resident-priority parking and a league match, and the first quality certification arrived.",
+    "A facility operations team extended management to the district office, streams and parks, and an ISO system took shape.",
+    "Climate and environment awards continued, an underground car park opened in a city park, and leadership changed.",
+    "Custody widened to the district office, health centre and museum; after the 2019-2024 gap in the public record, the eighth chair took office."
   ];
   var LEADERS = [
-    {gen:"초대",name:"임상묵",period:"2006. 8. 1 ~",now:false},
-    {gen:"제2대",name:"이원석",period:"2009. 8. 22 ~",now:false},
-    {gen:"제3대",name:"황홍연",period:"2011. 6. 7 ~",now:false},
-    {gen:"제4대",name:"이성일",period:"2014. 9. 1 ~",now:false},
-    {gen:"제5대",name:"황도연",period:"2017. 9. 1 ~",now:false},
-    {gen:"제7대",name:"이현찬",period:"재임 기간 미확인",now:false},
-    {gen:"제8대",name:"정희석",period:"2025. 10. 1 ~",now:true}
+    {gen:"초대",genEn:"1st",name:"임상묵",nameEn:"Lim Sang-muk",period:"2006. 8. 1 ~",now:false},
+    {gen:"제2대",genEn:"2nd",name:"이원석",nameEn:"Lee Won-seok",period:"2009. 8. 22 ~",now:false},
+    {gen:"제3대",genEn:"3rd",name:"황홍연",nameEn:"Hwang Hong-yeon",period:"2011. 6. 7 ~",now:false},
+    {gen:"제4대",genEn:"4th",name:"이성일",nameEn:"Lee Seong-il",period:"2014. 9. 1 ~",now:false},
+    {gen:"제5대",genEn:"5th",name:"황도연",nameEn:"Hwang Do-yeon",period:"2017. 9. 1 ~",now:false},
+    {gen:"제7대",genEn:"7th",name:"이현찬",nameEn:"Lee Hyun-chan",period:"재임 기간 미확인",periodEn:"Term not confirmed",now:false},
+    {gen:"제8대",genEn:"8th",name:"정희석",nameEn:"Jeong Hee-seok",period:"2025. 10. 1 ~",now:true}
   ];
+
+  /* ── KO / EN ── */
+  var lang = "ko";
+  var STR = {
+    ko: {
+      nRec:"{n}건", countAll:"{n}건 · 5단계", countFiltered:"{n} / {all}건",
+      allEras:"전체 연대", allPhases:"전체", eraTitle:"{label} 연혁",
+      distTotal:"{n}건 · 2005 — 2025", distTotalFiltered:"{n}건 · 조건 반영",
+      distNote:"막대나 범례를 누르면 그 연대만 봅니다",
+      distNoteSel:"{label} 선택 · 목록 {n}건 · 다시 누르면 해제",
+      liveAll:"전체 <b>{n}건</b> · 5단계", liveFiltered:"조건에 맞는 연혁 <b>{n}건</b> / 전체 {all}건",
+      condSearch:"검색 “{q}”", condEra:"연대 {label}",
+      csvDone:"✓ 내려받음", csvLabel:"CSV 내려받기", docLabel:"연혁 조사 보고서(.doc) 내보내기",
+      orgCsvDone:"✓ 전체 {n}건 내려받음", orgDocDone:"✓ 전체 {n}건 보고서",
+      cmpPrev:"앞선 기록: {date} {title} — {gap}",
+      cmpFirst:"이전 기록이 없습니다. 공개 자료의 첫 항목입니다.",
+      cmpRank:"이 단계 {k}번째 기록 / {n}건",
+      cmpMajor:" · 공개 연혁에서 강조된 항목",
+      cmpOpen:"{ph}의 첫 기록입니다 — 이 단계를 열었습니다.",
+      cmpChair:"이사장 취임 — 지도부가 바뀐 기록입니다.",
+      cmpClose:"{ph}의 마지막 기록입니다.",
+      cmpNext:"다음 기록은 {gap}인 {date}, {title}입니다.",
+      cmpLast:"공개 자료(확인 2026-04-08)의 마지막 항목입니다.",
+      cmpStatus:"A <b>{a}</b> ↔ B <b>{b}</b> — 목록의 ⇄로도 담을 수 있습니다",
+      pick:"비교에 담기",
+      gapAgo:"{gap} 전", gapLater:"{gap} 뒤",
+      day:"{n}일",
+      yr:"{n}년", mo:"{n}개월",
+      csvSrc:"공개 연혁 자료",
+      labelBg:"배경", labelAch:"성과", labelTurn:"전환점",
+      ctxK:"당시 배경", achK:"성과", trnK:"전환점"
+    },
+    en: {
+      nRec:"{n} records", countAll:"{n} records · 5 phases", countFiltered:"{n} of {all}",
+      allEras:"All eras", allPhases:"All", eraTitle:"records in {label}",
+      distTotal:"{n} records · 2005 — 2025", distTotalFiltered:"{n} records · filtered",
+      distNote:"Click a bar or the legend to see one era only",
+      distNoteSel:"{label} selected · {n} records · click again to clear",
+      liveAll:"<b>{n} records</b> · 5 phases", liveFiltered:"<b>{n}</b> matching records / {all} in all",
+      condSearch:"search “{q}”", condEra:"era {label}",
+      csvDone:"✓ Downloaded", csvLabel:"Download CSV", docLabel:"Records report (.doc)",
+      orgCsvDone:"✓ All {n} downloaded", orgDocDone:"✓ All {n} in a report",
+      cmpPrev:"Previous record: {date} {title} — {gap}.",
+      cmpFirst:"No earlier record: this is the first item in the public record.",
+      cmpRank:"Record {k} of {n} in this phase",
+      cmpMajor:" · flagged as a major record",
+      cmpOpen:"Opens {ph}.",
+      cmpChair:"A chair takes office — the leadership changes.",
+      cmpClose:"The last record of {ph}.",
+      cmpNext:"The next record comes {gap}, on {date}: {title}.",
+      cmpLast:"The last item in the public record (checked 8 Apr 2026).",
+      cmpStatus:"A <b>{a}</b> ↔ B <b>{b}</b> — you can also pick with ⇄ in the list",
+      pick:"Add to comparison",
+      gapAgo:"{gap} earlier", gapLater:"{gap} later",
+      day:"{n} days",
+      yr:"{n} yr", mo:"{n} mo",
+      csvSrc:"published timeline",
+      labelBg:"Context", labelAch:"Achievement", labelTurn:"Turning point",
+      ctxK:"Context", achK:"Achievement", trnK:"Turning point"
+    }
+  };
+  function T(k, v){
+    var s = (STR[lang] && STR[lang][k]) || STR.ko[k] || k;
+    if(v) for(var p in v) s = s.split("{" + p + "}").join(String(v[p]));
+    return s;
+  }
+  function tt(e){ return (lang === "en" && e.en) ? e.en.t : e.title; }
+  function tdd(e){ return (lang === "en" && e.en) ? e.en.d : e.desc; }
+  function phaseLabel(p){ return (lang === "en" && p.en) ? p.en : p.label; }
+  function gapText(m){
+    var y = Math.floor(m / 12), mo = m % 12, out = [];
+    if(y) out.push(T("yr", {n: y}));
+    if(mo || !y) out.push(T("mo", {n: mo}));
+    return out.join(" ");
+  }
+  function dayIdx(d){ var p = d.split(".").map(function(x){ return parseInt(x, 10); }); return Math.round(Date.UTC(p[0], p[1] - 1, p[2]) / 86400000); }
+  function gapBetween(a, b){
+    var m = Math.abs(monthIdx(b) - monthIdx(a));
+    if(m >= 1) return gapText(m);
+    return T("day", {n: Math.abs(dayIdx(b) - dayIdx(a))});
+  }
 
   function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]; }); }
   function yearOf(d){ return parseInt(d.slice(0,4),10); }
 
   /* leaders */
   var lv = document.getElementById("leaders");
-  if(lv){
+  function renderLeaders(){
+    if(!lv) return;
+    lv.innerHTML = "";
     LEADERS.forEach(function(p){
       var d = document.createElement("div");
       d.className = "leader" + (p.now ? " now" : "");
-      d.innerHTML = '<p class="g">' + esc(p.gen) + (p.now ? " · 현직" : "") + '</p><b>' + esc(p.name) + '</b><span>' + esc(p.period) + '</span>';
+      var gen = lang === "en" ? (p.genEn || p.gen) : p.gen;
+      var name = lang === "en" ? (p.nameEn || p.name) : p.name;
+      var period = lang === "en" ? (p.periodEn || p.period) : p.period;
+      d.innerHTML = '<p class="g">' + esc(gen) + (p.now ? " · " + (lang === "en" ? "in office" : "현직") : "") + '</p><b>' + esc(name) + '</b><span>' + esc(period) + '</span>';
       lv.appendChild(d);
     });
   }
+  renderLeaders();
 
   /* axis */
   var axis = document.getElementById("axis");
@@ -754,10 +992,15 @@
       b.type = "button"; b.className = "tick" + (e.hi ? " hi" : "");
       var y = yearOf(e.date) + (parseInt(e.date.split(".")[1],10) - 1) / 12;
       b.style.left = Math.min(99.4, Math.max(0.6, pos(y))) + "%";
-      b.setAttribute("aria-label", e.date + " " + e.title);
+      b.setAttribute("aria-label", e.date + " " + tt(e));
       b.addEventListener("click", function(){ focusEvent(i); });
       axis.appendChild(b);
     });
+  }
+  function labelTicks(){
+    if(!axis) return;
+    var ticks = axis.querySelectorAll(".tick");
+    TL.forEach(function(e, i){ if(ticks[i]) ticks[i].setAttribute("aria-label", e.date + " " + tt(e)); });
   }
 
   /* search · filters · events · csv */
@@ -792,7 +1035,8 @@
     return state.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
   }
   function haystack(e){
-    return [e.date, e.phase + "단계", PHASES[e.phase - 1].range, e.title, e.desc].join(" ").toLowerCase();
+    return [e.date, e.phase + "단계", PHASES[e.phase - 1].range, e.title, e.desc,
+      (e.en ? e.en.t + " " + e.en.d : "")].join(" ").toLowerCase();
   }
   function match(e, skip){
     skip = skip || {};
@@ -808,9 +1052,9 @@
   function hasFilter(){ return !!(state.q.trim() || state.era || state.phase); }
   function conditionText(){
     var parts = [];
-    if(state.q.trim()) parts.push('검색 “' + state.q.trim() + '”');
-    if(state.era){ parts.push('연대 ' + ERAS.filter(function(x){ return x.y === state.era; })[0].label); }
-    if(state.phase){ parts.push(PHASES[state.phase - 1].label); }
+    if(state.q.trim()) parts.push(T("condSearch", {q: state.q.trim()}));
+    if(state.era){ parts.push(T("condEra", {label: ERAS.filter(function(x){ return x.y === state.era; })[0].label})); }
+    if(state.phase){ parts.push(phaseLabel(PHASES[state.phase - 1])); }
     return parts.join(" · ");
   }
 
@@ -848,32 +1092,36 @@
     b.innerHTML = esc(label) + ' <i>' + count + '</i>';
     return b;
   }
-  if(eraBox){
-    var allE = chip("전체 연대", TL.length, "era on");
-    allE.dataset.era = "0";
-    allE.addEventListener("click", function(){ setEra(0); });
-    eraBox.appendChild(allE);
-    ERAS.forEach(function(p){
-      var b = chip(p.label, TL.filter(function(e){ return eraOf(e.date) === p.y; }).length, "era");
-      b.dataset.era = String(p.y);
-      b.title = p.label + " 연혁";
-      b.addEventListener("click", function(){ setEra(p.y); });
-      eraBox.appendChild(b);
-    });
-  }
-  if(phaseBox){
-    var allP = chip("전체", TL.length, "");
-    allP.dataset.p = "0";
-    allP.addEventListener("click", function(){ setPhase(0); });
-    phaseBox.appendChild(allP);
-    PHASES.forEach(function(p){
-      var n = TL.filter(function(e){ return e.phase === p.id; }).length;
-      var b = chip(p.label, n, "");
-      b.dataset.p = String(p.id);
-      b.title = p.range;
-      b.addEventListener("click", function(){ setPhase(p.id); });
-      phaseBox.appendChild(b);
-    });
+  function buildChips(){
+    if(eraBox) eraBox.querySelectorAll(".phase").forEach(function(b){ b.remove(); });
+    if(phaseBox) phaseBox.querySelectorAll(".phase").forEach(function(b){ b.remove(); });
+    if(eraBox){
+      var ae = chip(T("allEras"), TL.length, "era");
+      ae.dataset.era = "0";
+      ae.addEventListener("click", function(){ setEra(0); });
+      eraBox.appendChild(ae);
+      ERAS.forEach(function(p){
+        var b = chip(p.label, TL.filter(function(e){ return eraOf(e.date) === p.y; }).length, "era");
+        b.dataset.era = String(p.y);
+        b.title = T("eraTitle", {label: p.label});
+        b.addEventListener("click", function(){ setEra(p.y); });
+        eraBox.appendChild(b);
+      });
+    }
+    if(phaseBox){
+      var ap = chip(T("allPhases"), TL.length, "");
+      ap.dataset.p = "0";
+      ap.addEventListener("click", function(){ setPhase(0); });
+      phaseBox.appendChild(ap);
+      PHASES.forEach(function(p){
+        var n = TL.filter(function(e){ return e.phase === p.id; }).length;
+        var b = chip(phaseLabel(p), n, "");
+        b.dataset.p = String(p.id);
+        b.title = p.range;
+        b.addEventListener("click", function(){ setPhase(p.id); });
+        phaseBox.appendChild(b);
+      });
+    }
   }
 
   function chipCounts(key){
@@ -927,8 +1175,8 @@
       b.dataset.era = String(y);
       b.dataset.zero = n ? "0" : "1";
       b.setAttribute("aria-pressed", on ? "true" : "false");
-      b.setAttribute("aria-label", ERAS[i].label + " " + n + "건 " + pctText(n, total));
-      b.title = ERAS[i].label + " · " + n + "건 (" + pctText(n, total) + ")" + (n ? " — 눌러 이 연대만 보기" : "");
+      b.setAttribute("aria-label", ERAS[i].label + " " + T("nRec", {n: n}) + " " + pctText(n, total));
+      b.title = ERAS[i].label + " · " + T("nRec", {n: n}) + " (" + pctText(n, total) + ")" + (n ? (lang === "en" ? " — click to see this era only" : " — 눌러 이 연대만 보기") : "");
       b.innerHTML = n ? "<span>" + n + "</span>" : "";
       b.addEventListener("click", function(){ setEra(state.era === y ? 0 : y); });
       tdBar.appendChild(b);
@@ -939,7 +1187,7 @@
         var y = ERAS[i].y, on = state.era === y;
         var li = document.createElement("li");
         li.innerHTML = '<button type="button" data-era="' + y + '"' + (on ? ' class="on"' : "") +
-          ' aria-pressed="' + (on ? "true" : "false") + '" title="' + esc(ERAS[i].label) + " " + n + '건">' +
+          ' aria-pressed="' + (on ? "true" : "false") + '" title="' + esc(ERAS[i].label) + " " + T("nRec", {n: n}) + '">' +
           '<span class="sw" style="background:' + ERA_COLORS[i] + '"></span>' +
           '<span class="lb">' + ERA_SHORT[i] + '</span>' +
           '<span class="vv">' + n + '</span>' +
@@ -947,11 +1195,11 @@
         tdLegend.appendChild(li);
       });
     }
-    if(tdTotal) tdTotal.textContent = total + "건" + (hasFilter() ? " · 조건 반영" : " · 2005 — 2025");
+    if(tdTotal) tdTotal.textContent = hasFilter() ? T("distTotalFiltered", {n: total}) : T("distTotal", {n: total});
     if(tdNote){
       tdNote.textContent = state.era
-        ? ERAS[eraIndex(state.era)].label + " 선택 · 목록 " + shown.length + "건 · 다시 누르면 해제"
-        : "막대나 범례를 누르면 그 연대만 봅니다";
+        ? T("distNoteSel", {label: ERAS[eraIndex(state.era)].label, n: shown.length})
+        : T("distNote");
     }
   }
   if(tdLegend){
@@ -974,12 +1222,17 @@
     shown.forEach(function(e){
       var idx = TL.indexOf(e);
       var li = document.createElement("li");
-      li.className = "ev" + (e.hi ? " hi" : "");
+      var tag = cmpA === idx ? "A" : cmpB === idx ? "B" : "⇄";
+      li.className = "ev" + (e.hi ? " hi" : "") + (cmpA === idx ? " sel-a" : "") + (cmpB === idx ? " sel-b" : "");
       li.dataset.phase = String(e.phase);
       li.dataset.i = String(idx);
       li.innerHTML = '<span class="d">' + esc(e.date) + '</span><span class="dot" aria-hidden="true"></span>' +
-        '<span class="c"><b>' + hl(e.title) + '</b><span>' + hl(e.desc) + '</span></span>';
+        '<span class="c"><b>' + hl(tt(e)) + '</b><span>' + hl(tdd(e)) + '</span></span>' +
+        '<button class="cmp-btn" type="button" data-cmp="' + idx + '" title="' + esc(T("pick")) + '" aria-label="' + esc(T("pick") + ": " + e.date + " " + tt(e)) + '">' + tag + '</button>';
       listEl.appendChild(li);
+    });
+    Array.prototype.forEach.call(listEl.querySelectorAll(".cmp-btn"), function(b){
+      b.addEventListener("click", function(){ cmpAssign(Number(b.dataset.cmp)); });
     });
     if(emptyEl) emptyEl.hidden = shown.length > 0;
 
@@ -989,24 +1242,25 @@
     }
 
     var all = TL.length;
-    if(countEl) countEl.textContent = hasFilter() ? shown.length + " / " + all + "건" : all + "건 · 5단계";
-    if(csvCountEl) csvCountEl.textContent = shown.length + "건";
+    if(countEl) countEl.textContent = hasFilter() ? T("countFiltered", {n: shown.length, all: all}) : T("countAll", {n: all});
+    if(csvCountEl) csvCountEl.textContent = T("nRec", {n: shown.length});
     if(csvBtn){
       csvBtn.disabled = shown.length === 0;
       csvBtn.setAttribute("aria-disabled", shown.length === 0 ? "true" : "false");
     }
-    if(docCountEl) docCountEl.textContent = shown.length + "건";
+    if(docCountEl) docCountEl.textContent = T("nRec", {n: shown.length});
     if(docBtn){
       docBtn.disabled = shown.length === 0;
       docBtn.setAttribute("aria-disabled", shown.length === 0 ? "true" : "false");
     }
     if(liveEl){
       var base = hasFilter()
-        ? "조건에 맞는 연혁 <b>" + shown.length + "건</b> / 전체 " + all + "건" + (conditionText() ? '<span class="sep">·</span>' + esc(conditionText()) : "")
-        : "전체 <b>" + all + "건</b> · 5단계<span class='sep'>·</span>";
-      liveEl.innerHTML = base + (shown.length && hasFilter() ? '<span class="sep">·</span>CSV · .doc 내려받기 가능' : "") +
-        '<span class="ts-hint"><kbd>/</kbd> 검색 · <kbd>Esc</kbd> 지우기</span>';
+        ? T("liveFiltered", {n: shown.length, all: all}) + (conditionText() ? '<span class="sep">·</span>' + esc(conditionText()) : "")
+        : T("liveAll", {n: all}) + "<span class='sep'>·</span>";
+      liveEl.innerHTML = base + (shown.length && hasFilter() ? '<span class="sep">·</span>' + (lang === "en" ? "CSV and .doc export ready" : "CSV · .doc 내려받기 가능") : "") +
+        '<span class="ts-hint"><kbd>/</kbd> ' + (lang === "en" ? "search · <kbd>Esc</kbd> to clear" : "검색 · <kbd>Esc</kbd> 지우기") + '</span>';
     }
+    renderCompare();
   }
 
   function setPhase(p){ state.phase = p; update(); }
@@ -1093,8 +1347,8 @@
     var label = btn.querySelector("#csvLabel");
     if(!label) return;
     btn.classList.add("done");
-    label.textContent = "✓ 내려받음";
-    setTimeout(function(){ btn.classList.remove("done"); label.textContent = "CSV 내려받기"; }, 1700);
+    label.textContent = T("csvDone");
+    setTimeout(function(){ btn.classList.remove("done"); label.textContent = T("csvLabel"); }, 1700);
   }
   if(csvBtn) csvBtn.addEventListener("click", function(){
     var list = filtered();
@@ -1104,7 +1358,7 @@
   var orgCsv = document.getElementById("orgCsv");
   if(orgCsv) orgCsv.addEventListener("click", function(){
     var res = downloadCsv(TL, false);
-    if(res){ orgCsv.classList.add("done"); var prev = orgCsv.innerHTML; orgCsv.textContent = "✓ 전체 24건 내려받음";
+    if(res){ orgCsv.classList.add("done"); var prev = orgCsv.innerHTML; orgCsv.textContent = T("orgCsvDone", {n: TL.length});
       setTimeout(function(){ orgCsv.classList.remove("done"); orgCsv.innerHTML = prev; }, 1700); }
   });
 
@@ -1305,8 +1559,8 @@
   function flashDoc(btn){
     if(!btn) return;
     btn.classList.add("done");
-    if(docLabelEl) docLabelEl.textContent = "✓ 내려받음";
-    setTimeout(function(){ btn.classList.remove("done"); if(docLabelEl) docLabelEl.textContent = "연혁 조사 보고서(.doc) 내보내기"; }, 1900);
+    if(docLabelEl) docLabelEl.textContent = T("csvDone");
+    setTimeout(function(){ btn.classList.remove("done"); if(docLabelEl) docLabelEl.textContent = T("docLabel"); }, 1900);
   }
   if(docBtn) docBtn.addEventListener("click", function(){
     var built = downloadDoc(filtered(), hasFilter());
@@ -1357,6 +1611,143 @@
     setTimeout(function(){ li.classList.remove("focus"); }, 2600);
   }
 
+  /* ── two-period comparison ── */
+  var cmpA = 0, cmpB = 22, nextSlot = "a";
+  var cmpAEl = document.getElementById("cmpA");
+  var cmpBEl = document.getElementById("cmpB");
+  var cmpGrid = document.getElementById("cmpGrid");
+  var cmpStatus = document.getElementById("cmpStatus");
+  var cmpSwap = document.getElementById("cmpSwap");
+  var cmpPresets = document.getElementById("cmpPresets");
+
+  function monthIdx(d){ var p = d.split(".").map(function(x){ return parseInt(x, 10); }); return p[0] * 12 + (p[1] - 1); }
+
+  function buildCmpSelects(){
+    [ [cmpAEl, cmpA], [cmpBEl, cmpB] ].forEach(function(pair){
+      var sel = pair[0];
+      if(!sel) return;
+      sel.innerHTML = "";
+      PHASES.forEach(function(p){
+        var g = document.createElement("optgroup");
+        g.label = phaseLabel(p);
+        TL.forEach(function(e, i){
+          if(e.phase !== p.id) return;
+          var o = document.createElement("option");
+          o.value = String(i);
+          o.textContent = e.date + " · " + tt(e);
+          g.appendChild(o);
+        });
+        sel.appendChild(g);
+      });
+      sel.value = String(pair[1]);
+    });
+  }
+
+  function sideOf(i){
+    var e = TL[i], p = PHASES[e.phase - 1];
+    var inPhase = TL.filter(function(x){ return x.phase === e.phase; });
+    var k = inPhase.indexOf(e) + 1, n = inPhase.length;
+    var prev = i > 0 ? TL[i - 1] : null;
+    var next = i < TL.length - 1 ? TL[i + 1] : null;
+    var ctx = [
+      lang === "en" ? PHASE_CTX_EN[e.phase - 1] : PHASE_CTX[e.phase - 1],
+      prev
+        ? T("cmpPrev", {date: prev.date, title: tt(prev), gap: T("gapAgo", {gap: gapBetween(prev.date, e.date)})})
+        : T("cmpFirst")
+    ];
+    var ach = [tdd(e), T("cmpRank", {k: k, n: n}) + (e.hi ? T("cmpMajor") : "")];
+    var trn = [];
+    if(k === 1) trn.push(T("cmpOpen", {ph: phaseLabel(p)}));
+    if(e.title.indexOf("이사장 취임") > -1) trn.push(T("cmpChair"));
+    if(k === n) trn.push(T("cmpClose", {ph: phaseLabel(p)}));
+    if(next) trn.push(T("cmpNext", {gap: T("gapLater", {gap: gapBetween(e.date, next.date)}), date: next.date, title: tt(next)}));
+    else trn.push(T("cmpLast"));
+    return {e: e, p: p, ctx: ctx, ach: ach, trn: trn};
+  }
+
+  function cmpCell(side, tag, items){
+    var body = items.map(function(txt, i){
+      return "<p>" + (i === 0 ? '<span class="side-tag" aria-hidden="true">' + tag.toUpperCase() + "</span>" : "") + esc(txt) + "</p>";
+    }).join("");
+    return '<div class="cg-cell" data-side="' + tag + '">' + body + "</div>";
+  }
+  function cmpHeadCell(side, tag){
+    var s = side;
+    return '<div class="cg-cell" data-side="' + tag + '">' +
+      '<span class="cc-tag" aria-hidden="true">' + tag.toUpperCase() + '</span>' +
+      '<span class="cc-date">' + esc(s.e.date) + '</span>' +
+      '<p class="cc-title">' + esc(tt(s.e)) + '</p>' +
+      '<p class="cc-meta"><span>' + esc(phaseLabel(s.p)) + '</span><span>' + esc(s.p.range) + '</span>' +
+      (s.e.hi ? '<span class="mj">' + (lang === "en" ? "major" : "주요") + '</span>' : "") + '</p></div>';
+  }
+
+  function renderCompare(){
+    if(!cmpGrid) return;
+    if(cmpAEl) cmpAEl.value = String(cmpA);
+    if(cmpBEl) cmpBEl.value = String(cmpB);
+    var A = sideOf(cmpA), B = sideOf(cmpB);
+    cmpGrid.innerHTML =
+      '<div class="cg-row cg-top"><div class="cg-lab"></div>' + cmpHeadCell(A, "a") + cmpHeadCell(B, "b") + '</div>' +
+      '<div class="cg-row"><div class="cg-lab">' + T("labelBg") + '</div>' + cmpCell(A, "a", A.ctx) + cmpCell(B, "b", B.ctx) + '</div>' +
+      '<div class="cg-row"><div class="cg-lab">' + T("labelAch") + '</div>' + cmpCell(A, "a", A.ach) + cmpCell(B, "b", B.ach) + '</div>' +
+      '<div class="cg-row"><div class="cg-lab">' + T("labelTurn") + '</div>' + cmpCell(A, "a", A.trn) + cmpCell(B, "b", B.trn) + '</div>';
+    if(cmpStatus){
+      cmpStatus.innerHTML = T("cmpStatus", {
+        a: esc(TL[cmpA].date),
+        b: esc(TL[cmpB].date)
+      });
+    }
+    if(cmpPresets){
+      Array.prototype.forEach.call(cmpPresets.querySelectorAll("button"), function(b){
+        b.classList.toggle("on", Number(b.dataset.a) === cmpA && Number(b.dataset.b) === cmpB);
+      });
+    }
+  }
+
+  function setSlot(slot, i){
+    if(slot === "a"){ if(i === cmpB) cmpB = cmpA; cmpA = i; }
+    else { if(i === cmpA) cmpA = cmpB; cmpB = i; }
+    renderCompare();
+    if(listEl) renderListBadges();
+  }
+  function renderListBadges(){
+    Array.prototype.forEach.call(listEl.querySelectorAll(".ev"), function(li){
+      var idx = Number(li.dataset.i);
+      li.classList.toggle("sel-a", idx === cmpA);
+      li.classList.toggle("sel-b", idx === cmpB);
+      var b = li.querySelector(".cmp-btn");
+      if(b) b.textContent = idx === cmpA ? "A" : idx === cmpB ? "B" : "⇄";
+    });
+  }
+  function scrollToCmp(){
+    var el = document.getElementById("compare");
+    if(!el) return;
+    el.scrollIntoView({behavior: "smooth", block: "start"});
+    el.classList.add("flash");
+    setTimeout(function(){ el.classList.remove("flash"); }, 1600);
+  }
+  function cmpAssign(i){
+    if(i === cmpA && i === cmpB) return;
+    var slot = nextSlot;
+    if(slot === "a" && i === cmpB) slot = "b";
+    if(slot === "b" && i === cmpA) slot = "a";
+    nextSlot = slot === "a" ? "b" : "a";
+    setSlot(slot, i);
+    if(slot === "b") scrollToCmp();
+  }
+  if(cmpAEl) cmpAEl.addEventListener("change", function(){ setSlot("a", Number(cmpAEl.value)); nextSlot = "b"; });
+  if(cmpBEl) cmpBEl.addEventListener("change", function(){ setSlot("b", Number(cmpBEl.value)); nextSlot = "a"; });
+  if(cmpSwap) cmpSwap.addEventListener("click", function(){ var t = cmpA; cmpA = cmpB; cmpB = t; nextSlot = "a"; renderCompare(); if(listEl) renderListBadges(); });
+  if(cmpPresets) cmpPresets.addEventListener("click", function(ev){
+    var t = ev.target;
+    while(t && t !== cmpPresets && !(t.dataset && t.dataset.a)) t = t.parentElement;
+    if(!t || t === cmpPresets) return;
+    cmpA = Number(t.dataset.a); cmpB = Number(t.dataset.b); nextSlot = "a";
+    renderCompare(); if(listEl) renderListBadges();
+  });
+
+  buildChips();
+  buildCmpSelects();
   if(listEl) update();
 
   /* count-up */
@@ -1395,6 +1786,89 @@
   } else {
     document.querySelectorAll(".bar .fill").forEach(function(f){ f.style.width = (Number(f.dataset.w) / 7 * 100) + "%"; });
   }
+
+  /* ── KO / EN switching ── */
+  var TITLES = {
+    ko: "은평구시설관리공단 기관변천사 — 인터랙티브 웹사이트 쇼케이스",
+    en: "Eunpyeong-gu Facility Management Corporation — a 20-year institutional history"
+  };
+  var DESCS = {
+    ko: "은평구시설관리공단 20년의 기관변천사를 스크롤 서사와 타임라인으로 담은 인터랙티브 웹사이트. 연혁 24건·5단계·역대 이사장·사업현황을 한눈에.",
+    en: "An interactive site that reads twenty years of the Eunpyeong-gu Facility Management Corporation as a scrolling narrative and timeline: 24 records, five phases, seven chairs."
+  };
+
+  function applyStatic(l){
+    document.querySelectorAll("[data-en]").forEach(function(el){
+      if(el.dataset.ko === undefined) el.dataset.ko = el.innerHTML;
+      el.innerHTML = l === "en" ? el.dataset.en : el.dataset.ko;
+    });
+    document.querySelectorAll("[data-en-html]").forEach(function(el){
+      if(el.dataset.koHtml === undefined) el.dataset.koHtml = el.innerHTML;
+      el.innerHTML = l === "en" ? el.dataset.enHtml : el.dataset.koHtml;
+    });
+    document.querySelectorAll("[data-en-aria]").forEach(function(el){
+      if(el.dataset.koAria === undefined) el.dataset.koAria = el.getAttribute("aria-label") || "";
+      el.setAttribute("aria-label", l === "en" ? el.dataset.enAria : el.dataset.koAria);
+    });
+    document.querySelectorAll("[data-en-title]").forEach(function(el){
+      if(el.dataset.koTitle === undefined) el.dataset.koTitle = el.getAttribute("title") || "";
+      el.setAttribute("title", l === "en" ? el.dataset.enTitle : el.dataset.koTitle);
+    });
+    document.querySelectorAll("[data-en-placeholder]").forEach(function(el){
+      if(el.dataset.koPlaceholder === undefined) el.dataset.koPlaceholder = el.getAttribute("placeholder") || "";
+      el.setAttribute("placeholder", l === "en" ? el.dataset.enPlaceholder : el.dataset.koPlaceholder);
+    });
+    document.title = TITLES[l];
+    var md = document.querySelector('meta[name="description"]');
+    if(md) md.setAttribute("content", DESCS[l]);
+    var ogt = document.querySelector('meta[property="og:title"]');
+    if(ogt) ogt.setAttribute("content", TITLES[l]);
+    var ogd = document.querySelector('meta[property="og:description"]');
+    if(ogd) ogd.setAttribute("content", DESCS[l]);
+  }
+
+  function setLang(l, save){
+    l = l === "en" ? "en" : "ko";
+    lang = l;
+    document.documentElement.lang = l;
+    applyStatic(l);
+    if(queryEl){
+      var narrow = window.matchMedia && window.matchMedia("(max-width:700px)").matches;
+      queryEl.placeholder = l === "en"
+        ? (narrow ? "Search 24 records — parking…" : "Search 24 records — parking, certification, chair…")
+        : (narrow ? "연혁 24건 검색 — 주차…" : "20년 연혁 24건 키워드 검색 — 주차, 인증, 이사장…");
+    }
+    var btns = document.querySelectorAll(".lang .lg");
+    Array.prototype.forEach.call(btns, function(b){
+      var on = b.dataset.setlang === l;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    buildChips();
+    buildCmpSelects();
+    renderLeaders();
+    labelTicks();
+    if(listEl) update();
+    if(save){
+      try{ localStorage.setItem("eun-lang", l); }catch(e){}
+      try{
+        var u = new URL(location.href);
+        if(l === "en") u.searchParams.set("lang", "en"); else u.searchParams.delete("lang");
+        history.replaceState(null, "", u.toString());
+      }catch(e){}
+    }
+  }
+  Array.prototype.forEach.call(document.querySelectorAll(".lang .lg"), function(b){
+    b.addEventListener("click", function(){ setLang(b.dataset.setlang, true); });
+  });
+
+  var initLang = "ko";
+  try{
+    var qp = new URLSearchParams(location.search).get("lang");
+    if(qp === "en" || qp === "ko") initLang = qp;
+    else if(localStorage.getItem("eun-lang") === "en") initLang = "en";
+  }catch(e){}
+  setLang(initLang, false);
 })();
 </script>
 </body>
