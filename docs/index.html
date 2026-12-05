@@ -1948,8 +1948,13 @@
       sign: "결재", signDraft: "담당", signRev: "검토", signApp: "승인",
       p1: "이 요약서는 은평구시설관리공단(은평 기록관)이 2005년 설립 근거를 세운 때부터 2025년 제8대 이사장이 취임하기까지 20년 기관변천을 {scope} 정리한 것입니다.",
       scopeAll: "공개 연혁 {all}건 전체로", scopeSome: "공개 연혁 {all}건 가운데 조회 조건에 해당하는 {n}건으로",
-      p2: "연대별로는 {maxEra}({maxC}건, {maxP})이 가장 많고 {minEra}({minC}건, {minP})이 가장 적습니다. 유형별로는 {maxType}({maxTC}건, {maxTP})이 가장 많습니다. 공개 연혁에서 강조 표시된 주요 이정표는 {m}건입니다.",
+      eraOne: "이 조건의 기록은 {maxEra} 한 시대에만 있습니다.",
+      eraMany: "연대별로는 {maxEra}({maxC}건, {maxP})이 가장 많고, 기록이 있는 시대 가운데 {minEra}({minC}건, {minP})이 가장 적습니다.",
+      typeOne: "유형은 모두 {maxType}({maxTC}건)입니다.",
+      typeMany: "유형별로는 {maxType}({maxTC}건, {maxTP})이 가장 많습니다.",
+      mileLine: "공개 연혁에서 강조 표시된 주요 이정표는 {m}건입니다.",
       p3: "수록된 이정표 가운데 첫 기록은 {firstDate} {firstTitle}, 마지막 기록은 {lastDate} {lastTitle}입니다.",
+      p3one: "수록된 이정표는 {firstDate} {firstTitle} 한 건입니다.",
       p4: "건수는 공개 자료에 실린 항목 수이며 실제 활동량과 같지 않습니다. 5단계와 유형은 사건의 성격에 따른 편집상 구분으로, 공단의 공식 구분이 아닙니다.",
       n1: "① 자료 기준일은 2026-04-08이며, 그 뒤에 공개된 자료는 반영하지 않았다.",
       n2: "② 2019 — 2024년 연혁은 공개 자료에 없어 해당 기간이 비어 있다.",
@@ -1981,8 +1986,13 @@
       sign: "Sign", signDraft: "Draft", signRev: "Review", signApp: "Approve",
       p1: "This summary reads twenty years of the Eunpyeong-gu Facility Management Corporation — from the founding ordinance of 2005 to the eighth chair taking office in 2025 — {scope}.",
       scopeAll: "across all {all} published records", scopeSome: "as {n} of the {all} published records, in the filter set on the site",
-      p2: "By era, {maxEra} holds the most ({maxC}, {maxP}) and {minEra} the fewest ({minC}, {minP}). By topic, {maxType} holds the most ({maxTC}, {maxTP}). {m} records are flagged as major milestones in the published timeline.",
+      eraOne: "Every record under this filter sits in {maxEra}.",
+      eraMany: "By era, {maxEra} holds the most ({maxC}, {maxP}) and {minEra} the fewest among eras with records ({minC}, {minP}).",
+      typeOne: "All of them are {maxType} ({maxTC}).",
+      typeMany: "By topic, {maxType} holds the most ({maxTC}, {maxTP}).",
+      mileLine: "{m} records are flagged as major milestones in the published timeline.",
       p3: "The first milestone listed is {firstDate} — {firstTitle}; the last is {lastDate} — {lastTitle}.",
+      p3one: "The only milestone listed is {firstDate} — {firstTitle}.",
       p4: "Counts are the number of items in the published record, not the volume of activity. The five phases and the topics are an editorial grouping by the nature of each event, not the corporation's own classification.",
       n1: "(1) The source basis is 8 April 2026; material published after that date is not reflected.",
       n2: "(2) No records are published for 2019–2024, so that span is empty.",
@@ -2010,7 +2020,6 @@
     var n = list.length, all = TL.length;
     var tt = function(e){ return (en && e.en) ? e.en.t : e.title; };
     var td = function(e){ return (en && e.en) ? e.en.d : e.desc; };
-    var th = function(p){ return (en && p.en) ? p.en : p.label; };
     var counts = ERAS.map(function(p){ return list.filter(function(e){ return eraOf(e.date) === p.y; }).length; });
     var matrix = ERAS.map(function(){ var r = {}; TYPES.forEach(function(x){ r[x.id] = 0; }); return r; });
     var typeTotals = {};
@@ -2074,7 +2083,8 @@
     /* 표 3 — 시대 × 유형 구성 */
     var mxHead = "<th " + TH_ST + ">" + S.thEra + "</th>";
     TYPES.forEach(function(x){ mxHead += "<th " + TH_ST + ' style="border:0.5pt solid #a9a19a;background:' + TYPE_COLORS[x.id] + ';color:#fff;padding:2.5pt 3pt;font-size:7.5pt;font-weight:bold;text-align:center;vertical-align:middle">' + esc(typeLabel(x)) + "</th>"; });
-    mxHead += "<th " + TH_ST + ">" + S.thTotal + "</th>";    var mxBody = "";
+    mxHead += "<th " + TH_ST + ">" + S.thTotal + "</th>";
+    var mxBody = "";
     ERAS.forEach(function(p, i){
       var rowN = counts[i];
       mxBody += "<tr><td " + tdSt("center", "font-family:Consolas,monospace;font-size:8pt") + ">" + ERA_SHORT[i] + "</td>";
@@ -2109,12 +2119,19 @@
       : '<p class="note">' + esc(S.noMark) + "</p>";
 
     /* 요약 문단 */
-    var mx = 0, mn = 0;
-    counts.forEach(function(c, i){ if(c > counts[mx]) mx = i; if(c < counts[mn]) mn = i; });
+    var mx = 0, mn = -1;
+    counts.forEach(function(c, i){
+      if(c > counts[mx]) mx = i;
+      if(c > 0 && (mn < 0 || c < counts[mn])) mn = i;
+    });
+    if(mn < 0) mn = mx;
     var topType = TYPES[0], topTypeN = 0;
     TYPES.forEach(function(x){ if(typeTotals[x.id] > topTypeN){ topTypeN = typeTotals[x.id]; topType = x; } });
     var firstMajor = majors[0] || null, lastMajor = majors[majors.length - 1] || null;
-    var p2 = S.p2.split("{maxEra}").join(ERAS[mx].label)
+    var p2t = ((n && counts[mx] === counts[mn]) ? S.eraOne : S.eraMany)
+      + " " + ((n && topTypeN === n) ? S.typeOne : S.typeMany)
+      + " " + S.mileLine;
+    var p2 = p2t.split("{maxEra}").join(ERAS[mx].label)
       .split("{maxC}").join(String(counts[mx]))
       .split("{maxP}").join(pctText(counts[mx], n))
       .split("{minEra}").join(ERAS[mn].label)
@@ -2124,7 +2141,7 @@
       .split("{maxTC}").join(String(topTypeN))
       .split("{maxTP}").join(pctText(topTypeN, n))
       .split("{m}").join(String(majors.length));
-    var p3 = firstMajor ? S.p3.split("{firstDate}").join(firstMajor.date)
+    var p3 = firstMajor ? (firstMajor === lastMajor ? S.p3one : S.p3).split("{firstDate}").join(firstMajor.date)
       .split("{firstTitle}").join(tt(firstMajor))
       .split("{lastDate}").join(lastMajor.date)
       .split("{lastTitle}").join(tt(lastMajor)) : "";
