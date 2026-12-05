@@ -189,7 +189,7 @@
   .ev mark{background:#f6e4d2;color:var(--copper-d);padding:0 1px;border-radius:2px}
   .axis .tick.off{opacity:.16}
   .axis .tick.off:hover{opacity:.5}
-  .tl-empty{margin-top:6px;border:1px dashed var(--line2);background:var(--paper2);padding:22px 20px;text-align:center}
+  .tl-empty{margin:2px 0 16px;border:1px dashed var(--line2);background:var(--paper2);padding:22px 20px;text-align:center}
   .tl-empty[hidden]{display:none}
   .tl-empty p{font-size:13px;color:var(--muted);line-height:1.8}
   .tl-empty p b{display:block;font-family:var(--serif);font-size:16px;color:var(--ink);font-weight:600;margin-bottom:5px}
@@ -415,13 +415,14 @@
       <p class="ts-live" id="tlLive" aria-live="polite">전체 <b>24건</b> · 5단계<span class="sep">·</span>엑셀에서 한글 깨짐 없이 열리는 UTF-8 BOM CSV<span class="ts-hint"><kbd>/</kbd> 검색 · <kbd>Esc</kbd> 지우기</span></p>
     </div>
 
-    <div class="axis" id="axis" aria-hidden="true"></div>
-    <ol class="events" id="events"></ol>
     <div class="tl-empty" id="tlEmpty" hidden>
       <p><b>조건에 맞는 연혁이 없습니다.</b>다른 낱말로 찾거나, 연대·단계 필터를 풀어 보세요.</p>
       <p>예: <button class="lnk" type="button" data-q="주차">주차</button> · <button class="lnk" type="button" data-q="인증">인증</button> · <button class="lnk" type="button" data-q="이사장">이사장</button></p>
       <button class="mini-btn" id="tlReset" type="button">필터 모두 지우기</button>
     </div>
+
+    <div class="axis" id="axis" aria-hidden="true"></div>
+    <ol class="events" id="events"></ol>
 
     <p class="foot-note">표시된 연혁은 공단이 공개한 연혁 자료를 기준으로 정리했습니다(확인 2026-04-08). 공개 자료에 없는 항목(예: 제6대 이사장 재임 기간)은 비워 두었습니다.</p>
   </div>
