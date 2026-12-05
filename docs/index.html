@@ -155,6 +155,62 @@
     .ev .c{padding-left:0}
   }
 
+  /* timeline search · filter · csv */
+  .tl-search{border:1px solid var(--line);background:#fff;padding:15px 17px 13px;margin:0 0 20px}
+  .ts-row{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}
+  .ts-field{flex:1 1 260px;min-width:0;display:flex;align-items:center;gap:8px;border:1px solid var(--line2);background:var(--paper);padding:0 10px;transition:.16s}
+  .ts-field:focus-within{border-color:var(--ink);background:#fff;box-shadow:0 0 0 3px rgba(28,25,23,.07)}
+  .ts-field .ico{font-size:12px;line-height:1;opacity:.65;flex:none}
+  .ts-field input{flex:1 1 auto;min-width:0;width:100%;border:0;background:none;font:inherit;font-size:13.5px;color:var(--ink);padding:10px 0;outline:none;letter-spacing:-.01em}
+  .ts-field input::placeholder{color:var(--soft)}
+  .ts-field input::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
+  .ts-clear{flex:none;width:20px;height:20px;border-radius:50%;background:var(--paper3);color:var(--muted);font-size:13px;line-height:1;display:inline-flex;align-items:center;justify-content:center}
+  .ts-clear:hover{background:var(--line2);color:var(--ink)}
+  .ts-clear[hidden]{display:none}
+  .ts-csv{flex:none;display:inline-flex;align-items:center;gap:7px;background:var(--ink);color:#faf9f7;padding:0 14px;min-height:40px;
+    font-size:12.5px;font-weight:600;border-radius:3px;transition:.16s;letter-spacing:-.01em;white-space:nowrap}
+  .ts-csv i{font-family:var(--mono);font-size:10px;font-style:normal;color:#c9c4bd;background:#33302c;border-radius:999px;padding:1px 7px}
+  .ts-csv:hover{background:#000}
+  .ts-csv.done{background:var(--copper)}
+  .ts-csv:disabled{background:var(--line2);color:var(--soft);cursor:not-allowed}
+  .ts-csv:disabled i{background:rgba(250,249,247,.35);color:var(--soft)}
+  .ts-filters{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:11px}
+  .ts-group{display:flex;flex-wrap:wrap;gap:5px;align-items:center;min-width:0}
+  .ts-group .lbl{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;color:var(--soft);text-transform:uppercase;margin-right:3px}
+  .phase.none{opacity:.42}
+  .phase.era{border-style:dashed}
+  .phase.era.on{background:var(--copper);border-color:var(--copper);color:#fff;border-style:solid}
+  .phase.era.on i{color:#f3e3d8}
+  .ts-live{margin-top:10px;padding-top:9px;border-top:1px solid var(--line);font-family:var(--mono);font-size:10.5px;line-height:1.6;color:var(--soft);letter-spacing:0}
+  .ts-live b{color:var(--ink);font-weight:600}
+  .ts-live .sep{margin:0 5px;color:var(--line2)}
+  .ts-hint{float:right;color:var(--soft)}
+  .ts-hint kbd{font-family:var(--mono);font-size:9.5px;border:1px solid var(--line2);border-bottom-width:2px;border-radius:3px;padding:0 4px;background:var(--paper);color:var(--muted)}
+  .ev mark{background:#f6e4d2;color:var(--copper-d);padding:0 1px;border-radius:2px}
+  .axis .tick.off{opacity:.16}
+  .axis .tick.off:hover{opacity:.5}
+  .tl-empty{margin-top:6px;border:1px dashed var(--line2);background:var(--paper2);padding:22px 20px;text-align:center}
+  .tl-empty[hidden]{display:none}
+  .tl-empty p{font-size:13px;color:var(--muted);line-height:1.8}
+  .tl-empty p b{display:block;font-family:var(--serif);font-size:16px;color:var(--ink);font-weight:600;margin-bottom:5px}
+  .tl-empty .lnk{border-bottom:1px solid var(--line2);color:var(--ink)}
+  .tl-empty .lnk:hover{border-color:var(--ink)}
+  .tl-empty .mini-btn{margin-top:12px}
+  .mini-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line2);background:#fff;border-radius:4px;
+    padding:7px 12px;font-size:12px;color:var(--ink);transition:.16s;line-height:1.4}
+  .mini-btn:hover{border-color:var(--ink);background:var(--paper2)}
+  .mini-btn.done{background:var(--copper);border-color:var(--copper);color:#fff}
+  .org-tools{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+  @media (max-width:700px){
+    .tl-search{padding:12px 12px 11px;margin-bottom:16px}
+    .ts-field{flex:1 1 100%}
+    .ts-field input{font-size:16px;padding:9px 0}
+    .ts-csv{flex:1 1 100%;justify-content:center}
+    .ts-filters{gap:7px 12px}
+    .phase{padding:5px 10px;font-size:12px}
+    .ts-hint{display:none}
+  }
+
   /* preview */
   .shots{display:grid;gap:13px}
   .shots figure{border:1px solid var(--line2);background:#fff;padding:6px}
@@ -333,16 +389,39 @@
     <div class="sec-head">
       <div>
         <p class="sec-no">02 / 연혁 타임라인</p>
-        <h2>단계를 눌러 그 시기를 봅니다</h2>
-        <p>아래 축의 점은 연혁 한 건입니다. 점을 누르면 해당 항목으로 이동하고, 단계 버튼으로 시기를 좁힐 수 있습니다.</p>
+        <h2>24건을 찾고, 걸러 보고, 내려받습니다</h2>
+        <p>아래 축의 점은 연혁 한 건입니다. 키워드로 찾거나 연대·단계로 좁힌 뒤, 지금 보이는 목록을 엑셀에서 바로 열리는 CSV로 내려받을 수 있습니다.</p>
       </div>
       <p class="mono" id="tlCount" style="font-size:11px;color:var(--soft)">24건 · 5단계</p>
     </div>
 
-    <div class="axis" id="axis" aria-hidden="true"></div>
+    <div class="tl-search" id="timeline-search">
+      <div class="ts-row">
+        <form class="ts-field" role="search" onsubmit="return false">
+          <span class="ico" aria-hidden="true">🔍</span>
+          <input id="tlQuery" type="search" inputmode="search" autocomplete="off" spellcheck="false"
+            placeholder="20년 연혁 24건 키워드 검색 — 주차, 인증, 이사장…"
+            aria-label="연혁 키워드 검색" aria-controls="events" aria-describedby="tlLive">
+          <button class="ts-clear" id="tlClear" type="button" aria-label="검색어 지우기" hidden>×</button>
+        </form>
+        <button class="ts-csv" id="tlCsv" type="button" title="지금 보이는 연혁을 UTF-8 BOM CSV로 내려받기">
+          <span aria-hidden="true">⤓</span> <span id="csvLabel">CSV 내려받기</span> <i id="csvCount">24건</i>
+        </button>
+      </div>
+      <div class="ts-filters">
+        <div class="ts-group" id="eraChips" role="group" aria-label="연대 필터"><span class="lbl">연대</span></div>
+        <div class="ts-group" id="phases" role="group" aria-label="단계 선택"><span class="lbl">단계</span></div>
+      </div>
+      <p class="ts-live" id="tlLive" aria-live="polite">전체 <b>24건</b> · 5단계<span class="sep">·</span>엑셀에서 한글 깨짐 없이 열리는 UTF-8 BOM CSV<span class="ts-hint"><kbd>/</kbd> 검색 · <kbd>Esc</kbd> 지우기</span></p>
+    </div>
 
-    <div class="tl-tools" id="phases" role="group" aria-label="단계 선택"></div>
+    <div class="axis" id="axis" aria-hidden="true"></div>
     <ol class="events" id="events"></ol>
+    <div class="tl-empty" id="tlEmpty" hidden>
+      <p><b>조건에 맞는 연혁이 없습니다.</b>다른 낱말로 찾거나, 연대·단계 필터를 풀어 보세요.</p>
+      <p>예: <button class="lnk" type="button" data-q="주차">주차</button> · <button class="lnk" type="button" data-q="인증">인증</button> · <button class="lnk" type="button" data-q="이사장">이사장</button></p>
+      <button class="mini-btn" id="tlReset" type="button">필터 모두 지우기</button>
+    </div>
 
     <p class="foot-note">표시된 연혁은 공단이 공개한 연혁 자료를 기준으로 정리했습니다(확인 2026-04-08). 공개 자료에 없는 항목(예: 제6대 이사장 재임 기간)은 비워 두었습니다.</p>
   </div>
@@ -396,6 +475,10 @@
           <li><span class="kk">홈페이지</span><span class="vv"><a href="https://efmc.or.kr" target="_blank" rel="noopener" style="border-bottom:1px solid var(--line2)">efmc.or.kr</a> — 주차·체육·시설관리 통합 서비스</span></li>
         </ul>
         <p class="foot-note">출처: 은평구시설관리공단 공개 자료 · 사이트 작성 기준일 2026-04-08</p>
+        <div class="org-tools">
+          <a class="mini-btn" href="#timeline-search">🔍 연혁 24건 검색·필터</a>
+          <button class="mini-btn" id="orgCsv" type="button">⤓ 전체 연혁 CSV</button>
+        </div>
       </div>
       <div>
         <div class="leaders" id="leaders"></div>
@@ -618,78 +701,309 @@
     });
   }
 
-  /* phases + events */
+  /* search · filters · events · csv */
   var phaseBox = document.getElementById("phases");
+  var eraBox = document.getElementById("eraChips");
   var listEl = document.getElementById("events");
   var countEl = document.getElementById("tlCount");
-  var active = 0;      /* 0 = 전체 */
-  var rows = [];
+  var liveEl = document.getElementById("tlLive");
+  var emptyEl = document.getElementById("tlEmpty");
+  var queryEl = document.getElementById("tlQuery");
+  var clearEl = document.getElementById("tlClear");
+  var csvBtn = document.getElementById("tlCsv");
+  var csvCountEl = document.getElementById("csvCount");
+  var state = {q: "", phase: 0, era: 0};   /* 0 = 전체 */
 
+  var ERAS = [
+    {y:2005, label:"2005 — 2009"},
+    {y:2010, label:"2010 — 2014"},
+    {y:2015, label:"2015 — 2019"},
+    {y:2020, label:"2020 — 2025"}
+  ];
+  function eraOf(date){
+    var y = yearOf(date);
+    return y < 2010 ? 2005 : y < 2015 ? 2010 : y < 2020 ? 2015 : 2020;
+  }
+  function eraText(e){
+    for(var i = 0; i < ERAS.length; i++){ if(ERAS[i].y === eraOf(e.date)) return ERAS[i].label; }
+    return "";
+  }
+  function phaseText(e){ return PHASES[e.phase - 1].label; }
+  function tokens(){
+    return state.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  }
+  function haystack(e){
+    return [e.date, e.phase + "단계", PHASES[e.phase - 1].range, e.title, e.desc].join(" ").toLowerCase();
+  }
+  function match(e, skip){
+    skip = skip || {};
+    if(!skip.era && state.era && eraOf(e.date) !== state.era) return false;
+    if(!skip.phase && state.phase && e.phase !== state.phase) return false;
+    var t = tokens();
+    if(!t.length) return true;
+    var h = haystack(e);
+    for(var i = 0; i < t.length; i++){ if(h.indexOf(t[i]) < 0) return false; }
+    return true;
+  }
+  function filtered(){ return TL.filter(function(e){ return match(e); }); }
+  function hasFilter(){ return !!(state.q.trim() || state.era || state.phase); }
+  function conditionText(){
+    var parts = [];
+    if(state.q.trim()) parts.push('검색 “' + state.q.trim() + '”');
+    if(state.era){ parts.push('연대 ' + ERAS.filter(function(x){ return x.y === state.era; })[0].label); }
+    if(state.phase){ parts.push(PHASES[state.phase - 1].label); }
+    return parts.join(" · ");
+  }
+
+  /* keyword highlight — escape first, then wrap matched spans */
+  function hl(text){
+    var s = String(text);
+    var t = tokens();
+    if(!t.length) return esc(s);
+    var lower = s.toLowerCase(), ranges = [];
+    t.forEach(function(tok){
+      var at = 0;
+      while((at = lower.indexOf(tok, at)) > -1){ ranges.push([at, at + tok.length]); at += tok.length; }
+    });
+    if(!ranges.length) return esc(s);
+    ranges.sort(function(a, b){ return a[0] - b[0] || b[1] - a[1]; });
+    var merged = [];
+    ranges.forEach(function(r){
+      var last = merged[merged.length - 1];
+      if(last && r[0] <= last[1]){ last[1] = Math.max(last[1], r[1]); }
+      else merged.push([r[0], r[1]]);
+    });
+    var out = "", cur = 0;
+    merged.forEach(function(r){
+      out += esc(s.slice(cur, r[0])) + "<mark>" + esc(s.slice(r[0], r[1])) + "</mark>";
+      cur = r[1];
+    });
+    return out + esc(s.slice(cur));
+  }
+
+  /* chip groups */
+  function chip(label, count, cls){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "phase" + (cls ? " " + cls : "");
+    b.innerHTML = esc(label) + ' <i>' + count + '</i>';
+    return b;
+  }
+  if(eraBox){
+    var allE = chip("전체 연대", TL.length, "era on");
+    allE.dataset.era = "0";
+    allE.addEventListener("click", function(){ setEra(0); });
+    eraBox.appendChild(allE);
+    ERAS.forEach(function(p){
+      var b = chip(p.label, TL.filter(function(e){ return eraOf(e.date) === p.y; }).length, "era");
+      b.dataset.era = String(p.y);
+      b.title = p.label + " 연혁";
+      b.addEventListener("click", function(){ setEra(p.y); });
+      eraBox.appendChild(b);
+    });
+  }
   if(phaseBox){
-    var all = document.createElement("button");
-    all.type = "button"; all.className = "phase on"; all.dataset.p = "0";
-    all.innerHTML = '전체 <i>24</i>';
-    phaseBox.appendChild(all);
-    all.addEventListener("click", function(){ setPhase(0); });
+    var allP = chip("전체", TL.length, "");
+    allP.dataset.p = "0";
+    allP.addEventListener("click", function(){ setPhase(0); });
+    phaseBox.appendChild(allP);
     PHASES.forEach(function(p){
       var n = TL.filter(function(e){ return e.phase === p.id; }).length;
-      var b = document.createElement("button");
-      b.type = "button"; b.className = "phase"; b.dataset.p = String(p.id);
-      b.innerHTML = esc(p.label) + ' <i>' + n + '</i>';
+      var b = chip(p.label, n, "");
+      b.dataset.p = String(p.id);
       b.title = p.range;
       b.addEventListener("click", function(){ setPhase(p.id); });
       phaseBox.appendChild(b);
     });
   }
 
-  function render(){
-    listEl.innerHTML = ""; rows = [];
-    TL.forEach(function(e, i){
+  function chipCounts(key){
+    Array.prototype.forEach.call(key === "era" ? eraBox.children : phaseBox.children, function(b){
+      var on = key === "era" ? Number(b.dataset.era) === state.era : Number(b.dataset.p) === state.phase;
+      var n;
+      if(key === "era"){
+        var y = Number(b.dataset.era);
+        n = TL.filter(function(e){ return match(e, {skipEra:true}) && (!y || eraOf(e.date) === y); }).length;
+      } else {
+        var p = Number(b.dataset.p);
+        n = TL.filter(function(e){ return match(e, {skipPhase:true}) && (!p || e.phase === p); }).length;
+      }
+      var i = b.querySelector("i");
+      if(i) i.textContent = String(n);
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      b.classList.toggle("none", n === 0 && !on);
+    });
+  }
+
+  function update(){
+    var shown = filtered();
+    chipCounts("era");
+    chipCounts("p");
+
+    listEl.innerHTML = "";
+    shown.forEach(function(e){
+      var idx = TL.indexOf(e);
       var li = document.createElement("li");
       li.className = "ev" + (e.hi ? " hi" : "");
       li.dataset.phase = String(e.phase);
-      li.dataset.i = String(i);
+      li.dataset.i = String(idx);
       li.innerHTML = '<span class="d">' + esc(e.date) + '</span><span class="dot" aria-hidden="true"></span>' +
-        '<span class="c"><b>' + esc(e.title) + '</b><span>' + esc(e.desc) + '</span></span>';
+        '<span class="c"><b>' + hl(e.title) + '</b><span>' + hl(e.desc) + '</span></span>';
       listEl.appendChild(li);
-      rows.push(li);
     });
-    apply();
+    if(emptyEl) emptyEl.hidden = shown.length > 0;
+
+    if(axis){
+      var ticks = axis.querySelectorAll(".tick");
+      TL.forEach(function(e, i){ if(ticks[i]) ticks[i].classList.toggle("off", !match(e)); });
+    }
+
+    var all = TL.length;
+    if(countEl) countEl.textContent = hasFilter() ? shown.length + " / " + all + "건" : all + "건 · 5단계";
+    if(csvCountEl) csvCountEl.textContent = shown.length + "건";
+    if(csvBtn){
+      csvBtn.disabled = shown.length === 0;
+      csvBtn.setAttribute("aria-disabled", shown.length === 0 ? "true" : "false");
+    }
+    if(liveEl){
+      var base = hasFilter()
+        ? "조건에 맞는 연혁 <b>" + shown.length + "건</b> / 전체 " + all + "건" + (conditionText() ? '<span class="sep">·</span>' + esc(conditionText()) : "")
+        : "전체 <b>" + all + "건</b> · 5단계<span class='sep'>·</span>";
+      liveEl.innerHTML = base + (shown.length && hasFilter() ? '<span class="sep">·</span>CSV로 내려받기 가능' : "") +
+        '<span class="ts-hint"><kbd>/</kbd> 검색 · <kbd>Esc</kbd> 지우기</span>';
+    }
   }
 
-  function apply(){
-    var shown = 0;
-    rows.forEach(function(li){
-      var p = Number(li.dataset.phase);
-      var vis = (active === 0 || p === active);
-      li.style.display = vis ? "" : "none";
-      if(vis) shown++;
+  function setPhase(p){ state.phase = p; update(); }
+  function setEra(y){ state.era = y; update(); }
+  function setQuery(q){
+    state.q = q;
+    if(queryEl) queryEl.value = q;
+    if(clearEl) clearEl.hidden = !q;
+    update();
+  }
+  function resetAll(){ setQuery(""); state.era = 0; state.phase = 0; update(); }
+
+  if(queryEl){
+    queryEl.addEventListener("input", function(){
+      state.q = queryEl.value;
+      if(clearEl) clearEl.hidden = !state.q;
+      update();
     });
-    if(countEl) countEl.textContent = shown + "건" + (active ? " · " + PHASES[active-1].label : " · 5단계");
-    Array.prototype.forEach.call(phaseBox.children, function(b){
-      b.classList.toggle("on", Number(b.dataset.p) === active);
-      b.setAttribute("aria-pressed", Number(b.dataset.p) === active ? "true" : "false");
+    queryEl.addEventListener("keydown", function(ev){
+      if(ev.key === "Escape"){
+        ev.preventDefault();
+        setQuery("");
+      }
+      if(ev.key === "Enter"){
+        ev.preventDefault();
+        var first = listEl ? listEl.querySelector(".ev") : null;
+        if(first) focusEvent(Number(first.dataset.i));
+      }
     });
   }
+  if(clearEl) clearEl.addEventListener("click", function(){ setQuery(""); if(queryEl) queryEl.focus(); });
+  var resetBtn = document.getElementById("tlReset");
+  if(resetBtn) resetBtn.addEventListener("click", resetAll);
+  Array.prototype.forEach.call(document.querySelectorAll("#tlEmpty [data-q]"), function(b){
+    b.addEventListener("click", function(){ resetAll(); setQuery(b.dataset.q); });
+  });
+  document.addEventListener("keydown", function(ev){
+    if(ev.key !== "/" || ev.metaKey || ev.ctrlKey || ev.altKey) return;
+    var t = ev.target;
+    if(t && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) return;
+    if(!queryEl) return;
+    ev.preventDefault(); queryEl.focus(); queryEl.select();
+  });
 
-  function setPhase(p){ active = p; apply(); }
+  /* CSV — UTF-8 BOM + CRLF so Excel opens Korean without mojibake */
+  function pad2(n){ return (n < 10 ? "0" : "") + n; }
+  function today(){
+    var d = new Date();
+    return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+  }
+  function csvCell(v){
+    v = (v === undefined || v === null) ? "" : String(v);
+    return /[",\r\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
+  }
+  function buildCsv(list){
+    var out = [["연번", "단계", "연대", "날짜", "구분", "사건", "설명", "출처"]];
+    list.forEach(function(e, i){
+      out.push([
+        i + 1, phaseText(e), eraText(e), e.date, e.hi ? "주요" : "일반",
+        e.title, e.desc, "은평구시설관리공단 공개 연혁 자료 (확인 2026-04-08)"
+      ]);
+    });
+    return "\uFEFF" + out.map(function(r){ return r.map(csvCell).join(","); }).join("\r\n") + "\r\n";
+  }
+  function csvName(list, narrowed){
+    return "은평구시설관리공단-연혁-" + (narrowed ? "검색결과" : "전체") + "-" + today() + "-" + list.length + "건.csv";
+  }
+  function downloadCsv(list, narrowed){
+    if(!list.length) return null;
+    var csv = buildCsv(list), name = csvName(list, narrowed);
+    var blob = new Blob([csv], {type: "text/csv;charset=utf-8"});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url; a.download = name; a.style.display = "none";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
+    return {csv: csv, name: name};
+  }
+  function flash(btn){
+    if(!btn) return;
+    var label = btn.querySelector("#csvLabel");
+    if(!label) return;
+    btn.classList.add("done");
+    label.textContent = "✓ 내려받음";
+    setTimeout(function(){ btn.classList.remove("done"); label.textContent = "CSV 내려받기"; }, 1700);
+  }
+  if(csvBtn) csvBtn.addEventListener("click", function(){
+    var list = filtered();
+    var res = downloadCsv(list, hasFilter());
+    if(res) flash(csvBtn);
+  });
+  var orgCsv = document.getElementById("orgCsv");
+  if(orgCsv) orgCsv.addEventListener("click", function(){
+    var res = downloadCsv(TL, false);
+    if(res){ orgCsv.classList.add("done"); var prev = orgCsv.innerHTML; orgCsv.textContent = "✓ 전체 24건 내려받음";
+      setTimeout(function(){ orgCsv.classList.remove("done"); orgCsv.innerHTML = prev; }, 1700); }
+  });
+
+  /* exposed for verification */
+  window.__eunTimeline = {
+    state: state,
+    count: function(){ return filtered().length; },
+    csv: function(){ var l = filtered(); return {csv: buildCsv(l), name: csvName(l, hasFilter()), count: l.length}; },
+    csvAll: function(){ return {csv: buildCsv(TL), name: csvName(TL, false), count: TL.length}; },
+    setQuery: function(q){ setQuery(q); },
+    setEra: setEra,
+    setPhase: setPhase,
+    reset: resetAll
+  };
 
   function focusEvent(i){
-    var li = rows[i];
+    var li = null;
+    if(listEl) Array.prototype.forEach.call(listEl.children, function(el){ if(Number(el.dataset.i) === i) li = el; });
+    if(!li){
+      /* filtered out — clear filters, then locate */
+      resetAll();
+      Array.prototype.forEach.call(listEl.children, function(el){ if(Number(el.dataset.i) === i) li = el; });
+    }
     if(!li) return;
-    if(li.style.display === "none"){ setPhase(0); }
-    rows.forEach(function(r){ r.classList.remove("focus"); });
+    Array.prototype.forEach.call(listEl.children, function(r){ r.classList.remove("focus"); });
     li.classList.add("focus");
     li.scrollIntoView({behavior: "smooth", block: "center"});
     var tick = axis ? axis.querySelectorAll(".tick")[i] : null;
     if(tick){
-      axis.querySelectorAll(".tick").forEach(function(t){ t.classList.remove("focus"); });
+      Array.prototype.forEach.call(axis.querySelectorAll(".tick"), function(t){ t.classList.remove("focus"); });
       tick.classList.add("focus");
     }
     setTimeout(function(){ li.classList.remove("focus"); }, 2600);
   }
 
-  if(listEl) render();
+  if(listEl) update();
 
   /* count-up */
   function countUp(el){
