@@ -173,7 +173,7 @@
   /* timeline search · filter · csv */
   .tl-search{border:1px solid var(--line);background:#fff;padding:15px 17px 13px;margin:0 0 20px}
   .ts-row{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}
-  .ts-field{flex:1 1 260px;min-width:0;display:flex;align-items:center;gap:8px;border:1px solid var(--line2);background:var(--paper);padding:0 10px;transition:.16s}
+  .ts-field{flex:1 1 100%;min-width:0;display:flex;align-items:center;gap:8px;border:1px solid var(--line2);background:var(--paper);padding:0 10px;transition:.16s}
   .ts-field:focus-within{border-color:var(--ink);background:#fff;box-shadow:0 0 0 3px rgba(28,25,23,.07)}
   .ts-field .ico{font-size:12px;line-height:1;opacity:.65;flex:none}
   .ts-field input{flex:1 1 auto;min-width:0;width:100%;border:0;background:none;font:inherit;font-size:13.5px;color:var(--ink);padding:10px 0;outline:none;letter-spacing:-.01em}
@@ -261,6 +261,52 @@
     .td-legend .pc{min-width:34px}
   }
 
+  /* era × topic 100% stacked composition */
+  .tl-mix{border:1px solid var(--line);background:#fff;padding:13px 16px 11px;margin:0 0 12px}
+  .mx-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 12px;margin-bottom:9px}
+  .mx-title{display:flex;align-items:baseline;gap:8px;font-size:12.5px;font-weight:600;color:var(--ink);letter-spacing:-.01em}
+  .mx-title .k{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:var(--copper);font-weight:500;text-transform:uppercase}
+  .mx-title b{font-family:var(--mono);font-size:10.5px;color:var(--muted);font-weight:500;letter-spacing:0}
+  .mx-note{margin-left:auto;font-family:var(--mono);font-size:9.5px;color:var(--soft);letter-spacing:0;line-height:1.5}
+  .mx-rows{display:grid;gap:5px}
+  .mx-row{display:grid;grid-template-columns:66px minmax(0,1fr) 54px;align-items:center;gap:9px}
+  .mx-era{font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:0;white-space:nowrap;padding:1px 0;
+    text-align:left;border:0;border-bottom:1px solid transparent;background:none;transition:.14s}
+  .mx-era:hover{color:var(--ink);border-bottom-color:var(--line2)}
+  .mx-era.on{color:var(--copper-d);font-weight:600;border-bottom-color:var(--copper)}
+  .mx-era:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+  .mx-bar{display:flex;gap:1.5px;height:24px;align-items:stretch;border-radius:2px;overflow:hidden}
+  .mx-row.empty .mx-bar{background:repeating-linear-gradient(45deg,#f6f3ee,#f6f3ee 3px,#ece8e1 3px,#ece8e1 6px)}
+  .mx-seg{position:relative;flex:0 1 0;min-width:0;display:flex;align-items:center;justify-content:center;padding:0;border:0;
+    font-family:var(--mono);font-size:10px;font-variant-numeric:tabular-nums;line-height:1;color:#fff;overflow:hidden;white-space:nowrap;
+    transition:flex-grow .34s cubic-bezier(.2,.7,.2,1),filter .15s,box-shadow .15s}
+  .mx-seg:hover{filter:brightness(.92)}
+  .mx-seg.on{box-shadow:inset 0 0 0 2px #1c1917}
+  .mx-seg:focus-visible{outline:2px solid var(--ink);outline-offset:-2px;z-index:2}
+  .mx-seg .p{opacity:.82;margin-left:3px;font-size:9px;min-width:0;overflow:hidden}
+  .mx-seg .n{flex:none}
+  .mx-count{font-family:var(--mono);font-size:10px;color:var(--muted);text-align:right;white-space:nowrap;letter-spacing:0}
+  .mx-count b{color:var(--ink);font-weight:600}
+  .mx-legend{list-style:none;display:flex;flex-wrap:wrap;gap:3px 13px;margin-top:9px;padding-top:8px;border-top:1px solid var(--line)}
+  .mx-legend li{display:flex}
+  .mx-legend button{display:flex;align-items:center;gap:5px;padding:2px 5px 2px 3px;border-radius:3px;
+    font-family:var(--mono);font-size:9.5px;color:var(--muted);letter-spacing:0;transition:.14s}
+  .mx-legend button:hover{background:var(--paper2);color:var(--ink)}
+  .mx-legend button.on{background:var(--copper-t);color:var(--ink)}
+  .mx-legend .sw{width:9px;height:9px;border-radius:2px;flex:none}
+  .mx-legend .vv{color:var(--ink);font-weight:600}
+  .mx-legend .pc{color:var(--soft)}
+  .mx-foot{margin-top:8px;padding-top:7px;border-top:1px solid var(--line);font-size:10.5px;color:var(--soft);line-height:1.6}
+  .mx-foot b{color:var(--muted);font-weight:500}
+  @media (max-width:700px){
+    .tl-mix{padding:12px 12px 10px}
+    .mx-title{font-size:12px}
+    .mx-note{margin-left:0;flex-basis:100%}
+    .mx-row{grid-template-columns:58px minmax(0,1fr) 46px;gap:7px}
+    .mx-bar{height:22px}
+    .mx-legend{gap:4px 9px}
+  }
+
   /* word(.doc) report button */
   .ts-doc{background:#fff;color:var(--ink);border:1px solid var(--ink)}
   .ts-doc:hover{background:var(--paper3)}
@@ -269,6 +315,11 @@
   .ts-doc.done i{background:rgba(250,249,247,.28);color:#fff}
   .ts-doc:disabled{background:#fff;border-color:var(--line2);color:var(--soft)}
   .ts-doc:disabled i{background:var(--paper3);color:var(--soft)}
+  .ts-sum{border-color:var(--copper);color:var(--copper-d)}
+  .ts-sum:hover{background:var(--copper-t)}
+  .ts-sum i{background:var(--copper-t);color:var(--copper-d)}
+  .ts-sum.done{background:var(--copper);border-color:var(--copper);color:#fff}
+  .ts-sum.done i{background:rgba(250,249,247,.28);color:#fff}
 
   @media (max-width:700px){
     .tl-search{padding:12px 12px 11px;margin-bottom:16px}
@@ -564,7 +615,7 @@
       <div>
         <p class="sec-no" data-en="02 / Timeline">02 / 연혁 타임라인</p>
         <h2 data-en="Find, filter and export twenty-four records">24건을 찾고, 걸러 보고, 내려받습니다</h2>
-        <p data-en="Each dot on the axis below is one record. Search by keyword or narrow the list by era, phase or topic type, then export what you see as a CSV that opens cleanly in Excel, or as a Word research report (.doc) with a document number and summary tables.">아래 축의 점은 연혁 한 건입니다. 키워드로 찾거나 연대·단계·주제 유형으로 좁힌 뒤, 지금 보이는 목록을 엑셀에서 바로 열리는 CSV로, 또는 문서번호와 요약표를 갖춘 Word 조사 보고서(.doc)로 내려받을 수 있습니다.</p>
+        <p data-en="Each dot on the axis below is one record. Search by keyword or narrow the list by era, phase or topic type, then export what you see as a CSV that opens cleanly in Excel, a Word research report (.doc) with every record, or an A4 summary sheet (.doc) holding the count, the era and topic tables and the major milestones.">아래 축의 점은 연혁 한 건입니다. 키워드로 찾거나 연대·단계·주제 유형으로 좁힌 뒤, 지금 보이는 목록을 엑셀에서 바로 열리는 CSV로, 전체 항목을 담은 Word 조사 보고서(.doc)로, 또는 건수·연대별 분포와 주요 이정표만 추린 A4 종합 요약서(.doc)로 내려받을 수 있습니다.</p>
       </div>
       <p class="mono" id="tlCount" style="font-size:11px;color:var(--soft)">24건 · 5단계</p>
     </div>
@@ -577,6 +628,16 @@
       <div class="td-bar" id="tdBar" role="group" aria-label="연대별 분포 막대" data-en-aria="Era distribution bar"></div>
       <ul class="td-legend" id="tdLegend"></ul>
       <p class="td-gap" data-en-html="<b>Gap</b> — the public record has nothing for 2019–2024, so the 2020–2025 era holds just one record, from 2025."><b>공백</b> — 2019 — 2024년 연혁은 공개 자료에 없습니다. 그래서 2020 — 2025년 구간은 2025년 한 건만 확인됩니다.</p>
+    </div>
+
+    <div class="tl-mix" id="tlMix" aria-label="시대·유형 100% 누적 분포" data-en-aria="Era by topic, 100% stacked">
+      <div class="mx-head">
+        <p class="mx-title"><span class="k">Composition</span> <span data-en="Era × topic, 100% stacked">시대 × 유형 100% 누적</span> <b id="mxTotal">24건 · 4시대 · 5유형</b></p>
+        <p class="mx-note" data-en="Each row totals 100% · recalculated as you search or filter">행마다 합계 100% · 검색·단계 조건 즉시 반영</p>
+      </div>
+      <div class="mx-rows" id="mxRows" role="group" aria-label="시대별 유형 구성" data-en-aria="Topic mix within each era"></div>
+      <ul class="mx-legend" id="mxLegend" aria-label="주제·유형 범례" data-en-aria="Topic legend"></ul>
+      <p class="mx-foot" data-en-html="<b>Read</b> — the number in each cell is the record count, and the shade shows its share of that era. Press an era or a topic to see that selection only; press it again to clear."><b>읽기</b> — 칸의 숫자는 건수이고, 칸의 비중은 그 시대 안에서의 몫입니다. 연대나 유형을 누르면 그 조건만 보고, 다시 누르면 풀립니다.</p>
     </div>
 
     <div class="tl-search" id="timeline-search">
@@ -594,6 +655,9 @@
         </button>
         <button class="ts-csv ts-doc" id="tlDoc" type="button" title="지금 보이는 연혁을 Word 조사 보고서(.doc)로 내려받기 — 브라우저 안에서만 생성, 외부 전송 없음" data-en-title="Download the records shown as a Word report (.doc), built in the browser with no transfer">
           <span aria-hidden="true">📄</span> <span id="docLabel" data-en="Records report (.doc)">연혁 조사 보고서(.doc) 내보내기</span> <i id="docCount">24건</i>
+        </button>
+        <button class="ts-csv ts-doc ts-sum" id="tlSum" type="button" title="지금 조건의 건수·연대별 분포표·주요 이정표를 담은 A4 공문서형 종합 요약서(.doc) — 브라우저 안에서만 생성, 외부 전송 없음" data-en-title="An A4 summary sheet (.doc) with the current count, the era and topic tables and the major milestones — built in the browser, nothing sent">
+          <span aria-hidden="true">📖</span> <span id="sumLabel" data-en="20-year summary (.doc)">은평 기록관 20년 연혁 종합 요약서(.doc)</span> <i id="sumCount">24건</i>
         </button>
       </div>
       <div class="ts-filters">
@@ -934,6 +998,8 @@
       labelBg:"배경", labelAch:"성과", labelTurn:"전환점",
       ctxK:"당시 배경", achK:"성과", trnK:"전환점",
       condType:"주제 {label}", allTypes:"전체 주제", typeTitle:"{label} 기록",
+      mixTotal:"{n}건 · 4시대 · 5유형", mixEraTitle:"{label} · 눌러 이 연대만 보기", mixCount:"<b>{n}</b>건", mixEmpty:"기록 없음",
+      sumLabel:"은평 기록관 20년 연혁 종합 요약서(.doc)", sumDone:"✓ 내려받음",
       cmpDocLabel:"두 시기 비교 조사 보고서(.doc)", cmpDocDone:"✓ 내려받음",
       cmpDocHint:"A4 · A {a} ↔ B {b} · 브라우저에서만 생성, 외부 전송 없음",
       rKicker:"은평구시설관리공단 · 두 시기 비교 조사",
@@ -1008,6 +1074,8 @@
       labelBg:"Context", labelAch:"Achievement", labelTurn:"Turning point",
       ctxK:"Context", achK:"Achievement", trnK:"Turning point",
       condType:"topic {label}", allTypes:"All topics", typeTitle:"{label} records",
+      mixTotal:"{n} records · 4 eras · 5 topics", mixEraTitle:"{label} · click to see this era only", mixCount:"<b>{n}</b>", mixEmpty:"none",
+      sumLabel:"20-year summary (.doc)", sumDone:"✓ Downloaded",
       cmpDocLabel:"Two-period comparison report (.doc)", cmpDocDone:"✓ Downloaded",
       cmpDocHint:"A4 · A {a} ↔ B {b} · built in the browser, nothing sent",
       rKicker:"Eunpyeong-gu Facility Management Corporation · two-period research",
@@ -1387,12 +1455,116 @@
     });
   }
 
+  /* 시대 × 유형 100% 누적 분포 — 행마다 합계 100%, 검색·단계 조건을 즉시 반영 */
+  var mxRows = document.getElementById("mxRows");
+  var mxLegend = document.getElementById("mxLegend");
+  var mxTotal = document.getElementById("mxTotal");
+  var TYPE_COLORS = {law: "#9a5b3c", org: "#1c1917", sys: "#5f6f7a", biz: "#8a7a53", eval: "#b08430"};
+
+  function mixMatrix(){
+    var rows = ERAS.map(function(){ var r = {}; TYPES.forEach(function(t){ r[t.id] = 0; }); return r; });
+    var typeTotals = {}, total = 0;
+    TYPES.forEach(function(t){ typeTotals[t.id] = 0; });
+    TL.forEach(function(e){
+      if(!match(e, {skipEra: true, skipType: true})) return;
+      var i = eraIndex(eraOf(e.date));
+      if(i < 0) return;
+      var id = typeOf(e);
+      rows[i][id] += 1; typeTotals[id] += 1; total += 1;
+    });
+    return {rows: rows, typeTotals: typeTotals, total: total};
+  }
+
+  function pickCell(y, t){
+    if(state.era === y && state.type === t){ state.era = 0; state.type = ""; }
+    else { state.era = y; state.type = t; }
+    update();
+  }
+
+  function renderMix(){
+    if(!mxRows) return;
+    var m = mixMatrix();
+    mxRows.innerHTML = "";
+    ERAS.forEach(function(p, i){
+      var row = m.rows[i], n = 0;
+      TYPES.forEach(function(t){ n += row[t.id]; });
+      var rowEl = document.createElement("div");
+      rowEl.className = "mx-row" + (n ? "" : " empty");
+      rowEl.dataset.era = String(p.y);
+
+      var eb = document.createElement("button");
+      eb.type = "button";
+      eb.className = "mx-era" + (state.era === p.y ? " on" : "");
+      eb.textContent = ERA_SHORT[i];
+      eb.setAttribute("aria-pressed", state.era === p.y ? "true" : "false");
+      eb.setAttribute("aria-label", p.label + " · " + T("nRec", {n: n}));
+      eb.title = T("mixEraTitle", {label: p.label});
+      eb.addEventListener("click", function(){ setEra(state.era === p.y ? 0 : p.y); });
+      rowEl.appendChild(eb);
+
+      var bar = document.createElement("div");
+      bar.className = "mx-bar";
+      bar.setAttribute("role", "group");
+      bar.setAttribute("aria-label", ERA_SHORT[i] + " " + T("nRec", {n: n}));
+      TYPES.forEach(function(t){
+        var c = row[t.id];
+        if(!c) return;
+        var on = state.type === t.id;
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "mx-seg" + (on ? " on" : "");
+        b.dataset.era = String(p.y);
+        b.dataset.type = t.id;
+        b.style.background = TYPE_COLORS[t.id];
+        b.style.flexGrow = String(c);
+        var pc = c / n * 100;
+        b.innerHTML = '<span class="n">' + c + "</span>" + (pc >= 7 ? '<span class="p">' + pc.toFixed(0) + "%</span>" : "");
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+        b.title = ERA_SHORT[i] + " · " + typeLabel(t) + " · " + T("nRec", {n: c}) + " (" + pctText(c, n) + ")";
+        b.setAttribute("aria-label", ERA_SHORT[i] + " " + typeLabel(t) + " " + T("nRec", {n: c}) + " " + pctText(c, n));
+        b.addEventListener("click", function(){ pickCell(p.y, t.id); });
+        bar.appendChild(b);
+      });
+      rowEl.appendChild(bar);
+
+      var cc = document.createElement("span");
+      cc.className = "mx-count";
+      cc.innerHTML = n ? T("mixCount", {n: n}) : T("mixEmpty");
+      rowEl.appendChild(cc);
+      mxRows.appendChild(rowEl);
+    });
+
+    if(mxLegend){
+      mxLegend.innerHTML = "";
+      TYPES.forEach(function(t){
+        var c = m.typeTotals[t.id], on = state.type === t.id;
+        var li = document.createElement("li");
+        li.innerHTML = '<button type="button" data-type="' + t.id + '"' + (on ? ' class="on"' : '') +
+          ' aria-pressed="' + (on ? "true" : "false") + '" title="' + esc(typeLabel(t)) + " " + T("nRec", {n: c}) + '">' +
+          '<span class="sw" style="background:' + TYPE_COLORS[t.id] + '"></span>' +
+          "<span>" + esc(typeLabel(t)) + "</span>" +
+          '<span class="vv">' + c + "</span>" +
+          '<span class="pc">' + pctText(c, m.total) + "</span></button>";
+        li.querySelector("button").addEventListener("click", function(){ setType(state.type === t.id ? "" : t.id); });
+        mxLegend.appendChild(li);
+      });
+    }
+    if(mxTotal) mxTotal.textContent = T("mixTotal", {n: m.total});
+    /* 좁은 칸에서는 글자가 잘리지 않도록 비중 → 건수 순으로 숨긴다 */
+    Array.prototype.forEach.call(mxRows.querySelectorAll(".mx-seg"), function(seg){
+      var pEl = seg.querySelector(".p"), nEl = seg.querySelector(".n");
+      if(pEl && pEl.scrollWidth > pEl.clientWidth + 0.5) pEl.style.display = "none";
+      if(nEl && (nEl.scrollWidth > nEl.clientWidth + 0.5 || seg.scrollWidth > seg.clientWidth + 0.5)) nEl.style.display = "none";
+    });
+  }
+
   function update(){
     var shown = filtered();
     chipCounts("era");
     chipCounts("p");
     chipCounts("type");
     renderDist(shown);
+    renderMix();
 
     listEl.innerHTML = "";
     shown.forEach(function(e){
@@ -1428,6 +1600,11 @@
     if(docBtn){
       docBtn.disabled = shown.length === 0;
       docBtn.setAttribute("aria-disabled", shown.length === 0 ? "true" : "false");
+    }
+    if(sumCountEl) sumCountEl.textContent = T("nRec", {n: shown.length});
+    if(sumBtn){
+      sumBtn.disabled = shown.length === 0;
+      sumBtn.setAttribute("aria-disabled", shown.length === 0 ? "true" : "false");
     }
     if(liveEl){
       var base = hasFilter()
@@ -1743,6 +1920,324 @@
     var built = downloadDoc(filtered(), hasFilter());
     if(built) flashDoc(docBtn);
   });
+
+  /* 은평 기록관 20년 연혁 종합 요약서(.doc) — A4 공문서형 요약, 브라우저 안에서만 생성(외부 전송 0) */
+  var sumBtn = document.getElementById("tlSum");
+  var sumLabelEl = document.getElementById("sumLabel");
+  var sumCountEl = document.getElementById("sumCount");
+  var sumSeq = 0;
+  var SUM_T = {
+    ko: {
+      kicker: "은평구시설관리공단 · 기관변천사 종합 요약",
+      title: "은평 기록관 20년 연혁 종합 요약서",
+      sub: "2005 — 2025 · 5단계 · {n}건", subCond: " (조회 조건 적용)",
+      docNo: "문서번호", stamp: "작성일시", basis: "자료 기준", count: "수록 건수",
+      cond: "조회 조건", langF: "출력 언어", langVal: "한국어",
+      countVal: "{n}건 / 전체 {all}건", condNone: "전체 — 조건 없음",
+      basisVal: "은평구시설관리공단 공개 연혁 자료<br>(확인 2026-04-08)",
+      s1: "1. 요약", s2: "2. 연대별·유형별 분포", s3: "3. 시대 × 유형 구성", s4: "4. 주요 이정표", s5: "5. 확인 사항과 한계",
+      cap1: "표 1. 연대별 분포 — {n}건 기준",
+      cap2: "표 2. 유형별 분포 — 제목·설명에 따른 편집상 분류",
+      cap3: "표 3. 시대 × 유형 구성 — 각 행의 합이 100%",
+      cap4: "표 4. 주요 이정표 {n}건 — 공개 연혁에서 강조 표시된 항목",
+      thEra: "연대", thPeriod: "기간", thCount: "건수", thShare: "비중", thTop: "주요 유형", thMark: "대표 이정표",
+      thType: "유형", thTypeCount: "건수", thTypeShare: "비중", thTypeEras: "분포 연대",
+      thDate: "날짜", thPhase: "단계", thEvent: "이정표", thDesc: "설명", thTotal: "합계",
+      noMark: "이 조건에서는 공개 연혁의 강조 항목이 없습니다.",
+      dash: "—",
+      sign: "결재", signDraft: "담당", signRev: "검토", signApp: "승인",
+      p1: "이 요약서는 은평구시설관리공단(은평 기록관)이 2005년 설립 근거를 세운 때부터 2025년 제8대 이사장이 취임하기까지 20년 기관변천을 {scope} 정리한 것입니다.",
+      scopeAll: "공개 연혁 {all}건 전체로", scopeSome: "공개 연혁 {all}건 가운데 조회 조건에 해당하는 {n}건으로",
+      p2: "연대별로는 {maxEra}({maxC}건, {maxP})이 가장 많고 {minEra}({minC}건, {minP})이 가장 적습니다. 유형별로는 {maxType}({maxTC}건, {maxTP})이 가장 많습니다. 공개 연혁에서 강조 표시된 주요 이정표는 {m}건입니다.",
+      p3: "수록된 이정표 가운데 첫 기록은 {firstDate} {firstTitle}, 마지막 기록은 {lastDate} {lastTitle}입니다.",
+      p4: "건수는 공개 자료에 실린 항목 수이며 실제 활동량과 같지 않습니다. 5단계와 유형은 사건의 성격에 따른 편집상 구분으로, 공단의 공식 구분이 아닙니다.",
+      n1: "① 자료 기준일은 2026-04-08이며, 그 뒤에 공개된 자료는 반영하지 않았다.",
+      n2: "② 2019 — 2024년 연혁은 공개 자료에 없어 해당 기간이 비어 있다.",
+      n3: "③ 제6대 이사장의 재임 기간은 확인되지 않아 수록하지 않았다.",
+      n4: "④ 5단계 구분과 주제·유형은 사건 성격에 따른 편집상 구분이며 공단의 공식 구분이 아니다.",
+      n5: "⑤ 이 요약서는 화면의 조회 조건을 그대로 반영하므로 조건과 건수는 생성 시점 기준이다.",
+      n6: "⑥ 이 문서는 공개 연혁 자료를 정리한 요약 문서이며 은평구시설관리공단의 공식 문서가 아니다. 연혁 화면에서 외부 전송 없이 생성되었다.",
+      foot: "{docNo} · {stamp} · 은평구시설관리공단 공개 연혁 기준 · 이 요약서는 공식 문서가 아닙니다.",
+      file: "은평기록관-20년연혁-종합요약서"
+    },
+    en: {
+      kicker: "Eunpyeong-gu Facility Management Corporation · institutional history in brief",
+      title: "Eunpyeong Records Hall — 20-Year Timeline Summary",
+      sub: "2005 — 2025 · 5 phases · {n} records", subCond: " (filtered)",
+      docNo: "Document no.", stamp: "Prepared", basis: "Source basis", count: "Records included",
+      cond: "Filter", langF: "Language", langVal: "English",
+      countVal: "{n} of {all} records", condNone: "All — no filter",
+      basisVal: "Published timeline of the Eunpyeong-gu Facility Management Corporation<br>(checked 8 Apr 2026)",
+      s1: "1. Summary", s2: "2. Distribution by era and topic", s3: "3. Era by topic", s4: "4. Major milestones", s5: "5. Notes and limits",
+      cap1: "Table 1. Records by era — of {n}",
+      cap2: "Table 2. Records by topic — an editorial grouping of each title and description",
+      cap3: "Table 3. Era by topic — each row totals 100%",
+      cap4: "Table 4. {n} major milestones — records flagged in the published timeline",
+      thEra: "Era", thPeriod: "Period", thCount: "Records", thShare: "Share", thTop: "Main topic", thMark: "First milestone",
+      thType: "Topic", thTypeCount: "Records", thTypeShare: "Share", thTypeEras: "Eras",
+      thDate: "Date", thPhase: "Phase", thEvent: "Milestone", thDesc: "Description", thTotal: "Total",
+      noMark: "No record is flagged as a milestone under this filter.",
+      dash: "—",
+      sign: "Sign", signDraft: "Draft", signRev: "Review", signApp: "Approve",
+      p1: "This summary reads twenty years of the Eunpyeong-gu Facility Management Corporation — from the founding ordinance of 2005 to the eighth chair taking office in 2025 — {scope}.",
+      scopeAll: "across all {all} published records", scopeSome: "as {n} of the {all} published records, in the filter set on the site",
+      p2: "By era, {maxEra} holds the most ({maxC}, {maxP}) and {minEra} the fewest ({minC}, {minP}). By topic, {maxType} holds the most ({maxTC}, {maxTP}). {m} records are flagged as major milestones in the published timeline.",
+      p3: "The first milestone listed is {firstDate} — {firstTitle}; the last is {lastDate} — {lastTitle}.",
+      p4: "Counts are the number of items in the published record, not the volume of activity. The five phases and the topics are an editorial grouping by the nature of each event, not the corporation's own classification.",
+      n1: "(1) The source basis is 8 April 2026; material published after that date is not reflected.",
+      n2: "(2) No records are published for 2019–2024, so that span is empty.",
+      n3: "(3) The sixth chair's term is not confirmed and is left out.",
+      n4: "(4) The five phases and the topics are an editorial grouping, not the corporation's classification.",
+      n5: "(5) The summary reflects the filter set on screen; conditions and counts are as of the moment it was generated.",
+      n6: "(6) This document arranges published timeline material; it is not an official document of the corporation. It was generated in the browser and sent nowhere.",
+      foot: "{docNo} · {stamp} · based on the corporation's published timeline · not an official document.",
+      file: "Eunpyeong-records-20yr-summary"
+    }
+  };
+
+  function buildSumDoc(list, narrowed){
+    var S = SUM_T[lang] || SUM_T.ko;
+    var en = lang === "en";
+    var t = kstNow();
+    sumSeq += 1;
+    var docNo = "EUN-SUM-" + t.y + "-" + pad2(t.m) + pad2(t.d) + "-" + pad3(sumSeq);
+    var stamp = kstStamp(t);
+    if(en){
+      var WD = {"일":"Sun","월":"Mon","화":"Tue","수":"Wed","목":"Thu","금":"Fri","토":"Sat"};
+      stamp = stamp.replace(/\((.)\)/, function(m, c){ return "(" + (WD[c] || c) + ")"; });
+    }
+    var cond = conditionText() || S.condNone;
+    var n = list.length, all = TL.length;
+    var tt = function(e){ return (en && e.en) ? e.en.t : e.title; };
+    var td = function(e){ return (en && e.en) ? e.en.d : e.desc; };
+    var th = function(p){ return (en && p.en) ? p.en : p.label; };
+    var counts = ERAS.map(function(p){ return list.filter(function(e){ return eraOf(e.date) === p.y; }).length; });
+    var matrix = ERAS.map(function(){ var r = {}; TYPES.forEach(function(x){ r[x.id] = 0; }); return r; });
+    var typeTotals = {};
+    TYPES.forEach(function(x){ typeTotals[x.id] = 0; });
+    list.forEach(function(e){
+      var i = eraIndex(eraOf(e.date));
+      if(i < 0) return;
+      matrix[i][typeOf(e)] += 1;
+      typeTotals[typeOf(e)] += 1;
+    });
+    var majors = list.filter(function(e){ return e.hi; });
+
+    /* 표 1 — 연대별 */
+    var eraBody = "";
+    ERAS.forEach(function(p, i){
+      var rows = list.filter(function(e){ return eraOf(e.date) === p.y; });
+      var top = null, topN = 0;
+      TYPES.forEach(function(x){
+        var c = matrix[i][x.id];
+        if(c > topN){ topN = c; top = x; }
+      });
+      var mark = null;
+      rows.forEach(function(e){ if(!mark && e.hi) mark = e; });
+      if(!mark && rows.length) mark = rows[0];
+      eraBody += "<tr>" +
+        "<td " + tdSt("center", "font-family:Consolas,monospace") + ">" + ERA_SHORT[i] + "</td>" +
+        "<td " + tdSt("center") + ">" + esc(p.label) + "</td>" +
+        "<td " + tdSt("center", "font-weight:bold") + ">" + counts[i] + "</td>" +
+        "<td " + tdSt("center") + ">" + pctText(counts[i], n) + "</td>" +
+        "<td " + tdSt("left") + ">" + (top ? esc(typeLabel(top)) + " " + topN : S.dash) + "</td>" +
+        "<td " + tdSt("left") + ">" + (mark ? esc(tt(mark)) : S.dash) + "</td></tr>";
+    });
+    eraBody += "<tr>" +
+      "<td " + tdSt("center", "font-weight:bold;background:#f7f5f1") + ">" + esc(S.thTotal) + "</td>" +
+      "<td " + tdSt("center", "background:#f7f5f1") + ">2005 — 2025</td>" +
+      "<td " + tdSt("center", "font-weight:bold;background:#f7f5f1") + ">" + n + "</td>" +
+      "<td " + tdSt("center", "background:#f7f5f1") + ">" + (n ? "100.0%" : "0.0%") + "</td>" +
+      "<td " + tdSt("left", "background:#f7f5f1") + ">" + esc(S.thTotal) + "</td>" +
+      "<td " + tdSt("left", "background:#f7f5f1") + ">" + esc(S.dash) + "</td></tr>";
+    var eraTable = docTable([12, 20, 9, 11, 18, 30], [S.thEra, S.thPeriod, S.thCount, S.thShare, S.thTop, S.thMark], eraBody);
+
+    /* 표 2 — 유형별 */
+    var typeBody = "";
+    TYPES.forEach(function(x){
+      var c = typeTotals[x.id];
+      var where = [];
+      ERAS.forEach(function(p, i){ if(matrix[i][x.id]) where.push(ERA_SHORT[i] + " " + matrix[i][x.id]); });
+      typeBody += "<tr>" +
+        '<td ' + tdSt("left") + '><span style="color:' + TYPE_COLORS[x.id] + '">■</span> ' + esc(typeLabel(x)) + "</td>" +
+        "<td " + tdSt("center", "font-weight:bold") + ">" + c + "</td>" +
+        "<td " + tdSt("center") + ">" + pctText(c, n) + "</td>" +
+        "<td " + tdSt("left", "font-family:Consolas,monospace;font-size:8pt") + ">" + (where.length ? where.join(" · ") : S.dash) + "</td></tr>";
+    });
+    typeBody += "<tr>" +
+      "<td " + tdSt("left", "font-weight:bold;background:#f7f5f1") + ">" + esc(S.thTotal) + "</td>" +
+      "<td " + tdSt("center", "font-weight:bold;background:#f7f5f1") + ">" + n + "</td>" +
+      "<td " + tdSt("center", "background:#f7f5f1") + ">" + (n ? "100.0%" : "0.0%") + "</td>" +
+      "<td " + tdSt("left", "background:#f7f5f1") + ">" + esc(S.dash) + "</td></tr>";
+    var typeTable = docTable([24, 12, 12, 52], [S.thType, S.thTypeCount, S.thTypeShare, S.thTypeEras], typeBody);
+
+    /* 표 3 — 시대 × 유형 구성 */
+    var mxHead = "<th " + TH_ST + ">" + S.thEra + "</th>";
+    TYPES.forEach(function(x){ mxHead += "<th " + TH_ST + ' style="border:0.5pt solid #a9a19a;background:' + TYPE_COLORS[x.id] + ';color:#fff;padding:2.5pt 3pt;font-size:7.5pt;font-weight:bold;text-align:center;vertical-align:middle">' + esc(typeLabel(x)) + "</th>"; });
+    mxHead += "<th " + TH_ST + ">" + S.thTotal + "</th>";    var mxBody = "";
+    ERAS.forEach(function(p, i){
+      var rowN = counts[i];
+      mxBody += "<tr><td " + tdSt("center", "font-family:Consolas,monospace;font-size:8pt") + ">" + ERA_SHORT[i] + "</td>";
+      TYPES.forEach(function(x){
+        var c = matrix[i][x.id];
+        var pc = rowN ? Math.round(c / rowN * 100) : 0;
+        mxBody += "<td " + tdSt("center", "font-size:8pt") + ">" + (c ? "<b>" + c + "</b> · " + pc + "%" : "<span style=\"color:#c9c4bd\">" + S.dash + "</span>") + "</td>";
+      });
+      mxBody += "<td " + tdSt("center", "font-weight:bold;font-size:8pt;background:#f7f5f1") + ">" + rowN + " / 100%</td></tr>";
+    });
+    mxBody += "<tr><td " + tdSt("center", "font-weight:bold;background:#f7f5f1;font-size:8pt") + ">" + esc(S.thTotal) + "</td>";
+    TYPES.forEach(function(x){ mxBody += "<td " + tdSt("center", "font-weight:bold;background:#f7f5f1;font-size:8pt") + ">" + typeTotals[x.id] + "</td>"; });
+    mxBody += "<td " + tdSt("center", "font-weight:bold;background:#f7f5f1;font-size:8pt") + ">" + n + "</td></tr>";
+    var matrixTable = '<table cellspacing="0" cellpadding="0" style="width:100%;border-collapse:collapse;table-layout:fixed"><colgroup><col style="width:15%">' +
+      '<col style="width:15%"><col style="width:15%"><col style="width:15%"><col style="width:15%"><col style="width:15%"><col style="width:10%"></colgroup>' +
+      "<thead><tr>" + mxHead + "</tr></thead><tbody>" + mxBody + "</tbody></table>";
+
+    /* 표 4 — 주요 이정표 */
+    var phT = function(e){ var p = PHASES[e.phase - 1]; return en ? String(p.en || p.label).replace("Phase ", "P") : p.label; };
+    var mileBody = "";
+    majors.forEach(function(e, i){
+      mileBody += "<tr>" +
+        "<td " + tdSt("center", "font-size:8pt") + ">" + (i + 1) + "</td>" +
+        "<td " + tdSt("center", "font-size:8pt;font-family:Consolas,monospace") + ">" + esc(e.date) + "</td>" +
+        "<td " + tdSt("center", "font-size:8pt") + ">" + esc(phT(e)) + "</td>" +
+        "<td " + tdSt("center", "font-size:8pt") + ">" + esc(typeText(e)) + "</td>" +
+        "<td " + tdSt("left", "font-size:8pt;font-weight:bold") + ">" + esc(tt(e)) + "</td>" +
+        "<td " + tdSt("left", "font-size:8pt") + ">" + esc(td(e)) + "</td></tr>";
+    });
+    var mileTable = majors.length
+      ? docTable([6, 14, 13, 13, 24, 30], ["#", S.thDate, S.thPhase, S.thType, S.thEvent, S.thDesc], mileBody)
+      : '<p class="note">' + esc(S.noMark) + "</p>";
+
+    /* 요약 문단 */
+    var mx = 0, mn = 0;
+    counts.forEach(function(c, i){ if(c > counts[mx]) mx = i; if(c < counts[mn]) mn = i; });
+    var topType = TYPES[0], topTypeN = 0;
+    TYPES.forEach(function(x){ if(typeTotals[x.id] > topTypeN){ topTypeN = typeTotals[x.id]; topType = x; } });
+    var firstMajor = majors[0] || null, lastMajor = majors[majors.length - 1] || null;
+    var p2 = S.p2.split("{maxEra}").join(ERAS[mx].label)
+      .split("{maxC}").join(String(counts[mx]))
+      .split("{maxP}").join(pctText(counts[mx], n))
+      .split("{minEra}").join(ERAS[mn].label)
+      .split("{minC}").join(String(counts[mn]))
+      .split("{minP}").join(pctText(counts[mn], n))
+      .split("{maxType}").join(typeLabel(topType))
+      .split("{maxTC}").join(String(topTypeN))
+      .split("{maxTP}").join(pctText(topTypeN, n))
+      .split("{m}").join(String(majors.length));
+    var p3 = firstMajor ? S.p3.split("{firstDate}").join(firstMajor.date)
+      .split("{firstTitle}").join(tt(firstMajor))
+      .split("{lastDate}").join(lastMajor.date)
+      .split("{lastTitle}").join(tt(lastMajor)) : "";
+    var p1 = S.p1.split("{scope}").join(
+      (narrowed ? S.scopeSome : S.scopeAll).split("{all}").join(String(all)).split("{n}").join(String(n))
+    );
+
+    var TH_SIGN = 'style="border:0.5pt solid #a9a19a;background:#f7f5f1;padding:2pt;font-size:7.5pt;font-weight:normal;text-align:center;vertical-align:middle;color:#3f3a35"';
+    var TD_SIGN = 'style="border:0.5pt solid #cfc9c0;height:22pt;padding:0"';
+    var signTable = '<table cellspacing="0" cellpadding="0" align="right" style="width:78mm;border-collapse:collapse;table-layout:fixed;margin:2pt 0 4pt"><colgroup><col style="width:19%"><col style="width:27%"><col style="width:27%"><col style="width:27%"></colgroup><tr>' +
+      '<th rowspan="2" style="border:0.5pt solid #a9a19a;background:#f0ece6;padding:2pt;font-size:7.5pt;font-weight:bold;text-align:center;vertical-align:middle;color:#1c1917">' + S.sign + '</th>' +
+      '<th ' + TH_SIGN + '>' + S.signDraft + '</th>' +
+      '<th ' + TH_SIGN + '>' + S.signRev + '</th>' +
+      '<th ' + TH_SIGN + '>' + S.signApp + '</th></tr>' +
+      '<tr><td ' + TD_SIGN + '>&nbsp;</td><td ' + TD_SIGN + '>&nbsp;</td><td ' + TD_SIGN + '>&nbsp;</td></tr></table>';
+
+    var H = [];
+    H.push("\uFEFF<!DOCTYPE html>");
+    H.push('<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40" lang="' + (en ? "en" : "ko") + '">');
+    H.push("<head>");
+    H.push('<meta http-equiv="Content-Type" content="text/html; charset=utf-8">');
+    H.push("<title>" + esc(S.title) + " " + kstDate(t) + "</title>");
+    H.push("<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom><w:DoNotOptimizeForBrowser/></w:WordDocument></xml><![endif]-->");
+    H.push("<style>");
+    H.push("@page WordSection1{size:210mm 297mm;margin:19mm 17mm 18mm 17mm;mso-page-orientation:portrait;mso-header-margin:12mm;mso-paper-source:0}");
+    H.push("div.WordSection1{page:WordSection1}");
+    H.push("body{font-family:'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo','Noto Sans KR',sans-serif;font-size:10pt;line-height:1.62;color:#1c1917;margin:0}");
+    H.push("p{margin:0 0 6pt}");
+    H.push("h1{font-family:'Batang','바탕','Nanum Myeongjo',serif;font-size:21pt;font-weight:bold;letter-spacing:-1pt;margin:3pt 0 3pt;line-height:1.3}");
+    H.push("h2{font-family:'Batang','바탕',serif;font-size:12pt;font-weight:bold;margin:15pt 0 6pt;padding-bottom:3pt;border-bottom:1pt solid #9a5b3c}");
+    H.push(".kicker{font-family:Consolas,monospace;font-size:8.5pt;letter-spacing:1pt;color:#9a5b3c;margin:0 0 2pt}");
+    H.push(".sub{font-size:9.5pt;color:#57534e;margin:0 0 10pt}");
+    H.push(".rule{border-top:1.5pt solid #1c1917;margin:0 0 12pt;height:0;font-size:0;line-height:0}");
+    H.push("table.meta{margin:0 0 10pt}");
+    H.push("table.meta th{background:#f5f2ec}");
+    H.push(".cap{font-size:8.5pt;color:#78716c;margin:0 0 3pt}");
+    H.push(".note{font-size:8.5pt;color:#57534e;line-height:1.6}");
+    H.push(".foot{font-size:8pt;color:#78716c;margin-top:12pt;padding-top:6pt;border-top:0.5pt solid #d4d0cb;line-height:1.55}");
+    H.push("@media screen{body{padding:19mm 17mm 18mm;max-width:210mm;margin:0 auto;box-sizing:border-box;background:#fff}}");
+    H.push("</style></head>");
+    H.push('<body lang="' + (en ? "EN" : "KO") + '"><div class="WordSection1">');
+
+    H.push('<p class="kicker">' + esc(S.kicker) + "</p>");
+    H.push("<h1>" + esc(S.title) + "</h1>");
+    H.push('<p class="sub">' + S.sub.split("{n}").join(String(n)) + (narrowed ? S.subCond : "") + "</p>");
+    H.push('<div class="rule"></div>');
+
+    H.push('<table class="meta" cellspacing="0" cellpadding="0" style="width:100%;border-collapse:collapse;table-layout:fixed"><colgroup><col style="width:14%"><col style="width:36%"><col style="width:14%"><col style="width:36%"></colgroup>');
+    H.push("<tr><th " + TH_ST + ' style="border:0.5pt solid #cfc9c0;background:#f5f2ec;font-size:8.5pt">' + S.docNo + '</th><td ' + tdSt("left", "font-family:Consolas,monospace") + ">" + docNo + "</td>" +
+      "<th " + TH_ST + ' style="border:0.5pt solid #cfc9c0;background:#f5f2ec;font-size:8.5pt">' + S.stamp + '</th><td ' + tdSt("left") + ">" + esc(stamp) + "</td></tr>");
+    H.push("<tr><th " + TH_ST + ' style="border:0.5pt solid #cfc9c0;background:#f5f2ec;font-size:8.5pt">' + S.basis + '</th><td ' + tdSt("left") + ">" + S.basisVal + "</td>" +
+      "<th " + TH_ST + ' style="border:0.5pt solid #cfc9c0;background:#f5f2ec;font-size:8.5pt">' + S.count + '</th><td ' + tdSt("left", "font-weight:bold") + ">" + S.countVal.split("{n}").join(String(n)).split("{all}").join(String(all)) + "</td></tr>");
+    H.push("<tr><th " + TH_ST + ' style="border:0.5pt solid #cfc9c0;background:#f5f2ec;font-size:8.5pt">' + S.cond + '</th><td ' + tdSt("left") + ">" + esc(cond) + "</td>" +
+      "<th " + TH_ST + ' style="border:0.5pt solid #cfc9c0;background:#f5f2ec;font-size:8.5pt">' + S.langF + '</th><td ' + tdSt("left") + ">" + S.langVal + "</td></tr>");
+    H.push("</table>");
+
+    H.push('<table cellspacing="0" cellpadding="0" style="width:100%;border-collapse:collapse;margin:0 0 4pt"><tr>' +
+      '<td style="width:54%;border:none;padding:0">&nbsp;</td>' +
+      '<td style="width:46%;border:none;padding:0">' + signTable + "</td></tr></table>");
+
+    H.push("<h2>" + esc(S.s1) + "</h2>");
+    H.push("<p>" + esc(p1) + "</p>");
+    if(n) H.push("<p>" + esc(p2) + "</p>");
+    if(p3) H.push("<p>" + esc(p3) + "</p>");
+    H.push('<p class="note">' + esc(S.p4) + "</p>");
+
+    H.push("<h2>" + esc(S.s2) + "</h2>");
+    H.push('<p class="cap">' + esc(S.cap1.split("{n}").join(String(n))) + "</p>");
+    H.push(eraTable);
+    H.push('<p class="cap" style="margin-top:8pt">' + esc(S.cap2) + "</p>");
+    H.push(typeTable);
+
+    H.push("<h2>" + esc(S.s3) + "</h2>");
+    H.push('<p class="cap">' + esc(S.cap3) + "</p>");
+    H.push(matrixTable);
+
+    H.push("<h2>" + esc(S.s4) + "</h2>");
+    H.push('<p class="cap">' + esc(S.cap4.split("{n}").join(String(majors.length))) + "</p>");
+    H.push(mileTable);
+
+    H.push("<h2>" + esc(S.s5) + "</h2>");
+    H.push('<p class="note">' + [S.n1, S.n2, S.n3, S.n4, S.n5, S.n6].map(esc).join("<br>") + "</p>");
+
+    H.push('<p class="foot" style="margin-top:14pt">' + esc(S.foot.split("{docNo}").join(docNo).split("{stamp}").join(stamp)) + "</p>");
+    H.push("</div>");
+    H.push("</body></html>");
+
+    var name = S.file + "-" + kstDate(t) + "-" + (narrowed ? (en ? "filtered" : "검색결과") : (en ? "all" : "전체")) + "-" + n + (en ? "" : "건") + ".doc";
+    return {html: H.join("\r\n"), name: name, docNo: docNo, stamp: stamp, count: n};
+  }
+
+  function downloadSumDoc(list, narrowed){
+    if(!list.length) return null;
+    var built = buildSumDoc(list, narrowed);
+    var blob = new Blob([built.html], {type: "application/msword;charset=utf-8"});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url; a.download = built.name; a.style.display = "none";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
+    return built;
+  }
+  function flashSum(btn){
+    if(!btn) return;
+    btn.classList.add("done");
+    if(sumLabelEl) sumLabelEl.textContent = T("sumDone");
+    setTimeout(function(){ btn.classList.remove("done"); if(sumLabelEl) sumLabelEl.textContent = T("sumLabel"); }, 1900);
+  }
+  if(sumBtn) sumBtn.addEventListener("click", function(){
+    var built = downloadSumDoc(filtered(), hasFilter());
+    if(built) flashSum(sumBtn);
+  });
+
   var orgDoc = document.getElementById("orgDoc");
   if(orgDoc) orgDoc.addEventListener("click", function(){
     var built = downloadDoc(TL, false);
@@ -1951,6 +2446,9 @@
     },
     cmp: function(){ return {a: cmpA, b: cmpB, aDate: TL[cmpA].date, bDate: TL[cmpB].date}; },
     dist: function(){ return distCounts(); },
+    mix: function(){ var m = mixMatrix(); return {rows: m.rows, typeTotals: m.typeTotals, total: m.total}; },
+    sumDoc: function(){ var l = filtered(); var b = buildSumDoc(l, hasFilter()); return {html: b.html, name: b.name, count: l.length, docNo: b.docNo, stamp: b.stamp}; },
+    sumDocAll: function(){ var b = buildSumDoc(TL, false); return {html: b.html, name: b.name, count: TL.length, docNo: b.docNo, stamp: b.stamp}; },
     setQuery: function(q){ setQuery(q); },
     setEra: setEra,
     setPhase: setPhase,
