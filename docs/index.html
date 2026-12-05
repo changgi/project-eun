@@ -3077,8 +3077,6 @@
         citeDlg.setAttribute("open", "");
       }
     }
-    var first = citeDlg ? citeDlg.querySelector(".cd-copy") : null;
-    if(first) setTimeout(function(){ try{ first.focus(); }catch(e){} }, 40);
   }
   function closeCite(){
     if(!citeDlg) return;
