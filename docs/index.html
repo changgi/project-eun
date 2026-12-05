@@ -640,6 +640,129 @@
     .axis .tick.off{opacity:.35}
     .axis .tick.off:hover{opacity:.6}
   }
+
+  /* ═══════════════════════════════════════════════════════════════════════
+     인용 · 키워드 레이어 (2026-12-06) — 연구자·실무자용
+     KCI · BibTeX · RIS 1클릭 복사 · .bib/.ris 일괄 내려받기(외부 전송 0B)
+     기관·인물·법령 핵심 키워드 칩(누르면 즉시 필터 연동)
+     ═══════════════════════════════════════════════════════════════════════ */
+
+  /* 연혁 카드 액션 — ⇄ 비교 + ❝ 인용 */
+  .ev{padding-right:80px;scroll-margin-top:100px}
+  .ev-act{position:absolute;right:0;top:12px;display:flex;gap:4px;align-items:center}
+  .ev-act .cmp-btn{position:static;right:auto;top:auto}
+  .ev .cite-btn{min-width:26px;height:26px;padding:0 7px;border:1px solid var(--line2);border-radius:999px;
+    background:#fff;color:var(--muted);font-family:var(--mono);font-size:11px;line-height:1;
+    display:inline-flex;align-items:center;justify-content:center;gap:4px;transition:.16s}
+  .ev .cite-btn:hover{border-color:var(--ink);color:var(--ink);background:var(--paper2)}
+  .ev .cite-btn:focus-visible{outline:2px solid var(--copper);outline-offset:2px}
+  .ev .act-lbl{display:none}
+  .ev.cite-open{background:#fdfbf8;box-shadow:inset 2px 0 0 var(--copper)}
+
+  /* 핵심 키워드 요약 칩 */
+  .tl-kw{border:1px solid var(--line);background:#fff;padding:13px 16px 12px;margin:0 0 12px}
+  .kw-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 12px;margin-bottom:9px}
+  .kw-title{display:flex;align-items:baseline;gap:8px;font-size:12.5px;font-weight:600;color:var(--ink);letter-spacing:-.01em}
+  .kw-title .k{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:var(--copper);font-weight:500;text-transform:uppercase}
+  .kw-title b{font-family:var(--mono);font-size:10.5px;color:var(--muted);font-weight:500;letter-spacing:0}
+  .kw-note{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:0;line-height:1.6}
+  .kw-body{display:grid;gap:7px}
+  .kw-row{display:grid;grid-template-columns:74px minmax(0,1fr);gap:8px;align-items:start}
+  .kw-lbl{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;color:var(--copper);text-transform:uppercase;padding-top:6px;line-height:1.4}
+  .kw-chips{display:flex;flex-wrap:wrap;gap:5px;min-width:0}
+  .kw-chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line2);border-radius:999px;
+    background:var(--paper);padding:4px 10px;font-size:12px;color:var(--ink2);line-height:1.4;transition:.15s}
+  .kw-chip:hover{border-color:var(--ink);background:#fff;color:var(--ink)}
+  .kw-chip i{font-family:var(--mono);font-size:9.5px;font-style:normal;color:var(--muted);background:#fff;
+    border:1px solid var(--line);border-radius:999px;padding:0 5px;line-height:1.6}
+  .kw-chip.on{background:var(--ink);border-color:var(--ink);color:#faf9f7}
+  .kw-chip.on i{background:rgba(250,249,247,.16);border-color:transparent;color:#faf9f7}
+  .kw-chip:focus-visible{outline:2px solid var(--copper);outline-offset:2px}
+  .kw-more{border:1px dashed var(--line2);border-radius:999px;background:none;padding:4px 10px;
+    font-family:var(--mono);font-size:10.5px;color:var(--muted);line-height:1.4;transition:.15s}
+  .kw-more:hover{border-color:var(--ink);color:var(--ink);border-style:solid}
+  .kw-empty{font-family:var(--mono);font-size:10.5px;color:var(--muted);padding:5px 0;line-height:1.5}
+  .kw-sum{margin-top:9px;padding-top:8px;border-top:1px solid var(--line);font-family:var(--mono);
+    font-size:10.5px;line-height:1.65;color:var(--muted);letter-spacing:0}
+  .kw-sum b{color:var(--ink);font-weight:600}
+  .kw-sum .sep{margin:0 5px;color:var(--line2)}
+
+  /* 인용 파일(.bib/.ris) 내려받기 — 툴바 세그먼트 */
+  .ts-cite{display:inline-flex;flex:none;border:1px solid var(--ink);border-radius:3px;overflow:hidden;background:#fff}
+  .ts-bib{display:inline-flex;align-items:center;gap:6px;background:#fff;color:var(--ink);padding:0 12px;
+    min-height:40px;font-size:12.5px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;transition:.16s}
+  .ts-bib + .ts-bib{border-left:1px solid var(--line2)}
+  .ts-bib i{font-family:var(--mono);font-size:10px;font-style:normal;color:var(--muted);background:var(--paper3);
+    border-radius:999px;padding:1px 6px}
+  .ts-bib:hover{background:var(--paper3)}
+  .ts-bib.done{background:var(--copper);color:#fff}
+  .ts-bib.done i{background:rgba(250,249,247,.24);color:#fff}
+  .ts-bib:disabled{background:#fff;color:var(--soft);cursor:not-allowed}
+  .ts-bib:disabled i{background:var(--paper2);color:var(--soft)}
+
+  /* 비교 카드의 A·B 인용 버튼 */
+  .cmp-doc.cmp-cite{border-color:var(--copper);color:var(--copper-d);background:#fff}
+  .cmp-doc.cmp-cite:hover{background:var(--copper-t)}
+
+  /* 인용 대화상자 — <dialog> 모달, 닫혀 있을 때는 표시되지 않는다 */
+  .cite-dlg{position:fixed;inset:0;margin:auto;width:min(760px,calc(100vw - 32px));max-height:min(86vh,860px);
+    border:1px solid var(--line2);background:var(--paper);color:var(--body);padding:0;border-radius:6px;
+    box-shadow:0 40px 90px -40px rgba(28,25,23,.6);overflow:hidden}
+  .cite-dlg:not([open]){display:none}
+  .cite-dlg::backdrop{background:rgba(28,25,23,.44);backdrop-filter:blur(2px)}
+  .cd-head{display:flex;align-items:flex-start;gap:12px;padding:15px 18px 12px;border-bottom:1px solid var(--line);background:#fff}
+  .cd-kick{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--copper)}
+  .cd-head h2{font-family:var(--serif);font-size:19px;color:var(--ink);font-weight:600;letter-spacing:-.02em;margin-top:2px;line-height:1.4}
+  .cd-head .cd-count{font-family:var(--mono);font-size:10.5px;color:var(--muted);margin-top:4px;display:block;letter-spacing:0}
+  .cd-x{margin-left:auto;flex:none;width:40px;height:40px;border:1px solid var(--line2);border-radius:50%;
+    background:#fff;color:var(--muted);font-size:18px;line-height:1;display:inline-flex;align-items:center;justify-content:center}
+  .cd-x:hover{border-color:var(--ink);color:var(--ink)}
+  .cd-x:focus-visible{outline:2px solid var(--copper);outline-offset:2px}
+  .cd-body{padding:14px 18px 18px;overflow:auto;max-height:calc(86vh - 74px)}
+  .cd-recs{list-style:none;display:grid;gap:5px;margin:0 0 11px}
+  .cd-recs li{display:grid;grid-template-columns:minmax(0,1fr);gap:1px;padding:7px 10px;
+    border:1px solid var(--line);border-left:2px solid var(--copper);background:#fff}
+  .cd-no{font-family:var(--mono);font-size:10px;color:var(--copper-d);letter-spacing:0;line-height:1.5}
+  .cd-recs b{font-size:13.5px;color:var(--ink);font-weight:600;line-height:1.55;letter-spacing:-.01em}
+  .cd-recs .m{font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:0;line-height:1.6}
+  .cd-note{font-size:11.5px;color:var(--muted);line-height:1.72;margin:0 0 12px}
+  .cd-fmt{border:1px solid var(--line2);background:#fff;margin:0 0 9px}
+  .cd-fmt-h{display:flex;align-items:center;gap:8px;padding:7px 10px;border-bottom:1px solid var(--line);background:var(--paper2)}
+  .cd-fmt-h b{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--ink);flex:none}
+  .cd-fmt-h span{font-size:11px;color:var(--muted);min-width:0;line-height:1.4}
+  .cd-copy{margin-left:auto;flex:none;border:1px solid var(--ink);background:#fff;color:var(--ink);border-radius:3px;
+    padding:5px 11px;font-size:11.5px;font-weight:600;min-height:34px;
+    display:inline-flex;align-items:center;gap:4px;transition:.15s}
+  .cd-copy:hover{background:var(--paper3)}
+  .cd-copy.done{background:var(--copper);border-color:var(--copper);color:#fff}
+  .cd-copy:focus-visible{outline:2px solid var(--copper);outline-offset:2px}
+  .cd-pre{margin:0;padding:10px 12px;font-family:var(--mono);font-size:11px;line-height:1.62;color:var(--ink2);
+    white-space:pre-wrap;word-break:break-word;max-height:132px;overflow:auto;background:#fdfcfa}
+  .cd-acts{display:flex;flex-wrap:wrap;gap:7px;margin-top:5px}
+  .cd-acts .mini-btn{min-height:36px}
+
+  @media (max-width:760px){
+    .ev{padding-right:0;padding-bottom:6px}
+    .ev-act{position:static;display:flex;gap:6px;justify-content:flex-end;margin-top:8px}
+    .ev .cmp-btn,.ev .cite-btn{width:auto;min-width:44px;height:44px;padding:0 12px;font-size:12px;gap:5px}
+    .ev .act-lbl{display:inline}
+    .tl-kw{padding:12px 12px 11px}
+    .kw-title{font-size:12px;flex-wrap:wrap;gap:2px 8px}
+    .kw-note{margin-left:0;flex-basis:100%}
+    .kw-row{grid-template-columns:minmax(0,1fr);gap:4px}
+    .kw-lbl{padding-top:0;font-size:9px}
+    .kw-chip,.kw-more{min-height:44px;padding:0 13px;font-size:12.5px}
+    .ts-cite{flex:1 1 100%;border-radius:3px}
+    .ts-bib{flex:1;justify-content:center;min-height:44px;padding:0 8px}
+    .cite-dlg{width:100vw;max-width:100vw;max-height:92vh;margin:auto 0 0;border-radius:10px 10px 0 0;border-bottom:0}
+    .cd-body{max-height:calc(92vh - 72px);padding:12px 13px 16px}
+    .cd-head{padding:13px 14px 11px}
+    .cd-copy{min-height:44px;padding:0 13px}
+    .cd-x{width:44px;height:44px}
+    .cd-pre{font-size:10.5px;max-height:118px}
+    .cd-acts .mini-btn{flex:1 1 100%;justify-content:center;min-height:44px}
+  }
+
 </style>
 </head>
 <body>
@@ -733,7 +856,7 @@
       <div>
         <p class="sec-no" data-en="02 / Timeline">02 / 연혁 타임라인</p>
         <h2 data-en="Find, filter and export twenty-four records">24건을 찾고, 걸러 보고, 내려받습니다</h2>
-        <p data-en="Each dot on the axis below is one record. Search by keyword or narrow the list by era, phase or topic type, then export what you see as a CSV that opens cleanly in Excel, a Word research report (.doc) with every record, or an A4 summary sheet (.doc) holding the count, the era and topic tables and the major milestones.">아래 축의 점은 연혁 한 건입니다. 키워드로 찾거나 연대·단계·주제 유형으로 좁힌 뒤, 지금 보이는 목록을 엑셀에서 바로 열리는 CSV로, 전체 항목을 담은 Word 조사 보고서(.doc)로, 또는 건수·연대별 분포와 주요 이정표만 추린 A4 종합 요약서(.doc)로 내려받을 수 있습니다.</p>
+        <p data-en="Each dot on the axis below is one record. Press a keyword chip for an agency, a person or a law — or narrow by era, phase and topic — then export what you see as CSV, a Word report (.doc), an A4 summary (.doc), or BibTeX (.bib) and RIS (.ris) for a reference manager. Any record, and either side of the comparison, copies as KCI, BibTeX or RIS in one press.">아래 축의 점은 연혁 한 건입니다. 기관·인물·법령 키워드 칩을 누르거나 연대·단계·주제로 좁힌 뒤, 지금 보이는 목록을 CSV · Word 조사 보고서(.doc) · A4 종합 요약서(.doc), 인용 관리 도구용 BibTeX(.bib) · RIS(.ris)로 내려받을 수 있습니다. 연혁 한 건과 비교한 두 시기는 KCI·BibTeX·RIS 세 형식으로 바로 복사됩니다.</p>
       </div>
       <p class="mono" id="tlCount" style="font-size:11px;color:var(--soft)">24건 · 5단계</p>
     </div>
@@ -758,6 +881,15 @@
       <p class="mx-foot" data-en-html="<b>Read</b> — the number in each cell is the record count, and the shade shows its share of that era. Press an era or a topic to see that selection only; press it again to clear."><b>읽기</b> — 칸의 숫자는 건수이고, 칸의 비중은 그 시대 안에서의 몫입니다. 연대나 유형을 누르면 그 조건만 보고, 다시 누르면 풀립니다.</p>
     </div>
 
+    <div class="tl-kw" id="tlKw" aria-label="기관·인물·법령 핵심 키워드" data-en-aria="Agencies, people and laws in the records">
+      <div class="kw-head">
+        <p class="kw-title"><span class="k">Keywords</span> <span data-en="Agencies, people and laws">기관 · 인물 · 법령 핵심 키워드</span> <b id="kwTotal">17개</b></p>
+        <p class="kw-note" data-en="Press a keyword to search it · press again to clear">누르면 그 낱말로 바로 검색 · 다시 누르면 해제</p>
+      </div>
+      <div class="kw-body" id="kwBody" role="group" aria-label="키워드 칩" data-en-aria="Keyword chips"></div>
+      <p class="kw-sum" id="kwSum"></p>
+    </div>
+
     <div class="tl-search" id="timeline-search">
       <div class="ts-row">
         <form class="ts-field" role="search" onsubmit="return false">
@@ -777,13 +909,21 @@
         <button class="ts-csv ts-doc ts-sum" id="tlSum" type="button" title="지금 조건의 건수·연대별 분포표·주요 이정표를 담은 A4 공문서형 종합 요약서(.doc) — 브라우저 안에서만 생성, 외부 전송 없음" data-en-title="An A4 summary sheet (.doc) with the current count, the era and topic tables and the major milestones — built in the browser, nothing sent">
           <span aria-hidden="true">📖</span> <span id="sumLabel" data-en="20-year summary (.doc)">은평 기록관 20년 연혁 종합 요약서(.doc)</span> <i id="sumCount">24건</i>
         </button>
+        <div class="ts-cite" role="group" aria-label="인용 파일 내려받기 (.bib · .ris)" data-en-aria="Download citation files (.bib, .ris)">
+          <button class="ts-bib" id="tlBib" type="button" title="지금 보이는 연혁을 BibTeX(.bib)로 내려받기 — 브라우저 안에서만 생성, 외부 전송 없음" data-en-title="Download the records shown as BibTeX (.bib), built in the browser with nothing sent">
+            <span aria-hidden="true">⤓</span> <span class="lb">BibTeX</span> <i>.bib</i>
+          </button>
+          <button class="ts-bib" id="tlRis" type="button" title="지금 보이는 연혁을 RIS(.ris)로 내려받기 — 브라우저 안에서만 생성, 외부 전송 없음" data-en-title="Download the records shown as RIS (.ris), built in the browser with nothing sent">
+            <span aria-hidden="true">⤓</span> <span class="lb">RIS</span> <i>.ris</i>
+          </button>
+        </div>
       </div>
       <div class="ts-filters">
         <div class="ts-group" id="eraChips" role="group" aria-label="연대 필터" data-en-aria="Era filter"><span class="lbl" data-en="Era">연대</span></div>
         <div class="ts-group" id="phases" role="group" aria-label="단계 선택" data-en-aria="Phase filter"><span class="lbl" data-en="Phase">단계</span></div>
         <div class="ts-group" id="typeChips" role="group" aria-label="주제·유형 필터" data-en-aria="Topic and type filter"><span class="lbl" data-en="Topic">🏷️ 주제</span></div>
       </div>
-      <p class="ts-live" id="tlLive" aria-live="polite">전체 <b>24건</b> · 5단계<span class="sep">·</span>주제·유형 필터 5종 · 엑셀에서 한글 깨짐 없이 열리는 UTF-8 BOM CSV · Word 조사 보고서(.doc)<span class="ts-hint"><kbd>/</kbd> 검색 · <kbd>Esc</kbd> 지우기</span></p>
+      <p class="ts-live" id="tlLive" aria-live="polite">전체 <b>24건</b> · 5단계<span class="sep">·</span>주제·유형 필터 5종 · 기관·인물·법령 키워드 · UTF-8 BOM CSV · .doc · .bib/.ris<span class="ts-hint"><kbd>/</kbd> 검색 · <kbd>Esc</kbd> 지우기</span></p>
     </div>
 
     <div class="tl-empty" id="tlEmpty" hidden>
@@ -820,6 +960,9 @@
         <div class="cmp-act">
           <button class="cmp-doc" id="cmpDoc" type="button" title="선택한 두 시기를 A4 조사 보고서(.doc)로 내려받기 — 브라우저 안에서만 만들고 외부로 보내지 않습니다" data-en-title="Download the two selected periods as an A4 report (.doc), built in the browser with nothing sent">
             <span aria-hidden="true">📝</span> <span id="cmpDocLabel" data-en="Two-period comparison report (.doc)">두 시기 비교 조사 보고서(.doc)</span>
+          </button>
+          <button class="cmp-doc cmp-cite" id="cmpCite" type="button" title="지금 고른 A·B 두 시기를 KCI·BibTeX·RIS 세 형식으로 복사 — 브라우저 안에서만 생성, 외부 전송 없음" data-en-title="Copy the two selected periods as KCI, BibTeX and RIS — built in the browser, nothing sent">
+            <span aria-hidden="true">❝</span> <span data-en="Cite A·B (KCI · BibTeX · RIS)">A·B 인용 (KCI · BibTeX · RIS)</span>
           </button>
           <span class="cmp-act-hint" id="cmpDocHint"></span>
         </div>
@@ -1032,10 +1175,32 @@
       <p data-en="Source: Eunpyeong-gu Facility Management Corporation public history records (checked 8 Apr 2026)">출처: 은평구시설관리공단 공개 연혁 자료 (확인 2026-04-08)</p>
       <p data-en="Licence: Korea Open Government Licence type 1 · facility photographs from the corporation's public images">라이선스: 공공누리 제1유형 · 시설 사진은 공단 공개 이미지</p>
       <p data-en="© 2026 Song Chang-gi. All rights reserved.">© 2026 송창기. All rights reserved.</p>
-      <p class="mono">v1.0.0 · <span data-en="last updated 2026-12-05">최종 갱신 2026-12-05</span></p>
+      <p class="mono">v1.1.0 · <span data-en="last updated 2026-12-06">최종 갱신 2026-12-06</span></p>
     </div>
   </div>
 </footer>
+
+<dialog class="cite-dlg" id="citeDlg" aria-labelledby="citeTitle" aria-describedby="citeNote">
+  <div class="cd-head">
+    <div>
+      <p class="cd-kick" data-en="Cite">Cite · 인용</p>
+      <h2 id="citeTitle" data-en="Citation">인용 정보</h2>
+      <span class="cd-count" id="cdCount"></span>
+    </div>
+    <button class="cd-x" id="cdClose" type="button" aria-label="닫기" data-en-aria="Close">×</button>
+  </div>
+  <div class="cd-body">
+    <ul class="cd-recs" id="cdRecs"></ul>
+    <p class="cd-note" id="citeNote" data-en="Everything here is built in the browser and nothing is sent anywhere. Paste a citation into Zotero or EndNote, or import the .bib / .ris file below.">모두 브라우저 안에서 만들어지고 외부로 보내지 않습니다. 인용문은 Zotero·EndNote 등에 그대로 붙여넣을 수 있고, 아래 .bib / .ris 파일은 바로 가져올 수 있습니다.</p>
+    <div id="cdFmts"></div>
+    <div class="cd-acts" id="cdActs">
+      <button class="mini-btn" type="button" data-dl="bib"><span data-en="⤓ .bib file">⤓ .bib 파일</span></button>
+      <button class="mini-btn" type="button" data-dl="ris"><span data-en="⤓ .ris file">⤓ .ris 파일</span></button>
+      <button class="mini-btn" type="button" data-dl="txt"><span data-en="⤓ All three (.txt)">⤓ 3형식 (.txt)</span></button>
+      <button class="mini-btn" type="button" data-dl="url"><span data-en="🔗 Copy record URL">🔗 레코드 URL 복사</span></button>
+    </div>
+  </div>
+</dialog>
 
 <script>
 (function(){
@@ -1133,6 +1298,14 @@
       sumLabel:"은평 기록관 20년 연혁 종합 요약서(.doc)", sumDone:"✓ 내려받음",
       cmpDocLabel:"두 시기 비교 조사 보고서(.doc)", cmpDocDone:"✓ 내려받음",
       cmpDocHint:"A4 · A {a} ↔ B {b} · 브라우저에서만 생성, 외부 전송 없음",
+      kwPress:"‘{label}’로 바로 검색", kwEmpty:"조건에 해당하는 키워드가 없습니다",
+      kwMore:"+{n} 더 보기", kwLess:"접기", kwBadge:"{n}개",
+      kwSummary:"이 조건의 연혁 <b>{n}건</b><span class=\"sep\">—</span>기관 {a}곳 · 인물 {p}명 · 법령·제도 {l}건",
+      actCmp:"비교", actCite:"인용", citeOpen:"인용 정보 열기 — KCI · BibTeX · RIS",
+      copy:"복사", copied:"복사됨", copyFail:"복사할 수 없습니다 — 글자를 직접 선택해 주세요",
+      fmtKci:"KCI", fmtKciD:"한국학술지인용색인 양식 · 웹자료",
+      fmtBib:"BibTeX", fmtBibD:"LaTeX · Zotero · Overleaf",
+      fmtRis:"RIS", fmtRisD:"EndNote · Zotero · RefWorks",
       rKicker:"은평구시설관리공단 · 두 시기 비교 조사",
       rTitle:"두 시기 비교 조사 보고서",
       rSub:"{a} ({pa}) ↔ {b} ({pb}) · 간격 {gap}",
@@ -1209,6 +1382,14 @@
       sumLabel:"20-year summary (.doc)", sumDone:"✓ Downloaded",
       cmpDocLabel:"Two-period comparison report (.doc)", cmpDocDone:"✓ Downloaded",
       cmpDocHint:"A4 · A {a} ↔ B {b} · built in the browser, nothing sent",
+      kwPress:"Search “{label}”", kwEmpty:"No keyword under this filter",
+      kwMore:"+{n} more", kwLess:"Less", kwBadge:"{n}",
+      kwSummary:"<b>{n} records</b> under this filter<span class=\"sep\">—</span>{a} agencies · {p} people · {l} laws and systems",
+      actCmp:"Compare", actCite:"Cite", citeOpen:"Open citation — KCI · BibTeX · RIS",
+      copy:"Copy", copied:"Copied", copyFail:"Copy blocked — select the text manually",
+      fmtKci:"KCI", fmtKciD:"Korean Citation Index style · web resource",
+      fmtBib:"BibTeX", fmtBibD:"LaTeX · Zotero · Overleaf",
+      fmtRis:"RIS", fmtRisD:"EndNote · Zotero · RefWorks",
       rKicker:"Eunpyeong-gu Facility Management Corporation · two-period research",
       rTitle:"Two-period comparison report",
       rSub:"{a} ({pa}) ↔ {b} ({pb}) · {gap} apart",
@@ -1389,6 +1570,7 @@
     if(!skip.era && !skip.skipEra && state.era && eraOf(e.date) !== state.era) return false;
     if(!skip.phase && !skip.skipPhase && state.phase && e.phase !== state.phase) return false;
     if(!skip.type && !skip.skipType && state.type && typeOf(e) !== state.type) return false;
+    if(skip.skipQ) return true;
     var t = tokens();
     if(!t.length) return true;
     var h = haystack(e);
@@ -1696,6 +1878,7 @@
     chipCounts("type");
     renderDist(shown);
     renderMix();
+    renderKeywords();
 
     listEl.innerHTML = "";
     shown.forEach(function(e){
@@ -1705,13 +1888,20 @@
       li.className = "ev" + (e.hi ? " hi" : "") + (cmpA === idx ? " sel-a" : "") + (cmpB === idx ? " sel-b" : "");
       li.dataset.phase = String(e.phase);
       li.dataset.i = String(idx);
+      li.id = "rec-" + (idx + 1);
       li.innerHTML = '<span class="d">' + esc(e.date) + '</span><span class="dot" aria-hidden="true"></span>' +
         '<span class="c"><b>' + hl(tt(e)) + '</b><span>' + hl(tdd(e)) + '</span></span>' +
-        '<button class="cmp-btn" type="button" data-cmp="' + idx + '" title="' + esc(T("pick")) + '" aria-label="' + esc(T("pick") + ": " + e.date + " " + tt(e)) + '">' + tag + '</button>';
+        '<div class="ev-act">' +
+        '<button class="cmp-btn" type="button" data-cmp="' + idx + '" title="' + esc(T("pick")) + '" aria-label="' + esc(T("pick") + ": " + e.date + " " + tt(e)) + '">' + tag + (tag === "⇄" ? '<span class="act-lbl">' + esc(T("actCmp")) + '</span>' : "") + '</button>' +
+        '<button class="cite-btn" type="button" data-cite="' + idx + '" title="' + esc(T("citeOpen")) + '" aria-label="' + esc(T("citeOpen") + ": " + e.date + " " + tt(e)) + '"><span aria-hidden="true">❝</span><span class="act-lbl">' + esc(T("actCite")) + '</span></button>' +
+        '</div>';
       listEl.appendChild(li);
     });
     Array.prototype.forEach.call(listEl.querySelectorAll(".cmp-btn"), function(b){
       b.addEventListener("click", function(){ cmpAssign(Number(b.dataset.cmp)); });
+    });
+    Array.prototype.forEach.call(listEl.querySelectorAll(".cite-btn"), function(b){
+      b.addEventListener("click", function(){ openCite([Number(b.dataset.cite)]); });
     });
     if(emptyEl) emptyEl.hidden = shown.length > 0;
 
@@ -1737,11 +1927,19 @@
       sumBtn.disabled = shown.length === 0;
       sumBtn.setAttribute("aria-disabled", shown.length === 0 ? "true" : "false");
     }
+    if(bibBtn){
+      bibBtn.disabled = shown.length === 0;
+      bibBtn.setAttribute("aria-disabled", shown.length === 0 ? "true" : "false");
+    }
+    if(risBtn){
+      risBtn.disabled = shown.length === 0;
+      risBtn.setAttribute("aria-disabled", shown.length === 0 ? "true" : "false");
+    }
     if(liveEl){
       var base = hasFilter()
         ? T("liveFiltered", {n: shown.length, all: all}) + (conditionText() ? '<span class="sep">·</span>' + esc(conditionText()) : "")
         : T("liveAll", {n: all}) + "<span class='sep'>·</span>";
-      liveEl.innerHTML = base + (shown.length && hasFilter() ? '<span class="sep">·</span>' + (lang === "en" ? "CSV and .doc export ready" : "CSV · .doc 내려받기 가능") : "") +
+      liveEl.innerHTML = base + (shown.length && hasFilter() ? '<span class="sep">·</span>' + (lang === "en" ? "CSV · .doc · .bib/.ris ready" : "CSV · .doc · .bib/.ris 내려받기 가능") : "") +
         '<span class="ts-hint"><kbd>/</kbd> ' + (lang === "en" ? "search · <kbd>Esc</kbd> to clear" : "검색 · <kbd>Esc</kbd> 지우기") + '</span>';
     }
     renderCompare();
@@ -1804,10 +2002,11 @@
     return /[",\r\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
   }
   function buildCsv(list){
-    var out = [["연번", "단계", "연대", "날짜", "구분", "사건", "설명", "출처"]];
+    var out = [["연번", "레코드번호", "단계", "연대", "날짜", "구분", "사건", "설명", "출처"]];
     list.forEach(function(e, i){
+      var k = TL.indexOf(e);
       out.push([
-        i + 1, phaseText(e), eraText(e), e.date, e.hi ? "주요" : "일반",
+        i + 1, k >= 0 ? recNo(k) : "", phaseText(e), eraText(e), e.date, e.hi ? "주요" : "일반",
         e.title, e.desc, "은평구시설관리공단 공개 연혁 자료 (확인 2026-04-08)"
       ]);
     });
@@ -2578,6 +2777,398 @@
     setTimeout(function(){ cmpDocBtn.classList.remove("done"); if(cmpDocLabelEl) cmpDocLabelEl.textContent = T("cmpDocLabel"); }, 1900);
   });
 
+
+  /* ══════════════════════════════════════════════════════════════════════
+     핵심 키워드 — 기관 · 인물 · 법령 (편집상 분류, 공식 분류 아님)
+     지금 조건(연대·단계·주제·검색)에 실제로 나오는 키워드만 보여 주고,
+     누르면 그 낱말로 바로 검색한다. 다시 누르면 해제.
+     ══════════════════════════════════════════════════════════════════════ */
+  var KW_KINDS = [
+    {id:"org",    ko:"기관",      en:"Agency"},
+    {id:"person", ko:"인물",      en:"People"},
+    {id:"law",    ko:"법령·제도", en:"Law · system"}
+  ];
+  var KWS = [
+    /* 기관 · 시설 · 부처 */
+    {id:"office",   kind:"org", ko:"은평구청사",     en:"District office",      term:"청사"},
+    {id:"parking",  kind:"org", ko:"공영주차장",     en:"Public car park",      term:"공영주차장"},
+    {id:"kma",      kind:"org", ko:"기상청",         en:"KMA",                  term:"기상청"},
+    {id:"health",   kind:"org", ko:"보건소",         en:"Health centre",        term:"보건소"},
+    {id:"museum",   kind:"org", ko:"한옥박물관",     en:"Hanok Museum",         term:"박물관"},
+    {id:"arts",     kind:"org", ko:"문화예술회관",   en:"Culture & Arts Hall",  term:"문화예술회관"},
+    {id:"sports",   kind:"org", ko:"체육센터",       en:"Sports Centre",        term:"체육센터"},
+    {id:"football", kind:"org", ko:"은평구립축구장", en:"Football ground",      term:"축구장"},
+    {id:"bongsan",  kind:"org", ko:"봉산공원",       en:"Bongsan park",         term:"봉산"},
+    {id:"bulgwang", kind:"org", ko:"불광천",         en:"Bulgwangcheon",        term:"불광천"},
+    {id:"tunnel",   kind:"org", ko:"은평터널",       en:"Eunpyeong tunnel",     term:"터널"},
+    {id:"gym",      kind:"org", ko:"다목적체육관",   en:"Multi-purpose gym",    term:"다목적체육관"},
+    {id:"toilet",   kind:"org", ko:"공중화장실",     en:"Public toilets",       term:"공중화장실"},
+    {id:"mke",      kind:"org", ko:"지식경제부",     en:"Knowledge Economy Ministry", term:"지식경제부"},
+    {id:"mogef",    kind:"org", ko:"여성가족부",     en:"Gender Equality Ministry",   term:"여성가족부"},
+    {id:"forum",    kind:"org", ko:"국회기후변화포럼", en:"Climate Forum",      term:"기후변화포럼"},
+    /* 인물 — 역대 이사장 */
+    {id:"lim",      kind:"person", ko:"임상묵", en:"Lim Sang-muk",  term:"임상묵"},
+    {id:"leewon",   kind:"person", ko:"이원석", en:"Lee Won-seok",  term:"이원석"},
+    {id:"hwangh",   kind:"person", ko:"황홍연", en:"Hwang Hong-yeon", term:"황홍연"},
+    {id:"leeseong", kind:"person", ko:"이성일", en:"Lee Seong-il",  term:"이성일"},
+    {id:"hwangd",   kind:"person", ko:"황도연", en:"Hwang Do-yeon", term:"황도연"},
+    {id:"jeong",    kind:"person", ko:"정희석", en:"Jeong Hee-seok", term:"정희석"},
+    /* 법령 · 제도 · 인증 */
+    {id:"ordinance", kind:"law", ko:"설치 조례",       en:"Founding ordinance",   term:"조례"},
+    {id:"corp",      kind:"law", ko:"법인 설립 등기",  en:"Incorporation",        term:"법인 설립"},
+    {id:"strategy",  kind:"law", ko:"중장기경영전략",  en:"Management strategy",  term:"경영전략"},
+    {id:"quality",   kind:"law", ko:"서비스품질 인증", en:"Service quality",      term:"서비스품질"},
+    {id:"iso9001",   kind:"law", ko:"ISO 9001",        en:"ISO 9001",             term:"iso 9001"},
+    {id:"iso14001",  kind:"law", ko:"ISO 14001",       en:"ISO 14001",            term:"iso 14001"},
+    {id:"weather",   kind:"law", ko:"날씨경영 인정",   en:"Weather management",   term:"날씨경영"},
+    {id:"family",    kind:"law", ko:"가족친화기업 인증", en:"Family-friendly",    term:"가족친화"}
+  ];
+
+  var kwBox = document.getElementById("kwBody");
+  var kwTotalEl = document.getElementById("kwTotal");
+  var kwSumEl = document.getElementById("kwSum");
+  var kwOpen = {org: false, person: false, law: false};
+
+  function kwKindLabel(k){ return lang === "en" ? k.en : k.ko; }
+  function kwLabel(kw){ return lang === "en" ? (kw.en || kw.ko) : kw.ko; }
+  function kwHits(e, kw){ return haystack(e).indexOf(kw.term.toLowerCase()) > -1; }
+  function kwCount(kw){
+    return TL.filter(function(e){ return match(e, {skipQ: true}) && kwHits(e, kw); }).length;
+  }
+  function kwActive(kw){ return state.q.trim().toLowerCase() === kw.term.toLowerCase(); }
+  function kwToggle(kw){
+    if(kwActive(kw)) setQuery("");
+    else setQuery(kw.term);
+  }
+
+  function renderKeywords(){
+    if(!kwBox) return;
+    var list = filtered(), totalChips = 0;
+    kwBox.innerHTML = "";
+    KW_KINDS.forEach(function(kd){
+      var items = [];
+      KWS.forEach(function(kw){
+        if(kw.kind !== kd.id) return;
+        var n = kwCount(kw);
+        if(n > 0 || kwActive(kw)) items.push({kw: kw, n: n});
+      });
+      items.sort(function(a, b){ return (b.n - a.n) || (KWS.indexOf(a.kw) - KWS.indexOf(b.kw)); });
+      totalChips += items.length;
+
+      var row = document.createElement("div");
+      row.className = "kw-row";
+      var lb = document.createElement("span");
+      lb.className = "kw-lbl";
+      lb.textContent = kwKindLabel(kd);
+      row.appendChild(lb);
+
+      var chips = document.createElement("div");
+      chips.className = "kw-chips";
+      if(!items.length){
+        var emEl = document.createElement("span");
+        emEl.className = "kw-empty";
+        emEl.textContent = T("kwEmpty");
+        chips.appendChild(emEl);
+      }
+      var limit = kwOpen[kd.id] ? items.length : Math.min(items.length, 6);
+      items.slice(0, limit).forEach(function(it){
+        var on = kwActive(it.kw);
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "kw-chip" + (on ? " on" : "");
+        b.dataset.kw = it.kw.id;
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+        b.title = T("kwPress", {label: kwLabel(it.kw)});
+        b.setAttribute("aria-label", kwLabel(it.kw) + " · " + T("nRec", {n: it.n}));
+        b.innerHTML = esc(kwLabel(it.kw)) + " <i>" + it.n + "</i>";
+        b.addEventListener("click", function(){ kwToggle(it.kw); });
+        chips.appendChild(b);
+      });
+      if(items.length > 6){
+        var more = document.createElement("button");
+        more.type = "button";
+        more.className = "kw-more";
+        more.setAttribute("aria-expanded", kwOpen[kd.id] ? "true" : "false");
+        more.textContent = kwOpen[kd.id] ? T("kwLess") : T("kwMore", {n: items.length - 6});
+        more.addEventListener("click", function(){ kwOpen[kd.id] = !kwOpen[kd.id]; renderKeywords(); });
+        chips.appendChild(more);
+      }
+      row.appendChild(chips);
+      kwBox.appendChild(row);
+    });
+
+    if(kwTotalEl) kwTotalEl.textContent = T("kwBadge", {n: totalChips});
+    if(kwSumEl){
+      var sum = {org: 0, person: 0, law: 0};
+      KW_KINDS.forEach(function(kd){
+        KWS.forEach(function(kw){
+          if(kw.kind !== kd.id) return;
+          for(var i = 0; i < list.length; i++){
+            if(kwHits(list[i], kw)){ sum[kd.id] += 1; return; }
+          }
+        });
+      });
+      kwSumEl.innerHTML = T("kwSummary", {n: list.length, a: sum.org, p: sum.person, l: sum.law});
+    }
+  }
+
+  /* ══════════════════════════════════════════════════════════════════════
+     인용 — KCI · BibTeX · RIS / .bib · .ris 일괄 내려받기
+     모든 문자열과 파일은 브라우저 안에서만 만들어지고 외부로 보내지 않는다.
+     ══════════════════════════════════════════════════════════════════════ */
+  var SITE_URL = "https://changgi.github.io/project-eun/";
+  var AUTHOR_KO = "은평구시설관리공단";
+  var AUTHOR_EN = "Eunpyeong-gu Facility Management Corporation";
+  var SOURCE_KO = "은평구시설관리공단 기관변천사 연혁 자료";
+  var SOURCE_EN = "Eunpyeong-gu Facility Management Corporation, 20-year institutional history";
+  var EN_MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  var EN_MON_L = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
+
+  function recNo(i){ return "EUN-REC-" + isoOf(TL[i].date).replace(/-/g, "") + "-" + pad2(i + 1); }
+  function isoOf(d){
+    var p = d.split(".").map(function(x){ return parseInt(x, 10); });
+    return p[0] + "-" + pad2(p[1]) + "-" + pad2(p[2]);
+  }
+  function recUrl(i){ return SITE_URL + (lang === "en" ? "?lang=en" : "") + "#rec-" + (i + 1); }
+  function enDateStr(d){
+    var p = d.split(".").map(function(x){ return parseInt(x, 10); });
+    return p[2] + " " + EN_MON[p[1] - 1] + " " + p[0];
+  }
+  function koCheckDate(){ var t = kstNow(); return t.y + ". " + t.m + ". " + t.d + "."; }
+  function enCheckDate(){ var t = kstNow(); return t.d + " " + EN_MON[t.m - 1] + " " + t.y; }
+  function citationAuthor(){ return lang === "en" ? AUTHOR_EN : AUTHOR_KO; }
+  function citationSource(){ return lang === "en" ? SOURCE_EN : SOURCE_KO; }
+
+  function kciLine(i){
+    var e = TL[i];
+    if(lang === "en"){
+      return AUTHOR_EN + ". (" + yearOf(e.date) + "). " + tt(e) + ". " + SOURCE_EN + ", " + enDateStr(e.date) +
+        ". " + recNo(i) + ". " + recUrl(i) + " (accessed " + enCheckDate() + ").";
+    }
+    return AUTHOR_KO + ". (" + yearOf(e.date) + "). " + tt(e) + ". " + SOURCE_KO + ", " + e.date +
+      ". " + recNo(i) + ". " + recUrl(i) + " (" + koCheckDate() + " 확인).";
+  }
+
+  function bibKey(i){ return "eun" + yearOf(TL[i].date) + "rec" + pad2(i + 1); }
+  function bibEntry(i){
+    var e = TL[i];
+    var p = e.date.split(".").map(function(x){ return parseInt(x, 10); });
+    var kw = [
+      citationAuthor(),
+      (lang === "en" ? "institutional history" : "기관변천사"),
+      (lang === "en" ? "timeline" : "연혁"),
+      typeText(e), phaseLabel(PHASES[e.phase - 1])
+    ];
+    return "@misc{" + bibKey(i) + ",\n" +
+      "  author       = {{" + citationAuthor() + "}},\n" +
+      "  title        = {{" + tt(e) + "}},\n" +
+      "  year         = {" + p[0] + "},\n" +
+      "  month        = " + EN_MON_L[p[1] - 1] + ",\n" +
+      "  howpublished = {" + citationSource() + "},\n" +
+      "  note         = {" + (lang === "en" ? "Record " : "레코드 ") + recNo(i) + " · " + e.date + " · " +
+        (lang === "en" ? "source checked 2026-04-08" : "자료 확인 2026-04-08") + "},\n" +
+      "  url          = {" + recUrl(i) + "},\n" +
+      "  urldate      = {" + kstDate(kstNow()) + "},\n" +
+      "  keywords     = {" + kw.join(", ") + "}\n" +
+      "}";
+  }
+
+  function risEntry(i){
+    var e = TL[i];
+    return [
+      "TY  - GEN",
+      "ID  - " + recNo(i),
+      "TI  - " + tt(e),
+      "AU  - " + citationAuthor(),
+      "PY  - " + yearOf(e.date),
+      "DA  - " + isoOf(e.date).replace(/-/g, "/"),
+      "PB  - " + citationAuthor(),
+      "AB  - " + tdd(e),
+      "KW  - " + citationAuthor(),
+      "KW  - " + (lang === "en" ? "institutional history" : "기관변천사"),
+      "KW  - " + (lang === "en" ? "timeline" : "연혁"),
+      "KW  - " + typeText(e),
+      "KW  - " + phaseLabel(PHASES[e.phase - 1]),
+      "UR  - " + recUrl(i),
+      "SN  - " + recNo(i),
+      "ER  - "
+    ].join("\n");
+  }
+
+  function citeIdx(x){ return typeof x === "number" ? x : TL.indexOf(x); }
+  function citeTexts(list){
+    var ids = (list || []).map(citeIdx).filter(function(i){ return i >= 0; });
+    var kci = ids.map(function(i, k){ return (ids.length > 1 ? (k + 1) + ". " : "") + kciLine(i); }).join("\n");
+    var bib = ids.map(bibEntry).join("\n\n");
+    var ris = ids.map(risEntry).join("\n\n") + "\n";
+    return {kci: kci, bib: bib, ris: ris};
+  }
+
+  function citeFileBase(list){
+    var en = lang === "en";
+    return (en ? "eunpyeong-timeline-citations-" : "은평구시설관리공단-연혁-인용-") +
+      kstDate(kstNow()) + "-" + list.length + (en ? "" : "건");
+  }
+  function downloadText(text, name, mime){
+    var blob = new Blob([text], {type: mime});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url; a.download = name; a.style.display = "none";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
+    return {name: name, text: text};
+  }
+  function downloadBib(list){
+    if(!list.length) return null;
+    return downloadText(citeTexts(list).bib, citeFileBase(list) + ".bib", "application/x-bibtex;charset=utf-8");
+  }
+  function downloadRisFile(list){
+    if(!list.length) return null;
+    return downloadText(citeTexts(list).ris, citeFileBase(list) + ".ris", "application/x-research-info-systems;charset=utf-8");
+  }
+
+  /* 인용 대화상자 */
+  var citeDlg = document.getElementById("citeDlg");
+  var cdRecs = document.getElementById("cdRecs");
+  var cdFmts = document.getElementById("cdFmts");
+  var cdCount = document.getElementById("cdCount");
+  var citeList = [];
+  var citeCache = {kci: "", bib: "", ris: ""};
+
+  function renderCite(){
+    if(cdRecs){
+      cdRecs.innerHTML = citeList.map(function(i){
+        var e = TL[i], p = PHASES[e.phase - 1];
+        return '<li><span class="cd-no">' + esc(recNo(i)) + '</span><b>' + esc(tt(e)) + '</b>' +
+          '<span class="m">' + esc(e.date + " · " + phaseLabel(p) + " · " + typeText(e)) + '</span></li>';
+      }).join("");
+    }
+    if(cdCount){
+      cdCount.textContent = citeList.length === 1
+        ? (lang === "en" ? "1 record" : "1건")
+        : (lang === "en" ? citeList.length + " records" : citeList.length + "건");
+    }
+    if(cdFmts){
+      var fmts = [
+        {id: "kci", name: T("fmtKci"), desc: T("fmtKciD"), text: citeCache.kci},
+        {id: "bib", name: T("fmtBib"), desc: T("fmtBibD"), text: citeCache.bib},
+        {id: "ris", name: T("fmtRis"), desc: T("fmtRisD"), text: citeCache.ris}
+      ];
+      cdFmts.innerHTML = fmts.map(function(f){
+        return '<section class="cd-fmt"><div class="cd-fmt-h"><b>' + esc(f.name) + '</b><span>' + esc(f.desc) + '</span>' +
+          '<button class="cd-copy" type="button" data-f="' + f.id + '"><span aria-hidden="true">⧉</span> ' + esc(T("copy")) + '</button></div>' +
+          '<pre class="cd-pre" tabindex="0">' + esc(f.text) + '</pre></section>';
+      }).join("");
+    }
+  }
+  function openCite(list){
+    citeList = (list || []).slice();
+    if(!citeList.length) return;
+    citeCache = citeTexts(citeList);
+    renderCite();
+    if(citeDlg){
+      if(typeof citeDlg.showModal === "function"){
+        if(!citeDlg.open) citeDlg.showModal();
+      } else {
+        citeDlg.setAttribute("open", "");
+      }
+    }
+    var first = citeDlg ? citeDlg.querySelector(".cd-copy") : null;
+    if(first) setTimeout(function(){ try{ first.focus(); }catch(e){} }, 40);
+  }
+  function closeCite(){
+    if(!citeDlg) return;
+    if(typeof citeDlg.close === "function" && citeDlg.open) citeDlg.close();
+    else citeDlg.removeAttribute("open");
+  }
+  function refreshCiteIfOpen(){
+    if(!citeDlg || !citeDlg.open || !citeList.length) return;
+    citeCache = citeTexts(citeList);
+    renderCite();
+  }
+  function legacyCopy(text, done, fail){
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.setAttribute("readonly", "");
+    ta.style.position = "fixed"; ta.style.left = "-9999px"; ta.style.top = "0";
+    document.body.appendChild(ta); ta.select();
+    var ok = false;
+    try{ ok = document.execCommand("copy"); }catch(e){}
+    document.body.removeChild(ta);
+    if(ok) done(); else fail();
+  }
+  function copyText(text, btn){
+    var done = function(){
+      if(!btn) return;
+      var prev = btn.innerHTML;
+      btn.classList.add("done");
+      btn.innerHTML = '<span aria-hidden="true">✓</span> ' + esc(T("copied"));
+      setTimeout(function(){ btn.classList.remove("done"); btn.innerHTML = prev; }, 1700);
+    };
+    var fail = function(){
+      if(btn) btn.innerHTML = '<span aria-hidden="true">!</span> ' + esc(T("copyFail"));
+    };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ legacyCopy(text, done, fail); });
+    } else {
+      legacyCopy(text, done, fail);
+    }
+  }
+  function citeTxtFile(){
+    var head = (lang === "en"
+      ? "Eunpyeong-gu Facility Management Corporation — citations (KCI · BibTeX · RIS)\n"
+      : "은평구시설관리공단 기관변천사 — 인용 (KCI · BibTeX · RIS)\n") +
+      (lang === "en" ? "Generated " : "생성 ") + kstStamp(kstNow()) + " · " + citeList.length +
+      (lang === "en" ? " records" : "건") +
+      (lang === "en" ? " · built in the browser, nothing sent\n" : " · 브라우저에서만 생성, 외부 전송 없음\n");
+    return head + "\n[KCI]\n" + citeCache.kci + "\n\n[BibTeX]\n" + citeCache.bib + "\n\n[RIS]\n" + citeCache.ris;
+  }
+
+  if(cdFmts) cdFmts.addEventListener("click", function(ev){
+    var b = ev.target;
+    while(b && b !== cdFmts && !(b.dataset && b.dataset.f)) b = b.parentElement;
+    if(!b || b === cdFmts) return;
+    copyText(citeCache[b.dataset.f] || "", b);
+  });
+  if(citeDlg){
+    var cdCloseBtn = document.getElementById("cdClose");
+    if(cdCloseBtn) cdCloseBtn.addEventListener("click", closeCite);
+    citeDlg.addEventListener("click", function(ev){ if(ev.target === citeDlg) closeCite(); });
+  }
+  var cdActs = document.getElementById("cdActs");
+  if(cdActs) cdActs.addEventListener("click", function(ev){
+    var b = ev.target;
+    while(b && b !== cdActs && !(b.dataset && b.dataset.dl)) b = b.parentElement;
+    if(!b || b === cdActs || !citeList.length) return;
+    var kind = b.dataset.dl, base = citeFileBase(citeList);
+    if(kind === "bib") downloadText(citeCache.bib, base + ".bib", "application/x-bibtex;charset=utf-8");
+    else if(kind === "ris") downloadText(citeCache.ris, base + ".ris", "application/x-research-info-systems;charset=utf-8");
+    else if(kind === "txt") downloadText(citeTxtFile(), base + ".txt", "text/plain;charset=utf-8");
+    else if(kind === "url") copyText(citeList.map(recUrl).join("\n"), b);
+  });
+
+  /* 툴바의 .bib / .ris — 지금 보이는 목록을 그대로 */
+  var bibBtn = document.getElementById("tlBib");
+  var risBtn = document.getElementById("tlRis");
+  function flashBibBtn(btn){
+    if(!btn) return;
+    var lb = btn.querySelector(".lb"), prev = lb ? lb.textContent : "";
+    btn.classList.add("done");
+    if(lb) lb.textContent = "✓";
+    setTimeout(function(){ btn.classList.remove("done"); if(lb) lb.textContent = prev; }, 1700);
+  }
+  if(bibBtn) bibBtn.addEventListener("click", function(){
+    var list = filtered();
+    if(downloadBib(list)) flashBibBtn(bibBtn);
+  });
+  if(risBtn) risBtn.addEventListener("click", function(){
+    var list = filtered();
+    if(downloadRisFile(list)) flashBibBtn(risBtn);
+  });
+
+  /* 비교 카드 — A·B 두 시기 인용 */
+  var cmpCiteBtn = document.getElementById("cmpCite");
+  if(cmpCiteBtn) cmpCiteBtn.addEventListener("click", function(){ openCite([cmpA, cmpB]); });
+
   /* exposed for verification */
   window.__eunTimeline = {
     state: state,
@@ -2597,6 +3188,18 @@
     mix: function(){ var m = mixMatrix(); return {rows: m.rows, typeTotals: m.typeTotals, total: m.total}; },
     sumDoc: function(){ var l = filtered(); var b = buildSumDoc(l, hasFilter()); return {html: b.html, name: b.name, count: l.length, docNo: b.docNo, stamp: b.stamp}; },
     sumDocAll: function(){ var b = buildSumDoc(TL, false); return {html: b.html, name: b.name, count: TL.length, docNo: b.docNo, stamp: b.stamp}; },
+    citeTexts: function(list){ return citeTexts(list && list.length ? list : filtered()); },
+    citeOne: function(i){ return citeTexts([i]); },
+    bib: function(){ var l = filtered(); return {text: citeTexts(l).bib, name: citeFileBase(l) + ".bib", count: l.length}; },
+    risFile: function(){ var l = filtered(); return {text: citeTexts(l).ris, name: citeFileBase(l) + ".ris", count: l.length}; },
+    recNo: recNo, recUrl: recUrl,
+    kwCounts: function(){ var o = {}; KWS.forEach(function(k){ o[k.id] = kwCount(k); }); return o; },
+    kwChips: function(){
+      return Array.prototype.map.call(document.querySelectorAll(".kw-chip"), function(b){
+        return {kw: b.dataset.kw, n: Number(b.querySelector("i").textContent), on: b.classList.contains("on")};
+      });
+    },
+    openCite: openCite,
     setQuery: function(q){ setQuery(q); },
     setEra: setEra,
     setPhase: setPhase,
@@ -2731,7 +3334,10 @@
       li.classList.toggle("sel-a", idx === cmpA);
       li.classList.toggle("sel-b", idx === cmpB);
       var b = li.querySelector(".cmp-btn");
-      if(b) b.textContent = idx === cmpA ? "A" : idx === cmpB ? "B" : "⇄";
+      if(b){
+        var tg = idx === cmpA ? "A" : idx === cmpB ? "B" : "⇄";
+        b.innerHTML = tg + (tg === "⇄" ? '<span class="act-lbl">' + esc(T("actCmp")) + '</span>' : "");
+      }
     });
   }
   function scrollToCmp(){
@@ -2864,6 +3470,7 @@
     renderLeaders();
     labelTicks();
     if(listEl) update();
+    refreshCiteIfOpen();
     if(save){
       try{ localStorage.setItem("eun-lang", l); }catch(e){}
       try{
@@ -2884,6 +3491,15 @@
     else if(localStorage.getItem("eun-lang") === "en") initLang = "en";
   }catch(e){}
   setLang(initLang, false);
+
+  /* 인용 URL(#rec-N)로 들어오면 그 레코드로 이동 */
+  try{
+    var hm = /^#rec-(\d+)$/.exec(String(location.hash || ""));
+    if(hm){
+      var ri = Number(hm[1]) - 1;
+      if(ri >= 0 && ri < TL.length) setTimeout(function(){ focusEvent(ri); }, 80);
+    }
+  }catch(e){}
 })();
 </script>
 </body>
