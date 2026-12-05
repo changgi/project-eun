@@ -736,8 +736,11 @@
   .cd-copy:hover{background:var(--paper3)}
   .cd-copy.done{background:var(--copper);border-color:var(--copper);color:#fff}
   .cd-copy:focus-visible{outline:2px solid var(--copper);outline-offset:2px}
-  .cd-pre{margin:0;padding:10px 12px;font-family:var(--mono);font-size:11px;line-height:1.62;color:var(--ink2);
-    white-space:pre-wrap;word-break:break-word;max-height:132px;overflow:auto;background:#fdfcfa}
+  .cd-fmt{position:relative}
+  .cd-fmt::after{content:"";position:absolute;left:1px;right:1px;bottom:1px;height:15px;pointer-events:none;
+    background:linear-gradient(rgba(253,252,250,0),rgba(253,252,250,.97))}
+  .cd-pre{margin:0;padding:10px 12px 14px;font-family:var(--mono);font-size:11px;line-height:1.62;color:var(--ink2);
+    white-space:pre-wrap;word-break:break-word;max-height:140px;overflow:auto;background:#fdfcfa}
   .cd-acts{display:flex;flex-wrap:wrap;gap:7px;margin-top:5px}
   .cd-acts .mini-btn{min-height:36px}
 
