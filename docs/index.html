@@ -886,6 +886,9 @@
   function resetAll(){ setQuery(""); state.era = 0; state.phase = 0; update(); }
 
   if(queryEl){
+    if(window.matchMedia && window.matchMedia("(max-width:700px)").matches){
+      queryEl.placeholder = "연혁 24건 검색 — 주차, 인증…";
+    }
     queryEl.addEventListener("input", function(){
       state.q = queryEl.value;
       if(clearEl) clearEl.hidden = !state.q;
