@@ -196,6 +196,16 @@
   .phase.era{border-style:dashed}
   .phase.era.on{background:var(--copper);border-color:var(--copper);color:#fff;border-style:solid}
   .phase.era.on i{color:#f3e3d8}
+  .phase.type{border-radius:4px;gap:6px;background:var(--paper)}
+  .phase.type .td{width:6px;height:6px;border-radius:2px;background:var(--line2);flex:none}
+  .phase.type.t-law .td{background:var(--copper)}
+  .phase.type.t-org .td{background:var(--ink)}
+  .phase.type.t-sys .td{background:#5f6f7a}
+  .phase.type.t-biz .td{background:#8a7a53}
+  .phase.type.t-eval .td{background:#b08430}
+  .phase.type.on{background:var(--copper-d);border-color:var(--copper-d);color:#fff}
+  .phase.type.on i{color:#f0dcd0}
+  .phase.type.on .td{background:#fff}
   .ts-live{margin-top:10px;padding-top:9px;border-top:1px solid var(--line);font-family:var(--mono);font-size:10.5px;line-height:1.6;color:var(--soft);letter-spacing:0}
   .ts-live b{color:var(--ink);font-weight:600}
   .ts-live .sep{margin:0 5px;color:var(--line2)}
@@ -426,6 +436,18 @@
   .cmp-foot{font-size:10.5px;color:var(--soft);line-height:1.65;padding:9px 16px 11px;border-top:1px solid var(--line)}
   .cmp-status{margin:10px 0 0;font-family:var(--mono);font-size:10px;color:var(--soft);letter-spacing:0;line-height:1.6;min-height:1.6em}
   .cmp-status b{color:var(--muted);font-weight:600}
+  .cmp-act{display:flex;flex-wrap:wrap;align-items:center;gap:7px 12px;margin:10px 0 0}
+  .cmp-doc{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--ink);background:#fff;color:var(--ink);
+    border-radius:3px;padding:7px 12px;font-size:12px;font-weight:600;letter-spacing:-.01em;transition:.16s;min-height:34px}
+  .cmp-doc:hover{background:var(--paper3)}
+  .cmp-doc.done{background:var(--copper);border-color:var(--copper);color:#fff}
+  .cmp-doc:focus-visible{outline:2px solid var(--copper);outline-offset:2px}
+  .cmp-act-hint{font-family:var(--mono);font-size:9.5px;color:var(--soft);line-height:1.5;letter-spacing:0;min-width:0}
+  @media (max-width:760px){
+    .cmp-act{margin-top:9px}
+    .cmp-doc{flex:1 1 100%;justify-content:center}
+    .cmp-act-hint{flex-basis:100%;font-size:9px}
+  }
   .cmp-empty{padding:22px 4px;text-align:center;font-size:12.5px;color:var(--muted)}
   @media (max-width:760px){
     .cmp-head{padding:13px 12px 0}
@@ -542,7 +564,7 @@
       <div>
         <p class="sec-no" data-en="02 / Timeline">02 / 연혁 타임라인</p>
         <h2 data-en="Find, filter and export twenty-four records">24건을 찾고, 걸러 보고, 내려받습니다</h2>
-        <p data-en="Each dot on the axis below is one record. Search by keyword or narrow the list by era and phase, then export what you see as a CSV that opens cleanly in Excel, or as a Word research report (.doc) with a document number and summary tables.">아래 축의 점은 연혁 한 건입니다. 키워드로 찾거나 연대·단계로 좁힌 뒤, 지금 보이는 목록을 엑셀에서 바로 열리는 CSV로, 또는 문서번호와 요약표를 갖춘 Word 조사 보고서(.doc)로 내려받을 수 있습니다.</p>
+        <p data-en="Each dot on the axis below is one record. Search by keyword or narrow the list by era, phase or topic type, then export what you see as a CSV that opens cleanly in Excel, or as a Word research report (.doc) with a document number and summary tables.">아래 축의 점은 연혁 한 건입니다. 키워드로 찾거나 연대·단계·주제 유형으로 좁힌 뒤, 지금 보이는 목록을 엑셀에서 바로 열리는 CSV로, 또는 문서번호와 요약표를 갖춘 Word 조사 보고서(.doc)로 내려받을 수 있습니다.</p>
       </div>
       <p class="mono" id="tlCount" style="font-size:11px;color:var(--soft)">24건 · 5단계</p>
     </div>
@@ -577,12 +599,13 @@
       <div class="ts-filters">
         <div class="ts-group" id="eraChips" role="group" aria-label="연대 필터" data-en-aria="Era filter"><span class="lbl" data-en="Era">연대</span></div>
         <div class="ts-group" id="phases" role="group" aria-label="단계 선택" data-en-aria="Phase filter"><span class="lbl" data-en="Phase">단계</span></div>
+        <div class="ts-group" id="typeChips" role="group" aria-label="주제·유형 필터" data-en-aria="Topic and type filter"><span class="lbl" data-en="Topic">🏷️ 주제</span></div>
       </div>
-      <p class="ts-live" id="tlLive" aria-live="polite">전체 <b>24건</b> · 5단계<span class="sep">·</span>엑셀에서 한글 깨짐 없이 열리는 UTF-8 BOM CSV · Word 조사 보고서(.doc)<span class="ts-hint"><kbd>/</kbd> 검색 · <kbd>Esc</kbd> 지우기</span></p>
+      <p class="ts-live" id="tlLive" aria-live="polite">전체 <b>24건</b> · 5단계<span class="sep">·</span>주제·유형 필터 5종 · 엑셀에서 한글 깨짐 없이 열리는 UTF-8 BOM CSV · Word 조사 보고서(.doc)<span class="ts-hint"><kbd>/</kbd> 검색 · <kbd>Esc</kbd> 지우기</span></p>
     </div>
 
     <div class="tl-empty" id="tlEmpty" hidden>
-      <p><b data-en="No records match.">조건에 맞는 연혁이 없습니다.</b><span data-en="Try another word, or clear the era and phase filters.">다른 낱말로 찾거나, 연대·단계 필터를 풀어 보세요.</span></p>
+      <p><b data-en="No records match.">조건에 맞는 연혁이 없습니다.</b><span data-en="Try another word, or clear the era, phase and topic filters.">다른 낱말로 찾거나, 연대·단계·주제 필터를 풀어 보세요.</span></p>
       <p><span data-en="e.g.">예:</span> <button class="lnk" type="button" data-q="주차" data-en="parking">주차</button> · <button class="lnk" type="button" data-q="인증" data-en="certification">인증</button> · <button class="lnk" type="button" data-q="이사장" data-en="chair">이사장</button></p>
       <button class="mini-btn" id="tlReset" type="button" data-en="Clear all filters">필터 모두 지우기</button>
     </div>
@@ -612,10 +635,16 @@
           <button type="button" data-a="5" data-b="17" data-en="Phase 2 ↔ Phase 4">2단계 ↔ 4단계</button>
           <button type="button" data-a="10" data-b="22" data-en="Phase 3 ↔ Phase 5">3단계 ↔ 5단계</button>
         </div>
+        <div class="cmp-act">
+          <button class="cmp-doc" id="cmpDoc" type="button" title="선택한 두 시기를 A4 조사 보고서(.doc)로 내려받기 — 브라우저 안에서만 만들고 외부로 보내지 않습니다" data-en-title="Download the two selected periods as an A4 report (.doc), built in the browser with nothing sent">
+            <span aria-hidden="true">📝</span> <span id="cmpDocLabel" data-en="Two-period comparison report (.doc)">두 시기 비교 조사 보고서(.doc)</span>
+          </button>
+          <span class="cmp-act-hint" id="cmpDocHint"></span>
+        </div>
         <p class="cmp-status" id="cmpStatus" aria-live="polite"></p>
         <div class="cmp-grid" id="cmpGrid"></div>
       </div>
-      <p class="cmp-foot" data-en="Context and turning point are computed from the published records. Achievement quotes the source description; nothing unconfirmed is filled in. You can also pick with ⇄ in the list above — the first pick fills A, the next B.">배경과 전환점은 공개 연혁 기록에서 계산한 값이고, 성과는 공개 자료의 설명을 그대로 옮겼습니다. 확인되지 않은 내용은 채우지 않았습니다. 위 목록의 ⇄를 눌러 담을 수도 있습니다 — 첫 번째가 A, 다음이 B입니다.</p>
+      <p class="cmp-foot" data-en="Context and turning point are computed from the published records. Achievement quotes the source description; nothing unconfirmed is filled in. You can also pick with ⇄ in the list above — the first pick fills A, the next B. The report (.doc) carries the pair you have selected, in the current language.">배경과 전환점은 공개 연혁 기록에서 계산한 값이고, 성과는 공개 자료의 설명을 그대로 옮겼습니다. 확인되지 않은 내용은 채우지 않았습니다. 위 목록의 ⇄를 눌러 담을 수도 있습니다 — 첫 번째가 A, 다음이 B입니다. 보고서(.doc)는 지금 고른 A·B를 현재 언어로 담습니다.</p>
     </div>
 
     <p class="foot-note" data-en="Records follow the corporation's published history (checked 8 Apr 2026). Items missing from public sources — such as the sixth chair's term — are left blank. Records and the exported CSV or report keep the original Korean wording.">표시된 연혁은 공단이 공개한 연혁 자료를 기준으로 정리했습니다(확인 2026-04-08). 공개 자료에 없는 항목(예: 제6대 이사장 재임 기간)은 비워 두었습니다.</p>
@@ -818,30 +847,30 @@
   "use strict";
 
   var TL = [
-    {phase:1,date:"2005. 8. 10",title:"「은평구시설관리공단 설치 및 운영에 관한 조례」 제정",desc:"법적 설립 근거 마련 — 은평구 공공시설 전문관리의 첫 걸음",hi:true,en:{t:"Ordinance on the Establishment and Operation of the Eunpyeong-gu Facility Management Corporation enacted",d:"A legal basis for a dedicated manager of district public facilities — the first step."}},
-    {phase:1,date:"2006. 8. 1",title:"임상묵 초대 이사장 취임",desc:"공단의 초석을 놓은 초대 이사장 취임",hi:true,en:{t:"Lim Sang-muk takes office as the first chair",d:"The chair who laid the corporation's foundation."}},
-    {phase:1,date:"2006. 8. 22",title:"법인 설립 등기 완료",desc:"자본금 5억 원으로 공단 공식 출범",hi:true,en:{t:"Incorporation registered",d:"The corporation formally launched with KRW 500 million in capital."}},
-    {phase:1,date:"2006. 10. 1",title:"영업 개시",desc:"공영주차장 · 은평문화예술회관 · 은평구민체육센터 운영 시작",hi:true,en:{t:"Operations begin",d:"Public car parks, the Eunpyeong Culture and Arts Hall and the Eunpyeong Residents' Sports Centre opened."}},
-    {phase:1,date:"2006. 10. 15",title:"은평구립축구장 운영 개시",desc:"체육시설 운영의 시작",hi:false,en:{t:"Eunpyeong municipal football ground opens",d:"The start of sports facility operations."}},
-    {phase:2,date:"2007. 1. 2",title:"거주자우선주차구획 사업 개시",desc:"주민 밀착형 주차서비스 확대",hi:false,en:{t:"Resident-priority parking zones launched",d:"Parking services brought closer to residents."}},
-    {phase:2,date:"2007. 1. 24",title:"K3 리그 축구대회 유치",desc:"지역 스포츠 활성화에 기여",hi:false,en:{t:"K3 League football match hosted",d:"Contributing to local sport."}},
-    {phase:2,date:"2008. 5. 6",title:"제1차 중장기경영전략 수립",desc:"체계적 경영 기반 마련",hi:false,en:{t:"First mid- to long-term management strategy adopted",d:"A systematic management base."}},
-    {phase:2,date:"2008. 12. 24",title:"한국서비스품질 우수기업 인증 획득",desc:"지식경제부 인증 — 서비스 품질 우수성 공인",hi:true,en:{t:"Korea Service Quality Excellence certification",d:"Ministry of Knowledge Economy certification for service quality."}},
-    {phase:2,date:"2009. 8. 22",title:"이원석 제2대 이사장 취임",desc:"사업 확장기를 이끈 2대 이사장",hi:true,en:{t:"Lee Won-seok takes office as the second chair",d:"Led the expansion period."}},
-    {phase:3,date:"2010. 1. 1",title:"시설운영팀 신설",desc:"불광천 · 은평터널 · 어린이공원 · 마을마당 시설관리 및 구청사 환경관리 담당",hi:true,en:{t:"Facility operations team created",d:"Taking on Bulgwangcheon, the Eunpyeong tunnel, children's parks and village yards, plus district office housekeeping."}},
-    {phase:3,date:"2011. 6. 7",title:"황홍연 제3대 이사장 취임",desc:"조직 확대 및 인증 체계 구축기의 리더",hi:false,en:{t:"Hwang Hong-yeon takes office as the third chair",d:"Leader of the expansion and certification period."}},
-    {phase:3,date:"2012. 2. 14",title:"ISO 9001 (품질경영시스템) 인증 취득",desc:"국제 표준 품질경영 시스템 도입",hi:true,en:{t:"ISO 9001 quality management certification",d:"An international quality management standard adopted."}},
-    {phase:3,date:"2013. 4. 23",title:"날씨경영 인정 획득",desc:"기상청 주관 — 기후변화 대응 경영 인정",hi:true,en:{t:"Weather management recognition",d:"Korea Meteorological Administration recognition for climate-responsive management."}},
-    {phase:3,date:"2013. 7. 9",title:"ISO 9001 / ISO 14001 재인증",desc:"품질경영 + 환경경영 동시 인증 달성",hi:true,en:{t:"ISO 9001 and ISO 14001 recertified",d:"Quality and environmental management certified together."}},
-    {phase:3,date:"2013. 11. 15",title:"은평다목적체육관 사업 개시",desc:"체육시설 포트폴리오 확대",hi:false,en:{t:"Eunpyeong multi-purpose gymnasium opens",d:"The sports facility portfolio widened."}},
-    {phase:3,date:"2013. 12. 9",title:"가족친화기업 인증",desc:"여성가족부 인증 — 일-가정 양립 문화 조성",hi:false,en:{t:"Family-friendly company certification",d:"Ministry of Gender Equality and Family certification for work-family balance."}},
-    {phase:4,date:"2014. 2. 18",title:"대한민국 녹색기후상 수상",desc:"국회기후변화포럼 — 친환경 경영 성과 인정",hi:false,en:{t:"Korea Green Climate Award",d:"National Assembly climate forum — recognition for green management."}},
-    {phase:4,date:"2014. 6. 24",title:"대한민국 기상산업대상 수상",desc:"기상청 — 기상정보 활용 우수 사례",hi:false,en:{t:"Korea Meteorological Industry Award",d:"KMA — outstanding use of weather information."}},
-    {phase:4,date:"2014. 9. 1",title:"이성일 제4대 이사장 취임",desc:"조직 고도화기의 리더",hi:true,en:{t:"Lee Seong-il takes office as the fourth chair",d:"Leader of the refinement period."}},
-    {phase:4,date:"2015. 2. 2",title:"봉산도시자연공원 지하 공영주차장 사업 개시",desc:"도시공원 내 주차 인프라 구축",hi:false,en:{t:"Underground public car park opens under Bongsan Urban Nature Park",d:"Parking infrastructure inside a city park."}},
-    {phase:4,date:"2017. 9. 1",title:"황도연 제5대 이사장 취임",desc:"사회서비스 영역 확장의 전환점",hi:true,en:{t:"Hwang Do-yeon takes office as the fifth chair",d:"A turning point toward social services."}},
-    {phase:5,date:"2018. 1. 1",title:"청사·보건소 환경관리 수탁 운영 개시",desc:"은평구청사, 보건소, 공중화장실, 은평역사한옥박물관 환경관리 포함",hi:true,en:{t:"Housekeeping for the district office and health centre begins",d:"Includes the district office, public health centre, public toilets and the Eunpyeong History Hanok Museum."}},
-    {phase:5,date:"2025. 10. 1",title:"정희석 제8대 이사장 취임",desc:"현직 이사장 — 새로운 시대를 이끌다",hi:true,en:{t:"Jeong Hee-seok takes office as the eighth chair",d:"The current chair — leading a new era."}}
+    {phase:1,date:"2005. 8. 10",type:"law",title:"「은평구시설관리공단 설치 및 운영에 관한 조례」 제정",desc:"법적 설립 근거 마련 — 은평구 공공시설 전문관리의 첫 걸음",hi:true,en:{t:"Ordinance on the Establishment and Operation of the Eunpyeong-gu Facility Management Corporation enacted",d:"A legal basis for a dedicated manager of district public facilities — the first step."}},
+    {phase:1,date:"2006. 8. 1",type:"org",title:"임상묵 초대 이사장 취임",desc:"공단의 초석을 놓은 초대 이사장 취임",hi:true,en:{t:"Lim Sang-muk takes office as the first chair",d:"The chair who laid the corporation's foundation."}},
+    {phase:1,date:"2006. 8. 22",type:"org",title:"법인 설립 등기 완료",desc:"자본금 5억 원으로 공단 공식 출범",hi:true,en:{t:"Incorporation registered",d:"The corporation formally launched with KRW 500 million in capital."}},
+    {phase:1,date:"2006. 10. 1",type:"biz",title:"영업 개시",desc:"공영주차장 · 은평문화예술회관 · 은평구민체육센터 운영 시작",hi:true,en:{t:"Operations begin",d:"Public car parks, the Eunpyeong Culture and Arts Hall and the Eunpyeong Residents' Sports Centre opened."}},
+    {phase:1,date:"2006. 10. 15",type:"biz",title:"은평구립축구장 운영 개시",desc:"체육시설 운영의 시작",hi:false,en:{t:"Eunpyeong municipal football ground opens",d:"The start of sports facility operations."}},
+    {phase:2,date:"2007. 1. 2",type:"biz",title:"거주자우선주차구획 사업 개시",desc:"주민 밀착형 주차서비스 확대",hi:false,en:{t:"Resident-priority parking zones launched",d:"Parking services brought closer to residents."}},
+    {phase:2,date:"2007. 1. 24",type:"biz",title:"K3 리그 축구대회 유치",desc:"지역 스포츠 활성화에 기여",hi:false,en:{t:"K3 League football match hosted",d:"Contributing to local sport."}},
+    {phase:2,date:"2008. 5. 6",type:"sys",title:"제1차 중장기경영전략 수립",desc:"체계적 경영 기반 마련",hi:false,en:{t:"First mid- to long-term management strategy adopted",d:"A systematic management base."}},
+    {phase:2,date:"2008. 12. 24",type:"sys",title:"한국서비스품질 우수기업 인증 획득",desc:"지식경제부 인증 — 서비스 품질 우수성 공인",hi:true,en:{t:"Korea Service Quality Excellence certification",d:"Ministry of Knowledge Economy certification for service quality."}},
+    {phase:2,date:"2009. 8. 22",type:"org",title:"이원석 제2대 이사장 취임",desc:"사업 확장기를 이끈 2대 이사장",hi:true,en:{t:"Lee Won-seok takes office as the second chair",d:"Led the expansion period."}},
+    {phase:3,date:"2010. 1. 1",type:"org",title:"시설운영팀 신설",desc:"불광천 · 은평터널 · 어린이공원 · 마을마당 시설관리 및 구청사 환경관리 담당",hi:true,en:{t:"Facility operations team created",d:"Taking on Bulgwangcheon, the Eunpyeong tunnel, children's parks and village yards, plus district office housekeeping."}},
+    {phase:3,date:"2011. 6. 7",type:"org",title:"황홍연 제3대 이사장 취임",desc:"조직 확대 및 인증 체계 구축기의 리더",hi:false,en:{t:"Hwang Hong-yeon takes office as the third chair",d:"Leader of the expansion and certification period."}},
+    {phase:3,date:"2012. 2. 14",type:"sys",title:"ISO 9001 (품질경영시스템) 인증 취득",desc:"국제 표준 품질경영 시스템 도입",hi:true,en:{t:"ISO 9001 quality management certification",d:"An international quality management standard adopted."}},
+    {phase:3,date:"2013. 4. 23",type:"sys",title:"날씨경영 인정 획득",desc:"기상청 주관 — 기후변화 대응 경영 인정",hi:true,en:{t:"Weather management recognition",d:"Korea Meteorological Administration recognition for climate-responsive management."}},
+    {phase:3,date:"2013. 7. 9",type:"sys",title:"ISO 9001 / ISO 14001 재인증",desc:"품질경영 + 환경경영 동시 인증 달성",hi:true,en:{t:"ISO 9001 and ISO 14001 recertified",d:"Quality and environmental management certified together."}},
+    {phase:3,date:"2013. 11. 15",type:"biz",title:"은평다목적체육관 사업 개시",desc:"체육시설 포트폴리오 확대",hi:false,en:{t:"Eunpyeong multi-purpose gymnasium opens",d:"The sports facility portfolio widened."}},
+    {phase:3,date:"2013. 12. 9",type:"sys",title:"가족친화기업 인증",desc:"여성가족부 인증 — 일-가정 양립 문화 조성",hi:false,en:{t:"Family-friendly company certification",d:"Ministry of Gender Equality and Family certification for work-family balance."}},
+    {phase:4,date:"2014. 2. 18",type:"eval",title:"대한민국 녹색기후상 수상",desc:"국회기후변화포럼 — 친환경 경영 성과 인정",hi:false,en:{t:"Korea Green Climate Award",d:"National Assembly climate forum — recognition for green management."}},
+    {phase:4,date:"2014. 6. 24",type:"eval",title:"대한민국 기상산업대상 수상",desc:"기상청 — 기상정보 활용 우수 사례",hi:false,en:{t:"Korea Meteorological Industry Award",d:"KMA — outstanding use of weather information."}},
+    {phase:4,date:"2014. 9. 1",type:"org",title:"이성일 제4대 이사장 취임",desc:"조직 고도화기의 리더",hi:true,en:{t:"Lee Seong-il takes office as the fourth chair",d:"Leader of the refinement period."}},
+    {phase:4,date:"2015. 2. 2",type:"biz",title:"봉산도시자연공원 지하 공영주차장 사업 개시",desc:"도시공원 내 주차 인프라 구축",hi:false,en:{t:"Underground public car park opens under Bongsan Urban Nature Park",d:"Parking infrastructure inside a city park."}},
+    {phase:4,date:"2017. 9. 1",type:"org",title:"황도연 제5대 이사장 취임",desc:"사회서비스 영역 확장의 전환점",hi:true,en:{t:"Hwang Do-yeon takes office as the fifth chair",d:"A turning point toward social services."}},
+    {phase:5,date:"2018. 1. 1",type:"law",title:"청사·보건소 환경관리 수탁 운영 개시",desc:"은평구청사, 보건소, 공중화장실, 은평역사한옥박물관 환경관리 포함",hi:true,en:{t:"Housekeeping for the district office and health centre begins",d:"Includes the district office, public health centre, public toilets and the Eunpyeong History Hanok Museum."}},
+    {phase:5,date:"2025. 10. 1",type:"org",title:"정희석 제8대 이사장 취임",desc:"현직 이사장 — 새로운 시대를 이끌다",hi:true,en:{t:"Jeong Hee-seok takes office as the eighth chair",d:"The current chair — leading a new era."}}
   ];
   var PHASES = [
     {id:1,label:"1단계 설립",range:"2005 — 2006",en:"Phase 1 · Founding"},
@@ -903,7 +932,53 @@
       yr:"{n}년", mo:"{n}개월",
       csvSrc:"공개 연혁 자료",
       labelBg:"배경", labelAch:"성과", labelTurn:"전환점",
-      ctxK:"당시 배경", achK:"성과", trnK:"전환점"
+      ctxK:"당시 배경", achK:"성과", trnK:"전환점",
+      condType:"주제 {label}", allTypes:"전체 주제", typeTitle:"{label} 기록",
+      cmpDocLabel:"두 시기 비교 조사 보고서(.doc)", cmpDocDone:"✓ 내려받음",
+      cmpDocHint:"A4 · A {a} ↔ B {b} · 브라우저에서만 생성, 외부 전송 없음",
+      rKicker:"은평구시설관리공단 · 두 시기 비교 조사",
+      rTitle:"두 시기 비교 조사 보고서",
+      rSub:"{a} ({pa}) ↔ {b} ({pb}) · 간격 {gap}",
+      rDocNo:"문서번호", rStamp:"작성일시", rBasis:"자료 기준", rLangField:"출력 언어",
+      rGapField:"두 기록 간격", rScopeField:"비교 대상",
+      rBasisVal:"은평구시설관리공단 공개 연혁 자료 (확인 2026-04-08)",
+      rLangKo:"한국어", rLangEn:"English", rScopeVal:"2건 / 전체 {n}건",
+      rSec1:"1. 조사 개요", rSec2:"2. 비교 대상", rSec3:"3. 두 시기 대조표",
+      rSec4:"4. 배경과 성과", rSec5:"5. 대조 읽기", rSec6:"6. 확인 사항과 한계",
+      rIntro1:"이 보고서는 은평구시설관리공단의 공개 연혁 24건 가운데 두 시기를 골라, 연도·단계·핵심 변화·법령·조직 변화·시사점을 한 문서에서 대조한 것입니다.",
+      rIntro2:"<b>인용</b> — 핵심 변화의 사건명과 설명은 공개 자료의 문구를 그대로 옮겼습니다. <b>계산</b> — 설립 연차·두 기록의 간격·단계 내 순번·사이 기록 수는 연혁 24건에서 계산했습니다. <b>분류</b> — 주제·유형과 법령·조직 변화 칸은 기록의 제목·설명에 따라 나눈 것으로, 새로운 사실을 더하지 않았습니다.",
+      rSideLine:"{date} · {phase} ({range}) · {type} · 단계 {k}번째/{n}건 · {major}",
+      rGapLine:"두 기록은 {gap} 떨어져 있고, 그 사이 공개 연혁은 {n}건입니다.",
+      rCap1:"표 1. 두 시기 대조표", rCap2:"표 2. 배경과 성과 — 공개 설명과 계산값",
+      rThItem:"구분", rThA:"시기 A", rThB:"시기 B", rSideA:"시기 A", rSideB:"시기 B",
+      rYear:"연도", rYearOrd:"설립 {n}년차", rPhase:"단계", rRankInline:"이 단계 {k}번째 / {n}건",
+      rChange:"핵심 변화", rInst:"법령·조직 변화", rImpl:"시사점",
+      rBgRow:"배경", rAchRow:"성과",
+      rInstLaw:"법령·제도 — {title}", rInstOrg:"조직 — {title}", rInstSys:"제도·시스템 — {title}",
+      rInstNoneBiz:"법령·조직 변화 없음 — 사업·시설 기록",
+      rInstNoneEval:"법령·조직 변화 없음 — 평가·수상 기록",
+      rBasisSelf:"근거 법령: 이 기록에서 제정",
+      rBasisOrd:"근거 법령: 「은평구시설관리공단 설치 및 운영에 관한 조례」(2005. 8. 10 제정)",
+      rMajor:"주요", rNormal:"일반",
+      r5a:"두 기록의 간격은 {gap}이고, 그 사이에 공개 연혁 {n}건이 있습니다.",
+      r5b:"A는 {pa}의 {ka}번째(이 단계 {na}건 중), B는 {pb}의 {kb}번째(이 단계 {nb}건 중) 기록입니다.",
+      r5c:"단계는 {pa}에서 {pb} {d}단계 옮겨졌습니다.",
+      r5cSame:"두 기록은 같은 단계({pa})에 있습니다.",
+      r5dSame:"주제·유형은 두 기록 모두 {t}입니다.",
+      r5dDiff:"주제·유형은 A가 {ta}, B가 {tb} 다릅니다.",
+      r5eBoth:"두 기록 모두 공개 연혁에서 강조된 항목입니다.",
+      r5eA:"공개 연혁에서 강조된 항목은 시기 A입니다.",
+      r5eB:"공개 연혁에서 강조된 항목은 시기 B입니다.",
+      r5eNone:"두 기록 모두 강조 항목이 아닙니다.",
+      r5note:"이 절은 위 표의 값과 연혁 24건에서 계산한 관계만 적었습니다. 원인이나 평가는 넣지 않았습니다.",
+      r6a:"① 자료 기준일은 2026-04-08이며, 그 뒤에 공개된 자료는 반영하지 않았습니다.",
+      r6b:"② 2019 — 2024년 연혁은 공개 자료에 없어 비어 있습니다.",
+      r6c:"③ 제6대 이사장의 재임 기간은 확인되지 않아 수록하지 않았습니다.",
+      r6d:"④ 5단계 구분과 주제·유형은 사건 성격에 따른 편집상 구분이며, 공단의 공식 구분이 아닙니다.",
+      r6e:"⑤ 법령·조직 변화 칸은 기록의 성격을 표시한 것이며, 별도 법령 조사나 조직도 확인의 결과가 아닙니다.",
+      r6f:"⑥ 이 문서는 공개 연혁 자료를 정리한 조사 문서이며, 은평구시설관리공단의 공식 문서가 아닙니다. 브라우저 안에서만 생성되어 외부로 전송되지 않았습니다.",
+      rSign:"결재", rSignDraft:"담당", rSignRev:"검토", rSignApp:"승인",
+      rFoot:"{docNo} · {stamp} · 은평구시설관리공단 공개 연혁 기준 · 이 보고서는 공식 문서가 아닙니다."
     },
     en: {
       nRec:"{n} records", countAll:"{n} records · 5 phases", countFiltered:"{n} of {all}",
@@ -931,7 +1006,53 @@
       yr:"{n} yr", mo:"{n} mo",
       csvSrc:"published timeline",
       labelBg:"Context", labelAch:"Achievement", labelTurn:"Turning point",
-      ctxK:"Context", achK:"Achievement", trnK:"Turning point"
+      ctxK:"Context", achK:"Achievement", trnK:"Turning point",
+      condType:"topic {label}", allTypes:"All topics", typeTitle:"{label} records",
+      cmpDocLabel:"Two-period comparison report (.doc)", cmpDocDone:"✓ Downloaded",
+      cmpDocHint:"A4 · A {a} ↔ B {b} · built in the browser, nothing sent",
+      rKicker:"Eunpyeong-gu Facility Management Corporation · two-period research",
+      rTitle:"Two-period comparison report",
+      rSub:"{a} ({pa}) ↔ {b} ({pb}) · {gap} apart",
+      rDocNo:"Document no.", rStamp:"Prepared", rBasis:"Source basis", rLangField:"Language",
+      rGapField:"Gap between records", rScopeField:"Subjects",
+      rBasisVal:"Published timeline of the Eunpyeong-gu Facility Management Corporation (checked 8 Apr 2026)",
+      rLangKo:"Korean", rLangEn:"English", rScopeVal:"2 of {n} records",
+      rSec1:"1. Scope", rSec2:"2. The two periods", rSec3:"3. Side-by-side table",
+      rSec4:"4. Context and achievement", rSec5:"5. Reading the comparison", rSec6:"6. Limits",
+      rIntro1:"This report sets two periods from the corporation's twenty-four published records side by side: year, phase, key change, legal and organisational change, and what each record means within its phase.",
+      rIntro2:"<b>Quoted</b> — the event and description of each key change are copied from the published record. <b>Computed</b> — the year count, the gap between the two records, the position within a phase and the number of records in between are calculated from the twenty-four records. <b>Classified</b> — the topic type and the legal/organisational row are a classification of the record's title and description; no new facts were added.",
+      rSideLine:"{date} · {phase} ({range}) · {type} · record {k} of {n} · {major}",
+      rGapLine:"The two records are {gap} apart, with {n} published records in between.",
+      rCap1:"Table 1. The two periods set against each other", rCap2:"Table 2. Context and achievement — quoted description and computed values",
+      rThItem:"Item", rThA:"Period A", rThB:"Period B", rSideA:"Period A", rSideB:"Period B",
+      rYear:"Year", rYearOrd:"year {n} since founding", rPhase:"Phase", rRankInline:"record {k} of {n}",
+      rChange:"Key change", rInst:"Legal and organisational change", rImpl:"Reading",
+      rBgRow:"Context", rAchRow:"Achievement",
+      rInstLaw:"Law — {title}", rInstOrg:"Organisation — {title}", rInstSys:"System — {title}",
+      rInstNoneBiz:"No legal or organisational change — a service or facility record",
+      rInstNoneEval:"No legal or organisational change — an award record",
+      rBasisSelf:"Legal basis: established by this record",
+      rBasisOrd:"Legal basis: the ordinance of 10 Aug 2005",
+      rMajor:"major", rNormal:"standard",
+      r5a:"The two records are {gap} apart, with {n} published records between them.",
+      r5b:"A is record {ka} of {na} in {pa}; B is record {kb} of {nb} in {pb}.",
+      r5c:"The phase moves from {pa} to {pb} — {d} phases apart.",
+      r5cSame:"Both records sit in the same phase ({pa}).",
+      r5dSame:"Both records share the same topic type — {t}.",
+      r5dDiff:"The topic types differ: A is {ta}, B is {tb}.",
+      r5eBoth:"Both records are flagged as major in the published timeline.",
+      r5eA:"Only period A is flagged as major in the published timeline.",
+      r5eB:"Only period B is flagged as major in the published timeline.",
+      r5eNone:"Neither record is flagged as major.",
+      r5note:"This section states only relations computed from the table above and the twenty-four records. No cause or judgement is added.",
+      r6a:"(1) The source basis is 8 April 2026; material published after that date is not reflected.",
+      r6b:"(2) No records are published for 2019–2024, so that span is empty.",
+      r6c:"(3) The sixth chair's term is not confirmed and is left out.",
+      r6d:"(4) The five phases and the topic types are an editorial grouping by the nature of each event, not the corporation's own classification.",
+      r6e:"(5) The legal/organisational row marks the nature of the record; it is not the result of a separate legal or organisational review.",
+      r6f:"(6) This document arranges published timeline material; it is not an official document of the corporation. It was generated in the browser and sent nowhere.",
+      rSign:"Approval", rSignDraft:"Drafted", rSignRev:"Reviewed", rSignApp:"Approved",
+      rFoot:"{docNo} · {stamp} · based on the corporation's published timeline · not an official document."
     }
   };
   function T(k, v){
@@ -949,6 +1070,13 @@
     return out.join(" ");
   }
   function dayIdx(d){ var p = d.split(".").map(function(x){ return parseInt(x, 10); }); return Math.round(Date.UTC(p[0], p[1] - 1, p[2]) / 86400000); }
+  /* 조사 처리 — 마지막 글자의 받침 유무에 따라 '로' / '으로' */
+  function hasJong(s){
+    var c = String(s).replace(/\s+$/, "").slice(-1), code = c.charCodeAt(0);
+    if(!(code >= 0xAC00 && code <= 0xD7A3)) return false;
+    return (code - 0xAC00) % 28 !== 0;
+  }
+  function josaRo(s){ return s + (hasJong(s) ? "으로" : "로"); }
   function gapBetween(a, b){
     var m = Math.abs(monthIdx(b) - monthIdx(a));
     if(m >= 1) return gapText(m);
@@ -1006,6 +1134,7 @@
   /* search · filters · events · csv */
   var phaseBox = document.getElementById("phases");
   var eraBox = document.getElementById("eraChips");
+  var typeBox = document.getElementById("typeChips");
   var listEl = document.getElementById("events");
   var countEl = document.getElementById("tlCount");
   var liveEl = document.getElementById("tlLive");
@@ -1014,7 +1143,7 @@
   var clearEl = document.getElementById("tlClear");
   var csvBtn = document.getElementById("tlCsv");
   var csvCountEl = document.getElementById("csvCount");
-  var state = {q: "", phase: 0, era: 0};   /* 0 = 전체 */
+  var state = {q: "", phase: 0, era: 0, type: ""};   /* 0 = 전체 */
 
   var ERAS = [
     {y:2005, label:"2005 — 2009"},
@@ -1022,6 +1151,24 @@
     {y:2015, label:"2015 — 2019"},
     {y:2020, label:"2020 — 2025"}
   ];
+  /* 주제·유형 — 기록의 제목·설명에 따른 편집상 분류(공식 분류 아님). 한 건에 대표 유형 하나. */
+  var TYPES = [
+    {id:"law",  ko:"법령·제도",   en:"Law · institution"},
+    {id:"org",  ko:"조직·기관",   en:"Organisation"},
+    {id:"sys",  ko:"시스템·인증", en:"System · certification"},
+    {id:"biz",  ko:"사업·시설",   en:"Service · facility"},
+    {id:"eval", ko:"평가·수상",   en:"Award · evaluation"}
+  ];
+  function typeOf(e){
+    for(var i = 0; i < TYPES.length; i++){ if(TYPES[i].id === e.type) return TYPES[i].id; }
+    return "biz";
+  }
+  function typeDef(id){
+    for(var i = 0; i < TYPES.length; i++){ if(TYPES[i].id === id) return TYPES[i]; }
+    return TYPES[TYPES.length - 1];
+  }
+  function typeLabel(t){ return lang === "en" ? t.en : t.ko; }
+  function typeText(e){ return typeLabel(typeDef(typeOf(e))); }
   function eraOf(date){
     var y = yearOf(date);
     return y < 2010 ? 2005 : y < 2015 ? 2010 : y < 2020 ? 2015 : 2020;
@@ -1042,6 +1189,7 @@
     skip = skip || {};
     if(!skip.era && !skip.skipEra && state.era && eraOf(e.date) !== state.era) return false;
     if(!skip.phase && !skip.skipPhase && state.phase && e.phase !== state.phase) return false;
+    if(!skip.type && !skip.skipType && state.type && typeOf(e) !== state.type) return false;
     var t = tokens();
     if(!t.length) return true;
     var h = haystack(e);
@@ -1049,12 +1197,13 @@
     return true;
   }
   function filtered(){ return TL.filter(function(e){ return match(e); }); }
-  function hasFilter(){ return !!(state.q.trim() || state.era || state.phase); }
+  function hasFilter(){ return !!(state.q.trim() || state.era || state.phase || state.type); }
   function conditionText(){
     var parts = [];
     if(state.q.trim()) parts.push(T("condSearch", {q: state.q.trim()}));
     if(state.era){ parts.push(T("condEra", {label: ERAS.filter(function(x){ return x.y === state.era; })[0].label})); }
     if(state.phase){ parts.push(phaseLabel(PHASES[state.phase - 1])); }
+    if(state.type){ parts.push(T("condType", {label: typeLabel(typeDef(state.type))})); }
     return parts.join(" · ");
   }
 
@@ -1095,6 +1244,7 @@
   function buildChips(){
     if(eraBox) eraBox.querySelectorAll(".phase").forEach(function(b){ b.remove(); });
     if(phaseBox) phaseBox.querySelectorAll(".phase").forEach(function(b){ b.remove(); });
+    if(typeBox) typeBox.querySelectorAll(".phase").forEach(function(b){ b.remove(); });
     if(eraBox){
       var ae = chip(T("allEras"), TL.length, "era");
       ae.dataset.era = "0";
@@ -1122,17 +1272,42 @@
         phaseBox.appendChild(b);
       });
     }
+    if(typeBox){
+      var at = chip(T("allTypes"), TL.length, "type");
+      at.dataset.t = "";
+      at.addEventListener("click", function(){ setType(""); });
+      typeBox.appendChild(at);
+      TYPES.forEach(function(p){
+        var n = TL.filter(function(e){ return typeOf(e) === p.id; }).length;
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "phase type t-" + p.id;
+        b.innerHTML = '<span class="td" aria-hidden="true"></span>' + esc(typeLabel(p)) + ' <i>' + n + '</i>';
+        b.dataset.t = p.id;
+        b.title = T("typeTitle", {label: typeLabel(p)});
+        b.setAttribute("aria-pressed", "false");
+        b.addEventListener("click", function(){ setType(state.type === p.id ? "" : p.id); });
+        typeBox.appendChild(b);
+      });
+    }
   }
 
   function chipCounts(key){
-    Array.prototype.forEach.call(key === "era" ? eraBox.children : phaseBox.children, function(b){
-      var on = key === "era" ? Number(b.dataset.era) === state.era : Number(b.dataset.p) === state.phase;
-      var n;
+    var box = key === "era" ? eraBox : key === "type" ? typeBox : phaseBox;
+    if(!box) return;
+    Array.prototype.forEach.call(box.children, function(b){
+      var on, n;
       if(key === "era"){
         var y = Number(b.dataset.era);
+        on = y === state.era;
         n = TL.filter(function(e){ return match(e, {skipEra:true}) && (!y || eraOf(e.date) === y); }).length;
+      } else if(key === "type"){
+        var ty = b.dataset.t || "";
+        on = ty === state.type;
+        n = TL.filter(function(e){ return match(e, {skipType:true}) && (!ty || typeOf(e) === ty); }).length;
       } else {
         var p = Number(b.dataset.p);
+        on = p === state.phase;
         n = TL.filter(function(e){ return match(e, {skipPhase:true}) && (!p || e.phase === p); }).length;
       }
       var i = b.querySelector("i");
@@ -1216,6 +1391,7 @@
     var shown = filtered();
     chipCounts("era");
     chipCounts("p");
+    chipCounts("type");
     renderDist(shown);
 
     listEl.innerHTML = "";
@@ -1265,13 +1441,14 @@
 
   function setPhase(p){ state.phase = p; update(); }
   function setEra(y){ state.era = y; update(); }
+  function setType(t){ state.type = t || ""; update(); }
   function setQuery(q){
     state.q = q;
     if(queryEl) queryEl.value = q;
     if(clearEl) clearEl.hidden = !q;
     update();
   }
-  function resetAll(){ setQuery(""); state.era = 0; state.phase = 0; update(); }
+  function resetAll(){ setQuery(""); state.era = 0; state.phase = 0; state.type = ""; update(); }
 
   if(queryEl){
     if(window.matchMedia && window.matchMedia("(max-width:700px)").matches){
@@ -1576,6 +1753,188 @@
     setTimeout(function(){ orgDoc.classList.remove("done"); orgDoc.innerHTML = prev; }, 1900);
   });
 
+  /* 두 시기 비교 조사 보고서(.doc) — A4 공문서형, 브라우저 안에서만 생성(외부 전송 0) */
+  var cmpDocBtn = document.getElementById("cmpDoc");
+  var cmpDocLabelEl = document.getElementById("cmpDocLabel");
+  var cmpDocSeq = 0;
+
+  function phaseRank(i){
+    var e = TL[i];
+    var inPhase = TL.filter(function(x){ return x.phase === e.phase; });
+    return {k: inPhase.indexOf(e) + 1, n: inPhase.length};
+  }
+  function ordOf(e){ return yearOf(e.date) - Y0 + 1; }
+  function fileDate(d){ return d.replace(/\s+/g, ""); }
+
+  function buildCmpDoc(){
+    var t = kstNow();
+    cmpDocSeq += 1;
+    var docNo = "EUN-CMP-" + t.y + "-" + pad2(t.m) + pad2(t.d) + "-" + pad3(cmpDocSeq);
+    var stamp = kstStamp(t);
+    if(lang === "en"){
+      var wdEn = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+      var wdKo = ["일", "월", "화", "수", "목", "금", "토"];
+      stamp = stamp.replace("(" + t.wd + ")", "(" + wdEn[wdKo.indexOf(t.wd)] + ")");
+    }
+    var A = sideOf(cmpA), B = sideOf(cmpB);
+    var eA = A.e, eB = B.e;
+    var rA = phaseRank(cmpA), rB = phaseRank(cmpB);
+    var gap = gapBetween(eA.date, eB.date);
+    var between = Math.max(0, Math.abs(cmpA - cmpB) - 1);
+    var dPhase = Math.abs(eA.phase - eB.phase);
+    var sameType = typeOf(eA) === typeOf(eB);
+    var early = cmpA <= cmpB ? eA : eB, late = cmpA <= cmpB ? eB : eA;
+    var mut = function(s){ return '<span class="mut">' + esc(s) + '</span>'; };
+
+    function cell(html, align){ return '<td ' + tdSt(align || "left", "") + '>' + html + '</td>'; }
+    function repRow(label, aHtml, bHtml){
+      return '<tr><td ' + tdSt("center", "font-weight:bold;background:#f7f5f1;font-size:8pt") + '>' + label + '</td>' + cell(aHtml) + cell(bHtml) + '</tr>';
+    }
+    function instCell(e, idx){
+      var id = typeOf(e), head;
+      if(id === "law") head = T("rInstLaw", {title: tt(e)});
+      else if(id === "org") head = T("rInstOrg", {title: tt(e)});
+      else if(id === "sys") head = T("rInstSys", {title: tt(e)});
+      else head = T(id === "eval" ? "rInstNoneEval" : "rInstNoneBiz");
+      var basis = idx === 0 ? T("rBasisSelf") : T("rBasisOrd");
+      return esc(head) + "<br>" + mut(basis);
+    }
+    function sideLine(s, r){
+      return T("rSideLine", {
+        date: esc(s.e.date), phase: esc(phaseLabel(s.p)), range: esc(s.p.range),
+        type: esc(typeText(s.e)), k: r.k, n: r.n, major: s.e.hi ? T("rMajor") : T("rNormal")
+      });
+    }
+    function bullets(list){ return list.map(function(x){ return "· " + esc(x); }).join("<br>"); }
+
+    var t1 = docTable([17, 41.5, 41.5], [T("rThItem"), T("rThA"), T("rThB")],
+      repRow(T("rYear"),
+        '<b class="mono" style="font-size:9pt">' + esc(eA.date) + '</b><br>' + mut(T("rYearOrd", {n: ordOf(eA)})),
+        '<b class="mono" style="font-size:9pt">' + esc(eB.date) + '</b><br>' + mut(T("rYearOrd", {n: ordOf(eB)}))) +
+      repRow(T("rPhase"),
+        '<b>' + esc(phaseLabel(A.p)) + '</b><br>' + mut(A.p.range + " · " + T("rRankInline", {k: rA.k, n: rA.n}) + " · " + (eA.hi ? T("rMajor") : T("rNormal"))),
+        '<b>' + esc(phaseLabel(B.p)) + '</b><br>' + mut(B.p.range + " · " + T("rRankInline", {k: rB.k, n: rB.n}) + " · " + (eB.hi ? T("rMajor") : T("rNormal")))) +
+      repRow(T("rChange"),
+        '<b>' + esc(tt(eA)) + '</b><br>' + esc(tdd(eA)),
+        '<b>' + esc(tt(eB)) + '</b><br>' + esc(tdd(eB))) +
+      repRow(T("rInst"), instCell(eA, cmpA), instCell(eB, cmpB)) +
+      repRow(T("rImpl"), bullets(A.trn), bullets(B.trn)));
+
+    var t2 = docTable([17, 41.5, 41.5], [T("rThItem"), T("rThA"), T("rThB")],
+      repRow(T("rBgRow"), bullets(A.ctx), bullets(B.ctx)) +
+      repRow(T("rAchRow"), bullets(A.ach), bullets(B.ach)));
+
+    var p5 = [];
+    p5.push(T("r5a", {gap: esc(gap), n: between}));
+    p5.push(T("r5b", {pa: esc(phaseLabel(A.p)), ka: rA.k, na: rA.n, pb: esc(phaseLabel(B.p)), kb: rB.k, nb: rB.n}));
+    p5.push(dPhase ? T("r5c", {pa: esc(phaseLabel(A.p)), pb: lang === "en" ? esc(phaseLabel(B.p)) : esc(josaRo(phaseLabel(B.p))), d: dPhase}) : T("r5cSame", {pa: esc(phaseLabel(A.p))}));
+    p5.push(sameType ? T("r5dSame", {t: esc(typeText(eA))}) : T("r5dDiff", {ta: esc(typeText(eA)), tb: lang === "en" ? esc(typeText(eB)) : esc(josaRo(typeText(eB)))}));
+    p5.push((eA.hi && eB.hi) ? T("r5eBoth") : eA.hi ? T("r5eA") : eB.hi ? T("r5eB") : T("r5eNone"));
+
+    var signW = lang === "en" ? "62%" : "44%";
+    var spacerW = lang === "en" ? "38%" : "54%";
+    var signTable = '<table cellspacing="0" cellpadding="0" align="right" style="width:100%;border-collapse:collapse;table-layout:fixed;margin:2pt 0 4pt"><tr>' +
+      '<th rowspan="2" ' + TH_ST + ' style="border:0.5pt solid #a9a19a;background:#f0ece6;width:18%">' + esc(T("rSign")) + '</th>' +
+      '<th style="border:0.5pt solid #a9a19a;background:#f7f5f1;width:27%;font-size:8.5pt;font-weight:normal">' + esc(T("rSignDraft")) + '</th>' +
+      '<th style="border:0.5pt solid #a9a19a;background:#f7f5f1;width:27%;font-size:8.5pt;font-weight:normal">' + esc(T("rSignRev")) + '</th>' +
+      '<th style="border:0.5pt solid #a9a19a;background:#f7f5f1;width:28%;font-size:8.5pt;font-weight:normal">' + esc(T("rSignApp")) + '</th></tr>' +
+      '<tr><td style="border:0.5pt solid #cfc9c0;height:22pt">&nbsp;</td><td style="border:0.5pt solid #cfc9c0;height:22pt">&nbsp;</td><td style="border:0.5pt solid #cfc9c0;height:22pt">&nbsp;</td></tr></table>';
+
+    var H = [];
+    H.push("\uFEFF<!DOCTYPE html>");
+    H.push('<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40" lang="' + (lang === "en" ? "en" : "ko") + '">');
+    H.push("<head>");
+    H.push('<meta http-equiv="Content-Type" content="text/html; charset=utf-8">');
+    H.push("<title>" + esc(T("rTitle") + " " + kstDate(t)) + "</title>");
+    H.push("<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom><w:DoNotOptimizeForBrowser/></w:WordDocument></xml><![endif]-->");
+    H.push("<style>");
+    H.push("@page WordSection1{size:210mm 297mm;margin:19mm 17mm 18mm 17mm;mso-page-orientation:portrait;mso-header-margin:12mm;mso-paper-source:0}");
+    H.push("div.WordSection1{page:WordSection1}");
+    H.push("body{font-family:'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo','Noto Sans KR',sans-serif;font-size:10pt;line-height:1.58;color:#1c1917;margin:0}");
+    H.push("p{margin:0 0 5pt}");
+    H.push("h1{font-family:'Batang','바탕','Nanum Myeongjo',serif;font-size:20pt;font-weight:bold;letter-spacing:-1pt;margin:3pt 0 3pt;line-height:1.3}");
+    H.push("h2{font-family:'Batang','바탕',serif;font-size:12pt;font-weight:bold;margin:12pt 0 5pt;padding-bottom:3pt;border-bottom:1pt solid #9a5b3c;page-break-after:avoid}");
+    H.push(".kicker{font-family:Consolas,monospace;font-size:8.5pt;letter-spacing:1pt;color:#9a5b3c;margin:0 0 2pt}");
+    H.push(".sub{font-size:9.5pt;color:#57534e;margin:0 0 10pt}");
+    H.push(".rule{border-top:1.5pt solid #1c1917;margin:0 0 12pt;height:0;font-size:0;line-height:0}");
+    H.push("table.meta{margin:0 0 10pt}");
+    H.push(".cap{font-size:8.5pt;color:#78716c;margin:0 0 3pt}");
+    H.push(".mut{color:#78716c}");
+    H.push(".note{font-size:8.5pt;color:#57534e;line-height:1.6}");
+    H.push(".foot{font-size:8pt;color:#78716c;margin-top:12pt;padding-top:6pt;border-top:0.5pt solid #d4d0cb;line-height:1.55}");
+    H.push("</style></head>");
+    H.push('<body lang="' + (lang === "en" ? "EN" : "KO") + '"><div class="WordSection1">');
+
+    H.push('<p class="kicker">' + esc(T("rKicker")) + '</p>');
+    H.push("<h1>" + esc(T("rTitle")) + "</h1>");
+    H.push('<p class="sub">' + T("rSub", {a: esc(eA.date), pa: esc(phaseLabel(A.p)), b: esc(eB.date), pb: esc(phaseLabel(B.p)), gap: esc(gap)}) + '</p>');
+    H.push('<div class="rule"></div>');
+
+    H.push('<table class="meta" cellspacing="0" cellpadding="0" style="width:100%;border-collapse:collapse;table-layout:fixed"><colgroup><col style="width:14%"><col style="width:36%"><col style="width:14%"><col style="width:36%"></colgroup>');
+    H.push("<tr><th " + TH_ST + ' style="border:0.5pt solid #cfc9c0;background:#f5f2ec;font-size:8.5pt">' + esc(T("rDocNo")) + '</th><td ' + tdSt("left", "font-family:Consolas,monospace") + '>' + docNo + '</td>' +
+      '<th ' + TH_ST + ' style="border:0.5pt solid #cfc9c0;background:#f5f2ec;font-size:8.5pt">' + esc(T("rStamp")) + '</th><td ' + tdSt("left") + '>' + esc(stamp) + '</td></tr>');
+    H.push("<tr><th " + TH_ST + ' style="border:0.5pt solid #cfc9c0;background:#f5f2ec;font-size:8.5pt">' + esc(T("rBasis")) + '</th><td ' + tdSt("left") + '>' + esc(T("rBasisVal")) + '</td>' +
+      '<th ' + TH_ST + ' style="border:0.5pt solid #cfc9c0;background:#f5f2ec;font-size:8.5pt">' + esc(T("rScopeField")) + '</th><td ' + tdSt("left") + '>' + T("rScopeVal", {n: TL.length}) + '</td></tr>');
+    H.push("<tr><th " + TH_ST + ' style="border:0.5pt solid #cfc9c0;background:#f5f2ec;font-size:8.5pt">' + esc(T("rGapField")) + '</th><td ' + tdSt("left") + '>' + esc(gap + " (" + early.date + " → " + late.date + ")") + '</td>' +
+      '<th ' + TH_ST + ' style="border:0.5pt solid #cfc9c0;background:#f5f2ec;font-size:8.5pt">' + esc(T("rLangField")) + '</th><td ' + tdSt("left") + '>' + esc(lang === "en" ? T("rLangEn") : T("rLangKo")) + '</td></tr>');
+    H.push("</table>");
+
+    H.push('<table cellspacing="0" cellpadding="0" style="width:100%;border-collapse:collapse;margin:0 0 4pt"><tr>' +
+      '<td style="width:' + spacerW + ';border:none;padding:0">&nbsp;</td>' +
+      '<td style="width:' + signW + ';border:none;padding:0">' + signTable + "</td></tr></table>");
+
+    H.push("<h2>" + esc(T("rSec1")) + "</h2>");
+    H.push("<p>" + T("rIntro1") + "</p>");
+    H.push('<p class="note">' + T("rIntro2") + "</p>");
+
+    H.push("<h2>" + esc(T("rSec2")) + "</h2>");
+    H.push("<p><b>" + esc(T("rSideA")) + '</b> — ' + sideLine(A, rA) + "</p>");
+    H.push("<p><b>" + esc(T("rSideB")) + '</b> — ' + sideLine(B, rB) + "</p>");
+    H.push('<p class="note">' + T("rGapLine", {gap: esc(gap), n: between}) + "</p>");
+
+    H.push("<h2>" + esc(T("rSec3")) + "</h2>");
+    H.push('<div style="page-break-inside:avoid"><p class="cap">' + esc(T("rCap1")) + "</p>" + t1 + "</div>");
+
+    H.push("<h2>" + esc(T("rSec4")) + "</h2>");
+    H.push('<div style="page-break-inside:avoid"><p class="cap">' + esc(T("rCap2")) + "</p>" + t2 + "</div>");
+
+    H.push("<h2>" + esc(T("rSec5")) + "</h2>");
+    p5.forEach(function(x){ H.push("<p>" + x + "</p>"); });
+    H.push('<p class="note">' + esc(T("r5note")) + "</p>");
+
+    H.push('<div style="page-break-inside:avoid">');
+    H.push("<h2>" + esc(T("rSec6")) + "</h2>");
+    H.push('<p class="note">' + esc(T("r6a")) + "<br>" + esc(T("r6b")) + "<br>" + esc(T("r6c")) + "<br>" +
+      esc(T("r6d")) + "<br>" + esc(T("r6e")) + "<br>" + esc(T("r6f")) + "</p>");
+    H.push('<p class="foot">' + esc(T("rFoot", {docNo: docNo, stamp: stamp})) + "</p>");
+    H.push("</div>");
+
+    H.push("</div>");
+    H.push("</body></html>");
+
+    var name = (lang === "en" ? "eunpyeong-two-periods-" : "은평구시설관리공단-두시기비교-") +
+      fileDate(eA.date) + "-vs-" + fileDate(eB.date) + "-" + kstDate(t) + ".doc";
+    return {html: H.join("\r\n"), name: name, docNo: docNo, stamp: stamp, a: eA.date, b: eB.date};
+  }
+
+  function downloadCmpDoc(){
+    var built = buildCmpDoc();
+    var blob = new Blob([built.html], {type: "application/msword;charset=utf-8"});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url; a.download = built.name; a.style.display = "none";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
+    return built;
+  }
+  if(cmpDocBtn) cmpDocBtn.addEventListener("click", function(){
+    var built = downloadCmpDoc();
+    if(!built) return;
+    cmpDocBtn.classList.add("done");
+    if(cmpDocLabelEl) cmpDocLabelEl.textContent = T("cmpDocDone");
+    setTimeout(function(){ cmpDocBtn.classList.remove("done"); if(cmpDocLabelEl) cmpDocLabelEl.textContent = T("cmpDocLabel"); }, 1900);
+  });
+
   /* exposed for verification */
   window.__eunTimeline = {
     state: state,
@@ -1584,10 +1943,18 @@
     csvAll: function(){ return {csv: buildCsv(TL), name: csvName(TL, false), count: TL.length}; },
     doc: function(){ var l = filtered(); var b = buildDoc(l, hasFilter()); return {html: b.html, name: b.name, count: l.length, docNo: b.docNo, stamp: b.stamp}; },
     docAll: function(){ var b = buildDoc(TL, false); return {html: b.html, name: b.name, count: TL.length, docNo: b.docNo, stamp: b.stamp}; },
+    cmpDoc: function(){ var b = buildCmpDoc(); return {html: b.html, name: b.name, docNo: b.docNo, stamp: b.stamp, a: b.a, b: b.b}; },
+    types: function(){
+      var out = {};
+      TYPES.forEach(function(p){ out[p.id] = TL.filter(function(e){ return typeOf(e) === p.id; }).length; });
+      return out;
+    },
+    cmp: function(){ return {a: cmpA, b: cmpB, aDate: TL[cmpA].date, bDate: TL[cmpB].date}; },
     dist: function(){ return distCounts(); },
     setQuery: function(q){ setQuery(q); },
     setEra: setEra,
     setPhase: setPhase,
+    setType: setType,
     reset: resetAll
   };
 
@@ -1619,6 +1986,7 @@
   var cmpStatus = document.getElementById("cmpStatus");
   var cmpSwap = document.getElementById("cmpSwap");
   var cmpPresets = document.getElementById("cmpPresets");
+  var cmpDocHint = document.getElementById("cmpDocHint");
 
   function monthIdx(d){ var p = d.split(".").map(function(x){ return parseInt(x, 10); }); return p[0] * 12 + (p[1] - 1); }
 
@@ -1697,6 +2065,7 @@
         b: esc(TL[cmpB].date)
       });
     }
+    if(cmpDocHint) cmpDocHint.textContent = T("cmpDocHint", {a: TL[cmpA].date, b: TL[cmpB].date});
     if(cmpPresets){
       Array.prototype.forEach.call(cmpPresets.querySelectorAll("button"), function(b){
         b.classList.toggle("on", Number(b.dataset.a) === cmpA && Number(b.dataset.b) === cmpB);
