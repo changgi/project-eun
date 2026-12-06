@@ -113,6 +113,12 @@ GitHub Pages는 별도 경로입니다. `main` 브랜치의 `/docs`를 그대로
 - **통계 카운트업** — 첫 통계가 0으로 남던 문제를 고쳤습니다. 초기값을 최종값으로 두고, 뷰포트 진입 시에만 0부터 애니메이션합니다. `prefers-reduced-motion`이면 애니메이션 없이 최종값을 유지합니다.
 - **모바일 통계 배치** — 390px에서 3+1로 어긋나던 통계를 2×2 그리드로 정리했습니다.
 - **패키지 이름** — `efmc-temp` → `project-eun`.
+- **연대 슬라이더 (2026-12-06)** — 두 개의 `input[type=range]`(2005–2025, step 1)을 레일 위에 겹쳐 두었습니다. 입력 자체는 `pointer-events:none`이고 포인터는 `.sp-range`의 `pointerdown`에서 직접 처리합니다 — 누른 지점에서 가까운 손잡이를 고르고(같은 위치면 오른쪽이면 `to`), `setPointerCapture`로 잡아 `pointermove`마다 `spanValueAt()`으로 연도를 되계산해 `setSpan()`을 부릅니다. 그래서 두 손잡이가 겹쳐도 키보드·포인터 양쪽으로 되돌릴 수 있습니다. `touch-action:pan-y`로 세로 스크롤은 막지 않고, 포커스 시 손잡이에 `outline`을 줍니다. 채움 막대는 레일(양끝 손잡이 반지름 11px만큼 안쪽) 기준 `left/width` %로 그려 손잡이 중심과 정확히 맞습니다. `setSpan()`은 `state.{from,to}`를 쓰고, 구간이 연대 경계와 정확히 같으면 `state.era`를 그 연대로, 아니면 0으로 맞춥니다. `setEra()`는 반대로 기간을 연대 구간으로 옮깁니다.
+- **기간 필터의 파급** — `match()`가 `state.from/to`를 함께 보며, `skipSpan` 옵션으로 연대별 분포·시대×유형 구성·연대 칩 카운트에서는 기간을 빼고 셉니다(다른 연대로 건너뛸 수 있게). 요약 바의 최장 공백은 `monthIdx()` 차이의 최댓값, 최다 주제는 `topTypeOf()`가 공동 1위를 `null`로 돌려 `3종 고루`로 표시합니다.
+- **연대 비교표** — `eraRow(p, list, total)`가 건수·비중·주요·단계·첫/마지막 기록·연당·유형 구성을 한 행으로 만들고, `renderTable()`이 4행 + `tfoot` 합계를 그립니다. 연당은 `max(p.from, state.from) ~ min(p.to, state.to)` 햇수로 나눕니다. 표는 `.tb-scroll{overflow-x:auto}` 안에 두어 390px에서도 문서 가로 넘침을 만들지 않고(첫 네 열이 보이고 나머지는 옆으로 밀기), `caption` 대신 `aria-describedby`로 설명 문단을 연결했습니다.
+- **비교표 CSV** — `buildTableCsv()`가 화면 표 9열 + 주제 5열 = 15열, 4연대 + 합계 행, 빈 줄 뒤 `조건·연도 범위·자료 기준·출처·생성·안내`를 씁니다. `csvCell()`로 RFC 4180 인용, BOM + CRLF는 기존 CSV와 동일합니다.
+- **연구 요약 패키지(.zip)** — `zipStore(files)`가 무압축 ZIP을 직접 씁니다: `0x04034b50` 로컬 헤더(플래그 `0x0800` = UTF-8 파일명) + 데이터 + `0x02014b50` 센트럴 디렉터리 + `0x06054b50` EOCD. CRC32는 256엔트리 테이블로 계산하고, 문자열은 `TextEncoder`로 UTF-8 바이트화합니다. 라이브러리·CDN 의존성은 0이며, `.doc`·`.csv`는 각자의 BOM을 그대로 담아 압축을 풀자마자 Excel·Word에서 열립니다. 파일명은 한국어(영문 모드에서는 영문)이고 UTF-8 플래그가 서 있어 Windows·macOS 모두에서 깨지지 않습니다.
+- **검증(2026-12-06)** — 기능 회귀 44/44, 신규 84/84(테스트: `work/project-eun-span/test_regress.py`·`test_new.py`), 디자인 17선 100.0 A+(넘침 0 · 오류 0 · 터치 174/174 · 대비 453/453).
 
 ## 9. 남은 개선 지점
 

@@ -790,6 +790,101 @@
     .cd-acts .mini-btn{flex:1 1 100%;justify-content:center;min-height:44px}
   }
 
+  /* ═══════════════════════════════════════════════════════════════════════
+     연대 슬라이더 · 요약 바 · 연대 비교표 · 연구 요약 패키지 (2026-12-06)
+     — 24건을 2005 — 2025년 위에서 두 손잡이로 좁히고, 지금 조건의
+       건수·단계·최다 주제·최장 공백을 한 줄로 읽는다.
+     — 네 연대를 같은 잣대로 놓은 비교표와 그 CSV, 인용 3형식과 발표 대본을
+       묶은 .zip을 브라우저 안에서만 만든다(외부 전송 0B).
+     ═══════════════════════════════════════════════════════════════════════ */
+
+  .tl-span{border:1px solid var(--line);background:#fff;padding:14px 16px 12px;margin:0 0 12px}
+  .sp-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 12px;margin-bottom:10px}
+  .sp-title{display:flex;align-items:baseline;gap:8px;font-size:12.5px;font-weight:600;color:var(--ink);letter-spacing:-.01em}
+  .sp-title .k{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:var(--copper);font-weight:500;text-transform:uppercase}
+  .sp-title b{font-family:var(--mono);font-size:11px;color:var(--ink);font-weight:600;letter-spacing:0;font-variant-numeric:tabular-nums}
+  .sp-note{margin-left:auto;font-family:var(--mono);font-size:9.5px;color:var(--muted);letter-spacing:0;line-height:1.5}
+  .sp-hist{display:flex;align-items:flex-end;gap:2px;height:34px;padding:0 11px;margin:0}
+  .sp-y{flex:1 1 0;min-width:0;background:var(--line2);border-radius:1px 1px 0 0}
+  .sp-y.on{background:var(--copper)}
+  .sp-y.off{background:var(--line2)}
+  .sp-y.zero{background:var(--line)}
+  .sp-range{position:relative;height:44px;touch-action:pan-y;cursor:pointer}
+  .sp-rail{position:absolute;left:11px;right:11px;top:50%;height:2px;margin-top:-1px;background:var(--line2);border-radius:2px;pointer-events:none}
+  .sp-fill{position:absolute;top:0;bottom:0;left:0;width:100%;background:var(--copper);border-radius:2px}
+  .sp-range input[type=range]{position:absolute;left:0;top:0;width:100%;height:44px;margin:0;background:none;
+    -webkit-appearance:none;appearance:none;pointer-events:none;z-index:3}
+  .sp-range input[type=range]::-webkit-slider-runnable-track{height:44px;background:transparent;border:0}
+  .sp-range input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;pointer-events:auto;width:22px;height:22px;margin-top:11px;
+    border-radius:50%;background:#fff;border:2px solid var(--copper);box-shadow:0 1px 3px rgba(28,25,23,.28);cursor:grab}
+  .sp-range input[type=range]:active::-webkit-slider-thumb{cursor:grabbing;background:var(--copper-t)}
+  .sp-range input[type=range]::-moz-range-track{height:44px;background:transparent;border:0}
+  .sp-range input[type=range]::-moz-range-thumb{pointer-events:auto;width:18px;height:18px;border-radius:50%;background:#fff;
+    border:2px solid var(--copper);box-shadow:0 1px 3px rgba(28,25,23,.28);cursor:grab}
+  .sp-range input[type=range]:focus{outline:none}
+  .sp-range input[type=range]:focus-visible::-webkit-slider-thumb{outline:2px solid var(--ink);outline-offset:2px;box-shadow:0 0 0 5px rgba(154,91,60,.22)}
+  .sp-range input[type=range]:focus-visible::-moz-range-thumb{outline:2px solid var(--ink);outline-offset:2px}
+  .sp-scale{display:flex;justify-content:space-between;padding:0 4px;margin:-6px 0 9px;
+    font-family:var(--mono);font-size:9.5px;color:var(--muted);letter-spacing:0}
+  .sp-sum{list-style:none;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+  .sp-sum li{background:#fff;padding:7px 9px 6px;min-width:0}
+  .sp-sum .sk{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--copper-d);line-height:1.5}
+  .sp-sum b{display:block;font-size:12.5px;color:var(--ink);font-weight:600;letter-spacing:-.01em;line-height:1.45;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sp-sum i{display:block;font-style:normal;font-family:var(--mono);font-size:9.5px;color:var(--muted);letter-spacing:0;
+    line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+  .tl-tbl{border:1px solid var(--line);background:#fff;padding:14px 16px 12px;margin:0 0 12px}
+  .tb-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:6px}
+  .tb-title{display:flex;align-items:baseline;gap:8px;font-size:12.5px;font-weight:600;color:var(--ink);letter-spacing:-.01em}
+  .tb-title .k{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:var(--copper);font-weight:500;text-transform:uppercase}
+  .tb-title b{font-family:var(--mono);font-size:10.5px;color:var(--muted);font-weight:500;letter-spacing:0}
+  .tb-csv{margin-left:auto;display:inline-flex;align-items:center;gap:7px;border:1px solid var(--copper);color:var(--copper-d);
+    background:#fff;border-radius:3px;padding:0 12px;min-height:40px;font-size:12px;font-weight:600;white-space:nowrap;transition:.16s}
+  .tb-csv i{font-family:var(--mono);font-size:10px;font-style:normal;color:var(--copper-d);background:var(--copper-t);border-radius:999px;padding:1px 6px}
+  .tb-csv:hover{background:var(--copper-t)}
+  .tb-csv.done{background:var(--copper);border-color:var(--copper);color:#fff}
+  .tb-csv.done i{background:rgba(250,249,247,.28);color:#fff}
+  .tb-csv:disabled{border-color:var(--line2);color:var(--muted);cursor:not-allowed;background:#fff}
+  .tb-csv:disabled i{background:var(--paper2);color:var(--muted)}
+  .tb-scroll{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch}
+  table.tb{width:100%;border-collapse:collapse;font-size:12px;min-width:660px}
+  .tb-cap{font-family:var(--mono);font-size:9.5px;color:var(--muted);padding:0 0 7px;letter-spacing:0;line-height:1.6}
+  .tb th{font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);
+    font-weight:500;text-align:left;padding:6px 7px;border-bottom:1px solid var(--line2);border-top:1px solid var(--line2);white-space:nowrap;vertical-align:bottom}
+  .tb th.r{text-align:right}
+  .tb td{padding:7px;border-bottom:1px solid var(--line);color:var(--ink2);vertical-align:middle;line-height:1.5}
+  .tb td.e{white-space:nowrap;font-weight:600;color:var(--ink)}
+  .tb td.e .sw{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px;vertical-align:1px}
+  .tb td.n{font-family:var(--mono);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap;color:var(--ink)}
+  .tb td.d{font-family:var(--mono);font-size:11px;white-space:nowrap;color:var(--body)}
+  .tb tbody tr:hover{background:var(--paper2)}
+  .tb tr.zero td{color:var(--muted)}
+  .tb tfoot td{border-top:1px solid var(--line2);border-bottom:0;font-weight:600;color:var(--ink);background:var(--paper2)}
+  .tb-note{margin-top:9px;padding-top:8px;border-top:1px solid var(--line);font-size:11px;color:var(--muted);line-height:1.65}
+  .tb-note b{color:var(--ink2);font-weight:500}
+  .ts-pkg{background:var(--copper)}
+  .ts-pkg:hover{background:var(--copper-d)}
+  .ts-pkg i{background:rgba(250,249,247,.22);color:#fff}
+  .ts-pkg.done{background:var(--copper-d)}
+
+  @media (max-width:980px){ .sp-sum{grid-template-columns:repeat(4,minmax(0,1fr))} }
+  @media (max-width:700px){
+    .tl-span{padding:12px 12px 11px}
+    .sp-title{font-size:12px;flex-wrap:wrap;gap:2px 8px}
+    .sp-title b{flex-basis:100%}
+    .sp-note{margin-left:0;flex-basis:100%}
+    .sp-hist{height:28px}
+    .sp-sum{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .sp-sum li:last-child:nth-child(odd){grid-column:1 / -1}
+    .sp-sum b{font-size:12px}
+    .tl-tbl{padding:12px 12px 11px}
+    .tb-title{font-size:12px;flex-wrap:wrap;gap:2px 8px}
+    .tb-title b{flex-basis:100%}
+    .tb-csv{margin-left:0;flex:1 1 100%;justify-content:center;min-height:44px}
+    .tb th,.tb td{padding:7px 6px}
+  }
+
 </style>
 </head>
 <body>
@@ -883,7 +978,7 @@
       <div>
         <p class="sec-no" data-en="02 / Timeline">02 / 연혁 타임라인</p>
         <h2 data-en="Find, filter and export twenty-four records">24건을 찾고, 걸러 보고, 내려받습니다</h2>
-        <p data-en="Each dot on the axis below is one record. Press a keyword chip for an agency, a person or a law — or narrow by era, phase and topic — then export what you see as CSV, a Word report (.doc), an A4 summary (.doc), BibTeX (.bib) and RIS (.ris) for a reference manager, an onboarding and briefing script (.doc) or an anniversary calendar (.ics). Any record, and either side of the comparison, copies as KCI, BibTeX or RIS in one press.">아래 축의 점은 연혁 한 건입니다. 기관·인물·법령 키워드 칩을 누르거나 연대·단계·주제로 좁힌 뒤, 지금 보이는 목록을 CSV · Word 조사 보고서(.doc) · A4 종합 요약서(.doc), 인용 관리 도구용 BibTeX(.bib) · RIS(.ris), 온보딩 발표 대본(.doc)과 연혁 기념일 캘린더(.ics)로 내려받을 수 있습니다. 연혁 한 건과 비교한 두 시기는 KCI·BibTeX·RIS 세 형식으로 바로 복사됩니다.</p>
+        <p data-en="Each dot on the axis below is one record. Drag a year handle or press a keyword chip, and the list, the distributions, the era table and every export follow at once — CSV, a Word report (.doc), a summary (.doc), BibTeX (.bib), RIS (.ris), a talk script (.doc), a calendar (.ics), or all of them in one research pack (.zip). Any record, and either side of the comparison, copies as KCI, BibTeX or RIS in one press.">아래 축의 점은 연혁 한 건입니다. 연도 손잡이를 끌거나 키워드 칩을 누르면 목록·분포·연대 비교표·내보내기가 함께 따라옵니다. 지금 보이는 것을 CSV · Word 보고서(.doc) · 종합 요약서(.doc) · BibTeX(.bib) · RIS(.ris) · 발표 대본(.doc) · 기념일(.ics)로 받고, 인용 3형식과 비교표 CSV·발표 대본을 묶은 연구 요약 패키지(.zip)로 한 번에 받을 수도 있습니다. 두 시기는 KCI·BibTeX·RIS로 바로 복사됩니다.</p>
       </div>
       <p class="mono" id="tlCount" style="font-size:11px;color:var(--soft)">24건 · 5단계</p>
     </div>
@@ -898,6 +993,23 @@
       <p class="td-gap" data-en-html="<b>Gap</b> — the public record has nothing for 2019–2024, so the 2020–2025 era holds just one record, from 2025."><b>공백</b> — 2019 — 2024년 연혁은 공개 자료에 없습니다. 그래서 2020 — 2025년 구간은 2025년 한 건만 확인됩니다.</p>
     </div>
 
+    <div class="tl-span" id="tlSpan" aria-labelledby="spTitle">
+      <div class="sp-head">
+        <p class="sp-title" id="spTitle"><span class="k">Period</span> <span data-en="Years in view">보고 있는 연도</span> <b id="spNow">2005 — 2025</b></p>
+        <p class="sp-note" data-en="Drag either handle, use the arrow keys, or press an era chip — the list, the table and every export follow.">두 손잡이를 끌거나 방향키, 연대 칩으로 기간을 좁히면 목록·비교표·내보내기가 함께 따라옵니다</p>
+      </div>
+      <div class="sp-hist" id="spHist" aria-hidden="true"></div>
+      <div class="sp-range" id="spRange">
+        <span class="sp-rail" aria-hidden="true"><span class="sp-fill" id="spFill"></span></span>
+        <input type="range" id="spFrom" min="2005" max="2025" step="1" value="2005"
+          aria-label="시작 연도" data-en-aria="Start year" aria-describedby="spNow">
+        <input type="range" id="spTo" min="2005" max="2025" step="1" value="2025"
+          aria-label="끝 연도" data-en-aria="End year" aria-describedby="spNow">
+      </div>
+      <div class="sp-scale" aria-hidden="true"><span>2005</span><span>2010</span><span>2015</span><span>2020</span><span>2025</span></div>
+      <ul class="sp-sum" id="spSum" aria-live="polite" aria-label="현재 조건 요약" data-en-aria="Summary of the current selection"></ul>
+    </div>
+
     <div class="tl-mix" id="tlMix" aria-label="시대·유형 100% 누적 분포" data-en-aria="Era by topic, 100% stacked">
       <div class="mx-head">
         <p class="mx-title"><span class="k">Composition</span> <span data-en="Era × topic, 100% stacked">시대 × 유형 100% 누적</span> <b id="mxTotal">24건 · 4시대 · 5유형</b></p>
@@ -906,6 +1018,34 @@
       <div class="mx-rows" id="mxRows" role="group" aria-label="시대별 유형 구성" data-en-aria="Topic mix within each era"></div>
       <ul class="mx-legend" id="mxLegend" aria-label="주제·유형 범례" data-en-aria="Topic legend"></ul>
       <p class="mx-foot" data-en-html="<b>Read</b> — the number in each cell is the record count, and the shade shows its share of that era. Press an era or a topic to see that selection only; press it again to clear."><b>읽기</b> — 칸의 숫자는 건수이고, 칸의 비중은 그 시대 안에서의 몫입니다. 연대나 유형을 누르면 그 조건만 보고, 다시 누르면 풀립니다.</p>
+    </div>
+
+    <div class="tl-tbl" id="tlTbl" aria-labelledby="tblTitle">
+      <div class="tb-head">
+        <p class="tb-title" id="tblTitle"><span class="k">Compare table</span> <span data-en="Four eras on the same measure">네 연대를 같은 잣대로</span> <b id="tbTotal">4연대 · 24건</b></p>
+        <button class="tb-csv" id="tbCsv" type="button" title="지금 조건의 연대 비교표를 UTF-8 BOM CSV로 내려받기 — 주제 구성 5열 포함, 브라우저 안에서만 생성, 외부 전송 없음" data-en-title="Download the era comparison table as a UTF-8 BOM CSV, with the five topic columns — made in the browser, nothing sent">
+          <span aria-hidden="true">⤓</span> <span id="tbCsvLabel" data-en="Comparison table CSV">비교표 CSV</span> <i id="tbCsvCount">24건</i>
+        </button>
+      </div>
+      <p class="tb-cap" id="tbCap" data-en="Each era on the same measure: count, share, major records, phases, first and last record, records per year and the leading topic. Empty eras stay in the table at zero.">연대마다 같은 잣대로 — 건수·비중·주요 기록·단계·첫 기록·마지막 기록·연당 건수·최다 주제. 기록이 없는 연대도 0으로 남겨 둡니다.</p>
+      <div class="tb-scroll">
+        <table class="tb" id="tbTable" aria-labelledby="tblTitle" aria-describedby="tbCap">
+          <thead><tr>
+            <th scope="col" data-en="Era">연대</th>
+            <th scope="col" class="r" data-en="Records">건수</th>
+            <th scope="col" class="r" data-en="Share">비중</th>
+            <th scope="col" class="r" data-en="Major">주요</th>
+            <th scope="col" data-en="Phases">단계</th>
+            <th scope="col" data-en="First record">첫 기록</th>
+            <th scope="col" data-en="Last record">마지막 기록</th>
+            <th scope="col" class="r" data-en="Per year">연당</th>
+            <th scope="col" data-en="Leading topic">최다 주제</th>
+          </tr></thead>
+          <tbody id="tbBody"></tbody>
+          <tfoot id="tbFoot"></tfoot>
+        </table>
+      </div>
+      <p class="tb-note" data-en-html="<b>Per year</b> — records divided by the years of the era that fall inside the current range. <b>CSV</b> — the download adds the five topic counts (law, organisation, system, business, award) and the condition, source and generation time, so the table can go straight into a spreadsheet. On a narrow screen, swipe the table sideways for the remaining columns."><b>연당</b> — 그 연대 중 지금 기간과 겹치는 햇수로 나눈 값입니다. <b>CSV</b> — 내려받는 파일에는 주제 구성 5열(법령·조직·시스템·사업·평가)과 조건·출처·생성 시각이 더 들어가, 표를 그대로 스프레드시트로 옮길 수 있습니다. 좁은 화면에서는 표를 옆으로 밀어 나머지 열을 봅니다.</p>
     </div>
 
     <div class="tl-kw" id="tlKw" aria-label="기관·인물·법령 핵심 키워드" data-en-aria="Agencies, people and laws in the records">
@@ -952,13 +1092,16 @@
             <span aria-hidden="true">⤓</span> <span class="lb">RIS</span> <i>.ris</i>
           </button>
         </div>
+        <button class="ts-csv ts-pkg" id="tlPkg" type="button" title="한 번에 묶어 받기 — 연혁 목록 CSV · 연대 비교표 CSV · KCI 인용 · BibTeX · RIS · 발표 대본(.doc)을 담은 .zip. 브라우저 안에서만 만들고 외부로 보내지 않습니다" data-en-title="Download everything in one .zip — records CSV, era comparison CSV, KCI citations, BibTeX, RIS and the speaking script (.doc), made in the browser with nothing sent">
+          <span aria-hidden="true">🗂️</span> <span id="pkgLabel" data-en="Research pack (.zip)">연구 요약 패키지(.zip)</span> <i id="pkgCount">24건</i>
+        </button>
       </div>
       <div class="ts-filters">
         <div class="ts-group" id="eraChips" role="group" aria-label="연대 필터" data-en-aria="Era filter"><span class="lbl" data-en="Era">연대</span></div>
         <div class="ts-group" id="phases" role="group" aria-label="단계 선택" data-en-aria="Phase filter"><span class="lbl" data-en="Phase">단계</span></div>
         <div class="ts-group" id="typeChips" role="group" aria-label="주제·유형 필터" data-en-aria="Topic and type filter"><span class="lbl" data-en="Topic">🏷️ 주제</span></div>
       </div>
-      <p class="ts-live" id="tlLive" aria-live="polite">전체 <b>24건</b> · 5단계<span class="sep">·</span>주제·유형 필터 5종 · 기관·인물·법령 키워드 · UTF-8 BOM CSV · .doc · .ics · .bib/.ris<span class="ts-hint"><kbd>/</kbd> 검색 · <kbd>Esc</kbd> 지우기</span></p>
+      <p class="ts-live" id="tlLive" aria-live="polite">전체 <b>24건</b> · 5단계<span class="sep">·</span>연도 슬라이더 · 주제·유형 5종 · 기관·인물·법령 키워드 · UTF-8 BOM CSV · 비교표 · .doc · .ics · .bib/.ris · .zip<span class="ts-hint"><kbd>/</kbd> 검색 · <kbd>Esc</kbd> 지우기</span></p>
     </div>
 
     <div class="tl-empty" id="tlEmpty" hidden>
@@ -1195,7 +1338,7 @@
   <div class="fwrap">
     <div class="fcol fbrand">
       <b data-en="Eunpyeong-gu Facility Management Corporation · 20-year history">은평구시설관리공단 기관변천사</b>
-      <p data-en="Twenty years of records read as a scrolling narrative — timeline, era and topic distributions, and a side-by-side comparison of two periods.">20년의 연혁 24건을 스크롤 서사로 읽는 인터랙티브 쇼케이스 — 타임라인, 연대·주제 분포, 두 시기 비교까지.</p>
+      <p data-en="Twenty years of records read as a scrolling narrative — timeline, era and topic distributions, a year slider and an era comparison table, and every export in one research pack.">20년의 연혁 24건을 스크롤 서사로 읽는 인터랙티브 쇼케이스 — 타임라인, 연대·주제 분포, 연도 슬라이더와 연대 비교표, 두 시기 비교, 연구 요약 패키지까지.</p>
     </div>
     <nav class="fcol" aria-label="바로가기" data-en-aria="Shortcuts">
       <h2 data-en="Shortcuts">바로가기</h2>
@@ -1210,7 +1353,7 @@
       <p data-en="Source: Eunpyeong-gu Facility Management Corporation public history records (checked 8 Apr 2026)">출처: 은평구시설관리공단 공개 연혁 자료 (확인 2026-04-08)</p>
       <p data-en="Licence: Korea Open Government Licence type 1 · facility photographs from the corporation's public images">라이선스: 공공누리 제1유형 · 시설 사진은 공단 공개 이미지</p>
       <p data-en="© 2026 Song Chang-gi. All rights reserved.">© 2026 송창기. All rights reserved.</p>
-      <p class="mono">v1.2.0 · <span data-en="last updated 2026-12-06">최종 갱신 2026-12-06</span></p>
+      <p class="mono">v1.3.0 · <span data-en="last updated 2026-12-06">최종 갱신 2026-12-06</span></p>
     </div>
   </div>
 </footer>
@@ -1308,7 +1451,13 @@
       distNote:"막대나 범례를 누르면 그 연대만 봅니다",
       distNoteSel:"{label} 선택 · 목록 {n}건 · 다시 누르면 해제",
       liveAll:"전체 <b>{n}건</b> · 5단계", liveFiltered:"조건에 맞는 연혁 <b>{n}건</b> / 전체 {all}건",
-      condSearch:"검색 “{q}”", condEra:"연대 {label}",
+      condSearch:"검색 “{q}”", condEra:"연대 {label}", condSpan:"{a} — {b}년",
+      spPeriod:"기간", spCount:"건수", spPhases:"단계", spMajor:"주요",
+      spTopType:"최다 주제", spTopYear:"최다 연도", spGap:"최장 공백",
+      spYears:"{n}년", spYearsDec:"{n}년", spPhaseN:"{n}개", spPhaseOne:"{k}단계", spNone:"—",
+      spEven:"{n}종 고루", spEvenSub:"각 {n}건", spEvenShort:"{n}종 고루",
+      tbSum:"합계 · 현재 조건", tbTotal:"{eras}연대 · {n}건 / 전체 {all}건", tbTotalAll:"{eras}연대 · 전체 {n}건", tbCsvLabel:"비교표 CSV",
+      pkgLabel:"연구 요약 패키지(.zip)", pkgDone:"✓ 내려받음",
       csvDone:"✓ 내려받음", csvLabel:"CSV 내려받기", docLabel:"연혁 조사 보고서(.doc) 내보내기",
       orgCsvDone:"✓ 전체 {n}건 내려받음", orgDocDone:"✓ 전체 {n}건 보고서",
       cmpPrev:"앞선 기록: {date} {title} — {gap}",
@@ -1394,7 +1543,13 @@
       distNote:"Click a bar or the legend to see one era only",
       distNoteSel:"{label} selected · {n} records · click again to clear",
       liveAll:"<b>{n} records</b> · 5 phases", liveFiltered:"<b>{n}</b> matching records / {all} in all",
-      condSearch:"search “{q}”", condEra:"era {label}",
+      condSearch:"search “{q}”", condEra:"era {label}", condSpan:"{a} — {b}",
+      spPeriod:"Period", spCount:"Records", spPhases:"Phases", spMajor:"Major",
+      spTopType:"Top topic", spTopYear:"Peak year", spGap:"Longest gap",
+      spYears:"{n} yrs", spYearsDec:"{n} yrs", spPhaseN:"{n}", spPhaseOne:"phase {k}", spNone:"—",
+      spEven:"{n} kinds", spEvenSub:"{n} each", spEvenShort:"{n} kinds",
+      tbSum:"Total · current selection", tbTotal:"{eras} eras · {n} of {all}", tbTotalAll:"{eras} eras · all {n}", tbCsvLabel:"Comparison table CSV",
+      pkgLabel:"Research pack (.zip)", pkgDone:"✓ Downloaded",
       csvDone:"✓ Downloaded", csvLabel:"Download CSV", docLabel:"Records report (.doc)",
       orgCsvDone:"✓ All {n} downloaded", orgDocDone:"✓ All {n} in a report",
       cmpPrev:"Previous record: {date} {title} — {gap}.",
@@ -1562,13 +1717,14 @@
   var clearEl = document.getElementById("tlClear");
   var csvBtn = document.getElementById("tlCsv");
   var csvCountEl = document.getElementById("csvCount");
-  var state = {q: "", phase: 0, era: 0, type: ""};   /* 0 = 전체 */
+  var SPAN_MIN = 2005, SPAN_MAX = 2025;
+  var state = {q: "", phase: 0, era: 0, type: "", from: SPAN_MIN, to: SPAN_MAX};   /* 0 = 전체 */
 
   var ERAS = [
-    {y:2005, label:"2005 — 2009"},
-    {y:2010, label:"2010 — 2014"},
-    {y:2015, label:"2015 — 2019"},
-    {y:2020, label:"2020 — 2025"}
+    {y:2005, from:2005, to:2009, label:"2005 — 2009"},
+    {y:2010, from:2010, to:2014, label:"2010 — 2014"},
+    {y:2015, from:2015, to:2019, label:"2015 — 2019"},
+    {y:2020, from:2020, to:2025, label:"2020 — 2025"}
   ];
   /* 주제·유형 — 기록의 제목·설명에 따른 편집상 분류(공식 분류 아님). 한 건에 대표 유형 하나. */
   var TYPES = [
@@ -1592,6 +1748,11 @@
     var y = yearOf(date);
     return y < 2010 ? 2005 : y < 2015 ? 2010 : y < 2020 ? 2015 : 2020;
   }
+  function eraByYear(y){
+    for(var i = 0; i < ERAS.length; i++){ if(ERAS[i].y === y) return ERAS[i]; }
+    return null;
+  }
+  function spanAll(){ return state.from === SPAN_MIN && state.to === SPAN_MAX; }
   function eraText(e){
     for(var i = 0; i < ERAS.length; i++){ if(ERAS[i].y === eraOf(e.date)) return ERAS[i].label; }
     return "";
@@ -1607,6 +1768,10 @@
   function match(e, skip){
     skip = skip || {};
     if(!skip.era && !skip.skipEra && state.era && eraOf(e.date) !== state.era) return false;
+    if(!skip.span && !skip.skipSpan){
+      var sy = yearOf(e.date);
+      if(sy < state.from || sy > state.to) return false;
+    }
     if(!skip.phase && !skip.skipPhase && state.phase && e.phase !== state.phase) return false;
     if(!skip.type && !skip.skipType && state.type && typeOf(e) !== state.type) return false;
     if(skip.skipQ) return true;
@@ -1617,11 +1782,12 @@
     return true;
   }
   function filtered(){ return TL.filter(function(e){ return match(e); }); }
-  function hasFilter(){ return !!(state.q.trim() || state.era || state.phase || state.type); }
+  function hasFilter(){ return !!(state.q.trim() || state.era || state.phase || state.type || !spanAll()); }
   function conditionText(){
     var parts = [];
     if(state.q.trim()) parts.push(T("condSearch", {q: state.q.trim()}));
     if(state.era){ parts.push(T("condEra", {label: ERAS.filter(function(x){ return x.y === state.era; })[0].label})); }
+    else if(!spanAll()) parts.push(T("condSpan", {a: state.from, b: state.to}));
     if(state.phase){ parts.push(phaseLabel(PHASES[state.phase - 1])); }
     if(state.type){ parts.push(T("condType", {label: typeLabel(typeDef(state.type))})); }
     return parts.join(" · ");
@@ -1720,7 +1886,7 @@
       if(key === "era"){
         var y = Number(b.dataset.era);
         on = y === state.era;
-        n = TL.filter(function(e){ return match(e, {skipEra:true}) && (!y || eraOf(e.date) === y); }).length;
+        n = TL.filter(function(e){ return match(e, {skipEra:true, skipSpan:true}) && (!y || eraOf(e.date) === y); }).length;
       } else if(key === "type"){
         var ty = b.dataset.t || "";
         on = ty === state.type;
@@ -1751,7 +1917,7 @@
   function pctText(n, total){ return total ? (n / total * 100).toFixed(1) + "%" : "0.0%"; }
   function distCounts(){
     return ERAS.map(function(p){
-      return TL.filter(function(e){ return match(e, {skipEra:true}) && eraOf(e.date) === p.y; }).length;
+      return TL.filter(function(e){ return match(e, {skipEra:true, skipSpan:true}) && eraOf(e.date) === p.y; }).length;
     });
   }
   function renderDist(shown){
@@ -1818,7 +1984,7 @@
     var typeTotals = {}, total = 0;
     TYPES.forEach(function(t){ typeTotals[t.id] = 0; });
     TL.forEach(function(e){
-      if(!match(e, {skipEra: true, skipType: true})) return;
+      if(!match(e, {skipEra: true, skipType: true, skipSpan: true})) return;
       var i = eraIndex(eraOf(e.date));
       if(i < 0) return;
       var id = typeOf(e);
@@ -1910,13 +2076,464 @@
     });
   }
 
+  /* ══════════════════════════════════════════════════════════════════════
+     연대 슬라이더 · 요약 바 — 2005 — 2025년 두 손잡이로 좁힌다
+     ══════════════════════════════════════════════════════════════════════ */
+  var spFromEl = document.getElementById("spFrom");
+  var spToEl = document.getElementById("spTo");
+  var spFillEl = document.getElementById("spFill");
+  var spNowEl = document.getElementById("spNow");
+  var spHistEl = document.getElementById("spHist");
+  var spSumEl = document.getElementById("spSum");
+  var spRangeEl = document.getElementById("spRange");
+
+  function spanPct(y){
+    y = Math.max(SPAN_MIN, Math.min(SPAN_MAX, y));
+    return (y - SPAN_MIN) / (SPAN_MAX - SPAN_MIN) * 100;
+  }
+  function syncSpanUI(){
+    if(spFromEl) spFromEl.value = String(state.from);
+    if(spToEl) spToEl.value = String(state.to);
+    if(spFillEl){
+      spFillEl.style.left = spanPct(state.from) + "%";
+      spFillEl.style.width = (spanPct(state.to) - spanPct(state.from)) + "%";
+    }
+    if(spNowEl) spNowEl.textContent = state.from + " — " + state.to;
+    if(spFromEl) spFromEl.setAttribute("aria-valuetext", state.from + (lang === "en" ? "" : "년"));
+    if(spToEl) spToEl.setAttribute("aria-valuetext", state.to + (lang === "en" ? "" : "년"));
+  }
+
+  /* 연도별 막대 — 검색·단계·주제 조건만 반영(기간 손잡이는 제외)해 늘 전체 윤곽을 보여 준다 */
+  function renderHist(){
+    if(!spHistEl) return;
+    var counts = {}, maxN = 1, y, i;
+    for(y = SPAN_MIN; y <= SPAN_MAX; y++) counts[y] = 0;
+    TL.forEach(function(e){
+      if(!match(e, {skipSpan: true, skipEra: true})) return;
+      var ey = yearOf(e.date);
+      if(counts[ey] !== undefined){ counts[ey] += 1; if(counts[ey] > maxN) maxN = counts[ey]; }
+    });
+    if(spHistEl.children.length !== (SPAN_MAX - SPAN_MIN + 1)){
+      spHistEl.innerHTML = "";
+      for(i = SPAN_MIN; i <= SPAN_MAX; i++){
+        var b = document.createElement("span");
+        b.className = "sp-y";
+        b.dataset.y = String(i);
+        spHistEl.appendChild(b);
+      }
+    }
+    Array.prototype.forEach.call(spHistEl.children, function(b){
+      var yy = Number(b.dataset.y), n = counts[yy];
+      var on = yy >= state.from && yy <= state.to;
+      b.className = "sp-y " + (on ? "on" : "off") + (n ? "" : " zero");
+      b.style.height = n ? Math.max(6, Math.round(n / maxN * 100)) + "%" : "2px";
+    });
+  }
+
+  function shortDate(d){
+    var p = String(d).split(".").map(function(x){ return parseInt(x, 10); });
+    return p[0] + "." + p[1];
+  }
+  function spCell(k, v, sub){
+    return '<li><span class="sk">' + esc(k) + '</span><b>' + esc(v) + '</b><i>' + esc(sub) + '</i></li>';
+  }
+  function renderSpan(){
+    if(!spSumEl && !spHistEl) return;
+    syncSpanUI();
+    renderHist();
+    if(!spSumEl) return;
+    var shown = filtered(), n = shown.length, total = TL.length;
+    var phases = [], typeCount = {}, yearCount = {}, major = 0;
+    TYPES.forEach(function(t){ typeCount[t.id] = 0; });
+    shown.forEach(function(e){
+      if(phases.indexOf(e.phase) < 0) phases.push(e.phase);
+      typeCount[typeOf(e)] += 1;
+      var y = yearOf(e.date);
+      yearCount[y] = (yearCount[y] || 0) + 1;
+      if(e.hi) major += 1;
+    });
+    phases.sort();
+    var tp = topTypeOf(typeCount), topType = tp.top;
+    var topYear = "", topYearN = 0;
+    Object.keys(yearCount).sort().forEach(function(y){
+      if(yearCount[y] > topYearN){ topYear = y; topYearN = yearCount[y]; }
+    });
+    var maxGap = 0, gapA = "", gapB = "";
+    for(var i = 1; i < shown.length; i++){
+      var m = monthIdx(shown[i].date) - monthIdx(shown[i - 1].date);
+      if(m > maxGap){ maxGap = m; gapA = shortDate(shown[i - 1].date); gapB = shortDate(shown[i].date); }
+    }
+    var none = T("spNone");
+    var phaseSub = phases.length ? (phases.length > 1 ? phases[0] + " → " + phases[phases.length - 1] : T("spPhaseOne", {k: phases[0]})) : none;
+    spSumEl.innerHTML = [
+      spCell(T("spPeriod"), state.from + " — " + state.to, T("spYears", {n: state.to - state.from + 1})),
+      spCell(T("spCount"), T("nRec", {n: n}), pctText(n, total)),
+      spCell(T("spPhases"), n ? T("spPhaseN", {n: phases.length}) : none, n ? phaseSub : none),
+      spCell(T("spMajor"), n ? T("nRec", {n: major}) : none, n ? pctText(major, n) : none),
+      spCell(T("spTopType"),
+        n ? (topType ? typeLabel(topType) : T("spEven", {n: tp.kinds})) : none,
+        n ? (topType ? T("nRec", {n: tp.max}) : T("spEvenSub", {n: tp.max})) : none),
+      spCell(T("spTopYear"), topYear || none, topYear ? T("nRec", {n: topYearN}) : none),
+      spCell(T("spGap"), shown.length > 1 ? T("spYearsDec", {n: (maxGap / 12).toFixed(1)}) : none, shown.length > 1 ? gapA + " → " + gapB : none)
+    ].join("");
+  }
+
+  function onSpanInput(which){
+    if(!spFromEl || !spToEl) return;
+    var a = Number(spFromEl.value), b = Number(spToEl.value);
+    if(which === "from" && a > b){ a = b; spFromEl.value = String(b); }
+    if(which === "to" && b < a){ b = a; spToEl.value = String(a); }
+    setSpan(a, b);
+  }
+  if(spFromEl) spFromEl.addEventListener("input", function(){ onSpanInput("from"); });
+  if(spToEl) spToEl.addEventListener("input", function(){ onSpanInput("to"); });
+  /* 두 손잡이 끌기 — 가까운 손잡이를 집고, 포인터를 붙잡아 끝까지 끈다.
+     네이티브 input은 키보드·스크린리더용으로 남기고 포이터는 여기서 처리한다. */
+  var spDrag = null;
+  function spanValueAt(clientX, rect){
+    var t = (clientX - rect.left - 11) / Math.max(1, rect.width - 22);
+    t = Math.max(0, Math.min(1, t));
+    return Math.round(SPAN_MIN + t * (SPAN_MAX - SPAN_MIN));
+  }
+  function applySpanDrag(clientX){
+    if(!spDrag || !spRangeEl) return;
+    var v = spanValueAt(clientX, spRangeEl.getBoundingClientRect());
+    if(spDrag === "from") setSpan(Math.min(v, state.to), state.to);
+    else setSpan(state.from, Math.max(v, state.from));
+  }
+  if(spRangeEl){
+    spRangeEl.addEventListener("pointerdown", function(ev){
+      if(!spFromEl || !spToEl) return;
+      var r = spRangeEl.getBoundingClientRect();
+      var v = spanValueAt(ev.clientX, r);
+      var dF = Math.abs(v - state.from), dT = Math.abs(v - state.to);
+      var which;
+      if(dF < dT) which = "from";
+      else if(dT < dF) which = "to";
+      else {
+        var px = r.left + 11 + (state.from - SPAN_MIN) / (SPAN_MAX - SPAN_MIN) * (r.width - 22);
+        which = ev.clientX >= px ? "to" : "from";
+      }
+      spDrag = which;
+      (which === "from" ? spFromEl : spToEl).focus({preventScroll: true});
+      try{ spRangeEl.setPointerCapture(ev.pointerId); }catch(e){}
+      applySpanDrag(ev.clientX);
+      ev.preventDefault();
+    });
+    spRangeEl.addEventListener("pointermove", function(ev){
+      if(!spDrag) return;
+      applySpanDrag(ev.clientX);
+      ev.preventDefault();
+    });
+    function endSpanDrag(ev){
+      if(!spDrag) return;
+      spDrag = null;
+      try{ spRangeEl.releasePointerCapture(ev.pointerId); }catch(e){}
+    }
+    spRangeEl.addEventListener("pointerup", endSpanDrag);
+    spRangeEl.addEventListener("pointercancel", endSpanDrag);
+  }
+
+  /* ══════════════════════════════════════════════════════════════════════
+     연대 비교표 — 네 연대를 같은 잣대로, 지금 조건 그대로
+     ══════════════════════════════════════════════════════════════════════ */
+  var tbBodyEl = document.getElementById("tbBody");
+  var tbFootEl = document.getElementById("tbFoot");
+  var tbTotalEl = document.getElementById("tbTotal");
+  var tbCsvBtn = document.getElementById("tbCsv");
+  var tbCsvLabelEl = document.getElementById("tbCsvLabel");
+  var tbCsvCountEl = document.getElementById("tbCsvCount");
+
+  function phaseRangeText(list){
+    if(!list || !list.length) return "";
+    if(list.length === 1) return String(list[0]);
+    var lo = Math.min.apply(null, list), hi = Math.max.apply(null, list);
+    return (hi - lo + 1 === list.length) ? lo + "–" + hi : list.join("·");
+  }
+  /* 주제 구성에서 최다 유형 — 공동 1위면 null(고루 퍼짐)로 두고 따로 표시한다 */
+  function topTypeOf(types){
+    var ids = [], max = 0, k = 0;
+    TYPES.forEach(function(t){
+      if(types[t.id] > max) max = types[t.id];
+      if(types[t.id] > 0) ids.push(t.id);
+    });
+    if(!max) return {top: null, tie: 0, max: 0, kinds: 0};
+    var winners = TYPES.filter(function(t){ return types[t.id] === max; });
+    return {top: winners.length === 1 ? winners[0] : null, tie: winners.length, max: max, kinds: ids.length};
+  }
+  function eraRow(p, list, total){
+    var types = {}, phases = [], major = 0;
+    TYPES.forEach(function(t){ types[t.id] = 0; });
+    list.forEach(function(e){
+      types[typeOf(e)] += 1;
+      if(phases.indexOf(e.phase) < 0) phases.push(e.phase);
+      if(e.hi) major += 1;
+    });
+    phases.sort();
+    var tt = topTypeOf(types);
+    var top = tt.top;
+    var y0 = Math.max(p.from, state.from), y1 = Math.min(p.to, state.to);
+    var years = Math.max(1, y1 - y0 + 1);
+    return {
+      p: p, n: list.length, share: total ? list.length / total * 100 : 0, major: major,
+      phases: phases, types: types, top: top, tie: tt.tie, kinds: tt.kinds, typeMax: tt.max,
+      first: list.length ? list[0].date : "", last: list.length ? list[list.length - 1].date : "",
+      density: list.length / years
+    };
+  }
+  function tbRowHtml(r, label){
+    var dash = T("spNone");
+    var sw = (r.p && r.p.y) ? ERA_COLORS[eraIndex(r.p.y)] : "#1c1917";
+    var cells = [
+      '<td class="e"><span class="sw" style="background:' + sw + '"></span>' + esc(label) + '</td>',
+      '<td class="n">' + r.n + '</td>',
+      '<td class="n">' + (r.n ? r.share.toFixed(1) + "%" : dash) + '</td>',
+      '<td class="n">' + (r.n ? r.major : dash) + '</td>',
+      '<td class="d">' + (r.phases.length ? phaseRangeText(r.phases) : dash) + '</td>',
+      '<td class="d">' + (r.first || dash) + '</td>',
+      '<td class="d">' + (r.last || dash) + '</td>',
+      '<td class="n">' + (r.n ? r.density.toFixed(1) : dash) + '</td>',
+      '<td>' + (r.top ? esc(typeLabel(r.top)) : (r.tie > 1 ? esc(T("spEvenShort", {n: r.kinds})) : dash)) + '</td>'
+    ];
+    return '<tr class="' + (r.n ? "" : "zero") + '">' + cells.join("") + '</tr>';
+  }
+  function renderTable(){
+    if(!tbBodyEl) return;
+    var shown = filtered(), total = shown.length;
+    var rows = ERAS.map(function(p){
+      return eraRow(p, shown.filter(function(e){ return eraOf(e.date) === p.y; }), total);
+    });
+    tbBodyEl.innerHTML = rows.map(function(r){ return tbRowHtml(r, r.p.label); }).join("");
+    if(tbFootEl) tbFootEl.innerHTML = tbRowHtml(eraRow({from: state.from, to: state.to}, shown, total), T("tbSum"));
+    var used = rows.filter(function(r){ return r.n > 0; }).length;
+    if(tbTotalEl) tbTotalEl.textContent = total === TL.length
+      ? T("tbTotalAll", {eras: used, n: total})
+      : T("tbTotal", {eras: used, n: total, all: TL.length});
+    if(tbCsvCountEl) tbCsvCountEl.textContent = T("nRec", {n: total});
+    if(tbCsvBtn){
+      tbCsvBtn.disabled = total === 0;
+      tbCsvBtn.setAttribute("aria-disabled", total === 0 ? "true" : "false");
+    }
+  }
+
+  /* 비교표 CSV — UTF-8 BOM · CRLF · 주제 구성 5열과 조건·출처를 함께 */
+  function buildTableCsv(list){
+    var total = list.length;
+    var head = ["연대", "기간", "건수", "비중(%)", "주요", "단계", "첫 기록", "마지막 기록", "연당 건수", "최다 주제",
+      "법령·제도", "조직·기관", "시스템·인증", "사업·시설", "평가·수상"];
+    function line(label, r, from, to){
+      return [label, from + " — " + to, r.n, r.n ? r.share.toFixed(1) : "0.0", r.major,
+        r.phases.length ? phaseRangeText(r.phases) : "", r.first, r.last,
+        r.n ? r.density.toFixed(2) : "0.00", r.top ? typeDef(r.top.id).ko : (r.tie > 1 ? "공동 " + r.kinds + "종" : ""),
+        r.types.law, r.types.org, r.types.sys, r.types.biz, r.types.eval];
+    }
+    var out = [head];
+    ERAS.forEach(function(p){
+      out.push(line(p.label, eraRow(p, list.filter(function(e){ return eraOf(e.date) === p.y; }), total), p.from, p.to));
+    });
+    out.push(line("합계(현재 조건)", eraRow({from: state.from, to: state.to}, list, total), state.from, state.to));
+    out.push([]);
+    out.push(["조건", conditionText() || "전체 연혁"]);
+    out.push(["연도 범위", state.from + " — " + state.to]);
+    out.push(["자료 기준", "은평구시설관리공단 공개 연혁 자료 (확인 2026-04-08)"]);
+    out.push(["출처", SITE_URL]);
+    out.push(["생성", kstStamp(kstNow()) + " · 브라우저 안에서 생성(외부 전송 0B)"]);
+    out.push(["안내", "단계는 번호만, 시기는 눈금 없이 썼습니다. 2019 — 2024년은 공개 자료에 없어 비어 있습니다."]);
+    return "﻿" + out.map(function(r){ return r.map(csvCell).join(","); }).join("\r\n") + "\r\n";
+  }
+  function tableCsvName(list, narrowed){
+    return "은평구시설관리공단-연대-비교표-" + (narrowed ? "조건-" : "") + kstDate(kstNow()) + "-" + list.length + "건.csv";
+  }
+  function downloadTableCsv(list, narrowed){
+    if(!list.length) return null;
+    var csv = buildTableCsv(list), name = tableCsvName(list, narrowed);
+    var blob = new Blob([csv], {type: "text/csv;charset=utf-8"});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url; a.download = name; a.style.display = "none";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
+    return {csv: csv, name: name};
+  }
+  function flashLabel(btn, labelEl, doneText, normalText){
+    if(!btn || !labelEl) return;
+    btn.classList.add("done");
+    labelEl.textContent = doneText;
+    setTimeout(function(){ btn.classList.remove("done"); labelEl.textContent = normalText; }, 1900);
+  }
+  if(tbCsvBtn) tbCsvBtn.addEventListener("click", function(){
+    var f = downloadTableCsv(filtered(), hasFilter());
+    if(!f) return;
+    flashLabel(tbCsvBtn, tbCsvLabelEl, T("csvDone"), T("tbCsvLabel"));
+  });
+
+  /* ══════════════════════════════════════════════════════════════════════
+     연구 요약 패키지(.zip) — 인용 3형식 + 비교표 CSV + 발표 대본을 묶음
+     무압축(store) ZIP을 직접 쓴다. 라이브러리 없이 브라우저 안에서만 생성.
+     ══════════════════════════════════════════════════════════════════════ */
+  var CRC_TABLE = (function(){
+    var t = [], c, n, k;
+    for(n = 0; n < 256; n++){
+      c = n;
+      for(k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+      t[n] = c >>> 0;
+    }
+    return t;
+  })();
+  function crc32(bytes){
+    var c = 0xFFFFFFFF;
+    for(var i = 0; i < bytes.length; i++) c = CRC_TABLE[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8);
+    return (c ^ 0xFFFFFFFF) >>> 0;
+  }
+  function zipStore(files){
+    var enc = new TextEncoder();
+    var now = new Date();
+    var dosTime = ((now.getHours() << 11) | (now.getMinutes() << 5) | Math.floor(now.getSeconds() / 2)) & 0xFFFF;
+    var dosDate = (((now.getFullYear() - 1980) << 9) | ((now.getMonth() + 1) << 5) | now.getDate()) & 0xFFFF;
+    var parts = [], central = [], offset = 0;
+    files.forEach(function(f){
+      var name = enc.encode(f.name), data = enc.encode(f.text), crc = crc32(data);
+      var lh = new Uint8Array(30 + name.length), lv = new DataView(lh.buffer);
+      lv.setUint32(0, 0x04034b50, true);
+      lv.setUint16(4, 20, true);
+      lv.setUint16(6, 0x0800, true);
+      lv.setUint16(8, 0, true);
+      lv.setUint16(10, dosTime, true);
+      lv.setUint16(12, dosDate, true);
+      lv.setUint32(14, crc, true);
+      lv.setUint32(18, data.length, true);
+      lv.setUint32(22, data.length, true);
+      lv.setUint16(26, name.length, true);
+      lv.setUint16(28, 0, true);
+      lh.set(name, 30);
+      parts.push(lh, data);
+      var ch = new Uint8Array(46 + name.length), cv = new DataView(ch.buffer);
+      cv.setUint32(0, 0x02014b50, true);
+      cv.setUint16(4, 20, true);
+      cv.setUint16(6, 20, true);
+      cv.setUint16(8, 0x0800, true);
+      cv.setUint16(10, 0, true);
+      cv.setUint16(12, dosTime, true);
+      cv.setUint16(14, dosDate, true);
+      cv.setUint32(16, crc, true);
+      cv.setUint32(20, data.length, true);
+      cv.setUint32(24, data.length, true);
+      cv.setUint16(28, name.length, true);
+      cv.setUint16(30, 0, true);
+      cv.setUint16(32, 0, true);
+      cv.setUint16(34, 0, true);
+      cv.setUint16(36, 0, true);
+      cv.setUint32(38, 0, true);
+      cv.setUint32(42, offset, true);
+      ch.set(name, 46);
+      central.push(ch);
+      offset += lh.length + data.length;
+    });
+    var cdSize = central.reduce(function(s, c){ return s + c.length; }, 0);
+    var eocd = new Uint8Array(22), ev = new DataView(eocd.buffer);
+    ev.setUint32(0, 0x06054b50, true);
+    ev.setUint16(8, files.length, true);
+    ev.setUint16(10, files.length, true);
+    ev.setUint32(12, cdSize, true);
+    ev.setUint32(16, offset, true);
+    return new Blob(parts.concat(central, [eocd]), {type: "application/zip"});
+  }
+  function packNames(){
+    return lang === "en"
+      ? ["00-README.txt", "01-records.csv", "02-era-comparison.csv", "03-citations-KCI.txt", "04-references.bib", "05-references.ris", "06-speaking-script.doc"]
+      : ["00-안내.txt", "01-연혁-목록.csv", "02-연대-비교표.csv", "03-인용-KCI.txt", "04-서지.bib", "05-서지.ris", "06-발표-대본.doc"];
+  }
+  function packReadme(list, names){
+    var en = lang === "en";
+    var cond = conditionText() || (en ? "all records" : "전체 연혁");
+    var title = en ? "Eunpyeong-gu Facility Management Corporation — research pack"
+                   : "은평구시설관리공단 기관변천사 — 연구 요약 패키지";
+    var lines = en ? [
+      title,
+      "Generated " + kstStamp(kstNow()) + " in the browser; nothing was sent anywhere (0 bytes of network transfer).",
+      "Selection: " + cond + " · years " + state.from + " — " + state.to,
+      "Records: " + list.length + " of " + TL.length,
+      "Source basis: published timeline, checked 8 April 2026 · " + SITE_URL,
+      "",
+      "Files",
+      "  " + names[0] + "   this note",
+      "  " + names[1] + "   the records in view (UTF-8 BOM, opens in Excel)",
+      "  " + names[2] + "   era comparison with the five topic columns (UTF-8 BOM)",
+      "  " + names[3] + "   KCI-style citations",
+      "  " + names[4] + "   BibTeX",
+      "  " + names[5] + "   RIS (EndNote, Zotero)",
+      "  " + names[6] + "   onboarding and briefing script (Word)",
+      "",
+      "Notes",
+      "  - Counts, shares, gaps and the per-year figures are computed from the published records; nothing unconfirmed was filled in.",
+      "  - The five phases and the topic types are an editorial grouping, not the corporation's own classification.",
+      "  - 2019–2024 has no published record, so that span is empty."
+    ] : [
+      title,
+      "만든 때 " + kstStamp(kstNow()) + " · 브라우저 안에서만 생성했고 외부로 보내지 않았습니다(네트워크 전송 0B).",
+      "조건: " + cond + " · " + state.from + " — " + state.to + "년",
+      "수록: 연혁 " + list.length + "건 / 전체 " + TL.length + "건",
+      "자료 기준: 은평구시설관리공단 공개 연혁 자료 (확인 2026-04-08) · " + SITE_URL,
+      "",
+      "들어 있는 파일",
+      "  " + names[0] + "   이 안내문",
+      "  " + names[1] + "   지금 조건의 연혁 목록 (UTF-8 BOM, Excel에서 바로 열림)",
+      "  " + names[2] + "   연대별 건수·비중·주제 구성 5열 비교표 (UTF-8 BOM)",
+      "  " + names[3] + "   KCI(한국학술지인용색인) 형식 인용",
+      "  " + names[4] + "   BibTeX",
+      "  " + names[5] + "   RIS (EndNote · Zotero)",
+      "  " + names[6] + "   신규 직원 온보딩·기관 소개 발표 대본 (Word)",
+      "",
+      "읽을 때",
+      "  - 건수·비중·간격·연당 건수는 공개 연혁에서 계산했고, 확인되지 않은 값은 비워 두었습니다.",
+      "  - 5단계 구분과 주제·유형은 사건 성격에 따른 편집상 구분이며 공단의 공식 구분이 아닙니다.",
+      "  - 2019 — 2024년은 공개 자료에 없어 비어 있습니다."
+    ];
+    return lines.join("\r\n") + "\r\n";
+  }
+  function buildPackage(){
+    var list = filtered();
+    if(!list.length) return null;
+    var names = packNames();
+    var cites = citeTexts(list);
+    var doc = buildOnbDoc(list, hasFilter());
+    var files = [
+      {name: names[0], text: packReadme(list, names)},
+      {name: names[1], text: buildCsv(list)},
+      {name: names[2], text: buildTableCsv(list)},
+      {name: names[3], text: cites.kci + "\r\n"},
+      {name: names[4], text: cites.bib},
+      {name: names[5], text: cites.ris},
+      {name: names[6], text: doc.html}
+    ];
+    var name = (lang === "en" ? "eunpyeong-research-pack-" : "은평구시설관리공단-연구-요약-패키지-") +
+      kstDate(kstNow()) + "-" + list.length + (lang === "en" ? ".zip" : "건.zip");
+    return {blob: zipStore(files), name: name, count: list.length,
+      files: files.map(function(f){ return {name: f.name, size: f.text.length}; }) };
+  }
+  var pkgBtn = document.getElementById("tlPkg");
+  var pkgLabelEl = document.getElementById("pkgLabel");
+  var pkgCountEl = document.getElementById("pkgCount");
+  if(pkgBtn) pkgBtn.addEventListener("click", function(){
+    var pack = buildPackage();
+    if(!pack) return;
+    var url = URL.createObjectURL(pack.blob);
+    var a = document.createElement("a");
+    a.href = url; a.download = pack.name; a.style.display = "none";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
+    flashLabel(pkgBtn, pkgLabelEl, T("pkgDone"), T("pkgLabel"));
+  });
+
   function update(){
     var shown = filtered();
     chipCounts("era");
     chipCounts("p");
     chipCounts("type");
     renderDist(shown);
+    renderSpan();
     renderMix();
+    renderTable();
     renderKeywords();
 
     listEl.innerHTML = "";
@@ -1980,18 +2597,40 @@
       risBtn.disabled = shown.length === 0;
       risBtn.setAttribute("aria-disabled", shown.length === 0 ? "true" : "false");
     }
+    if(pkgCountEl) pkgCountEl.textContent = T("nRec", {n: shown.length});
+    if(pkgBtn){
+      pkgBtn.disabled = shown.length === 0;
+      pkgBtn.setAttribute("aria-disabled", shown.length === 0 ? "true" : "false");
+    }
     if(liveEl){
       var base = hasFilter()
         ? T("liveFiltered", {n: shown.length, all: all}) + (conditionText() ? '<span class="sep">·</span>' + esc(conditionText()) : "")
         : T("liveAll", {n: all}) + "<span class='sep'>·</span>";
-      liveEl.innerHTML = base + (shown.length && hasFilter() ? '<span class="sep">·</span>' + (lang === "en" ? "CSV · .doc · .ics · .bib/.ris ready" : "CSV · .doc · .ics · .bib/.ris 내려받기 가능") : "") +
+      liveEl.innerHTML = base + (shown.length && hasFilter() ? '<span class="sep">·</span>' + (lang === "en" ? "CSV · .doc · .ics · .bib/.ris · .zip ready" : "CSV · .doc · .ics · .bib/.ris · .zip 내려받기 가능") : "") +
         '<span class="ts-hint"><kbd>/</kbd> ' + (lang === "en" ? "search · <kbd>Esc</kbd> to clear" : "검색 · <kbd>Esc</kbd> 지우기") + '</span>';
     }
     renderCompare();
   }
 
   function setPhase(p){ state.phase = p; update(); }
-  function setEra(y){ state.era = y; update(); }
+  function setEra(y){
+    state.era = y;
+    var p = y ? eraByYear(y) : null;
+    state.from = p ? p.from : SPAN_MIN;
+    state.to = p ? p.to : SPAN_MAX;
+    update();
+  }
+  function setSpan(a, b){
+    a = Math.round(Number(a)); b = Math.round(Number(b));
+    if(isNaN(a)) a = SPAN_MIN; if(isNaN(b)) b = SPAN_MAX;
+    a = Math.max(SPAN_MIN, Math.min(SPAN_MAX, a));
+    b = Math.max(SPAN_MIN, Math.min(SPAN_MAX, b));
+    if(a > b) a = b;
+    state.from = a; state.to = b;
+    state.era = 0;
+    ERAS.forEach(function(p){ if(p.from === a && p.to === b) state.era = p.y; });
+    update();
+  }
   function setType(t){ state.type = t || ""; update(); }
   function setQuery(q){
     state.q = q;
@@ -1999,7 +2638,12 @@
     if(clearEl) clearEl.hidden = !q;
     update();
   }
-  function resetAll(){ setQuery(""); state.era = 0; state.phase = 0; state.type = ""; update(); }
+  function resetAll(){
+    state.q = ""; if(queryEl) queryEl.value = ""; if(clearEl) clearEl.hidden = true;
+    state.era = 0; state.phase = 0; state.type = "";
+    state.from = SPAN_MIN; state.to = SPAN_MAX;
+    update();
+  }
 
   if(queryEl){
     if(window.matchMedia && window.matchMedia("(max-width:700px)").matches){
@@ -3921,6 +4565,20 @@
     doc: function(){ var l = filtered(); var b = buildDoc(l, hasFilter()); return {html: b.html, name: b.name, count: l.length, docNo: b.docNo, stamp: b.stamp}; },
     docAll: function(){ var b = buildDoc(TL, false); return {html: b.html, name: b.name, count: TL.length, docNo: b.docNo, stamp: b.stamp}; },
     cmpDoc: function(){ var b = buildCmpDoc(); return {html: b.html, name: b.name, docNo: b.docNo, stamp: b.stamp, a: b.a, b: b.b}; },
+    span: function(){ return {from: state.from, to: state.to, era: state.era, all: spanAll()}; },
+    setSpan: setSpan,
+    table: function(){
+      var shown = filtered();
+      var rows = ERAS.map(function(p){
+        var r = eraRow(p, shown.filter(function(e){ return eraOf(e.date) === p.y; }), shown.length);
+        return {era: p.label, from: p.from, to: p.to, n: r.n, share: r.share, major: r.major,
+          phases: r.phases, types: r.types, top: r.top ? r.top.id : null,
+          first: r.first, last: r.last, density: r.density};
+      });
+      return {total: shown.length, rows: rows};
+    },
+    tableCsv: function(){ var l = filtered(); return {csv: buildTableCsv(l), name: tableCsvName(l, hasFilter()), count: l.length}; },
+    pack: function(){ var p = buildPackage(); return p ? {name: p.name, count: p.count, files: p.files, size: p.blob.size} : null; },
     types: function(){
       var out = {};
       TYPES.forEach(function(p){ out[p.id] = TL.filter(function(e){ return typeOf(e) === p.id; }).length; });
