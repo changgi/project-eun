@@ -3381,7 +3381,8 @@ html,body{touch-action:manipulation}
       condNone: "전체 — 조건 없음",
       statN: "수록 건수", statPhase: "단계", statMajor: "주요 기록", statTopic: "최다 주제",
       phaseLine: "단계별 — {list}",
-      unitN: "건", unitPhase: "단계", unitMajor: "건", unitTopicUnit: "건",
+      topicLine: "주제별 — {list}",
+      unitN: "건", unitPhase: "개", unitMajor: "건", unitTopicUnit: "건",
       s1: "1. 연대별 분포", s2: "2. 주요 이정표", s3: "3. 한 줄 해석", s4: "4. 인용·출처", s5: "5. 확인 사항",
       thEra: "연대", thCount: "건수", thShare: "비중", thTop: "최다 주제", thMark: "대표 기록",
       thTotal: "합계", dash: "—",
@@ -3407,6 +3408,7 @@ html,body{touch-action:manipulation}
       condNone: "All records — no filter",
       statN: "Records", statPhase: "Phases", statMajor: "Major records", statTopic: "Leading topic",
       phaseLine: "By phase — {list}",
+      topicLine: "By topic — {list}",
       unitN: "", unitPhase: "", unitMajor: "", unitTopicUnit: "",
       s1: "1. Records by era", s2: "2. Milestones", s3: "3. Reading in brief", s4: "4. Citation and source", s5: "5. Limits",
       thEra: "Era", thCount: "Records", thShare: "Share", thTop: "Leading topic", thMark: "Representative record",
@@ -3501,8 +3503,12 @@ html,body{touch-action:manipulation}
       : "가장 많은 연대는 " + ERAS[mx].label + "(" + counts[mx] + "건, " + pctText(counts[mx], n) + ")이고, 가장 적은 연대는 " + ERAS[mn].label + "(" + counts[mn] + "건, " + pctText(counts[mn], n) + ")입니다.") : "";
     var last = list[list.length - 1];
     var read2 = last ? (en
-      ? "The latest record in view is " + last.date + ", " + tt(last) + "; the brief carries " + n + " of the " + all + " published records."
-      : "가장 최근 기록은 " + last.date + " " + tt(last) + "이며, 이 브리핑은 공개 연혁 " + all + "건 가운데 " + n + "건을 담았습니다.") : "";
+      ? (n === all
+        ? "The latest record is " + last.date + ", " + tt(last) + "; the brief carries all " + all + " published records."
+        : "The latest record in view is " + last.date + ", " + tt(last) + "; the brief carries " + n + " of the " + all + " published records.")
+      : (n === all
+        ? "가장 최근 기록은 " + last.date + " " + tt(last) + "이며, 이 브리핑은 공개 연혁 " + all + "건 전부를 담았습니다."
+        : "가장 최근 기록은 " + last.date + " " + tt(last) + "이며, 이 브리핑은 공개 연혁 " + all + "건 가운데 " + n + "건을 담았습니다.")) : "";
     var read3 = ttop.top ? (en
       ? "By topic, " + typeLabel(ttop.top) + " is the largest group with " + ttop.max + " records."
       : "주제로 보면 " + typeLabel(ttop.top) + "이 " + ttop.max + "건으로 가장 많습니다.") : "";
@@ -3514,6 +3520,9 @@ html,body{touch-action:manipulation}
     var phaseCounts = PHASES.map(function(ph){ return list.filter(function(e){ return e.phase === ph.id; }).length; });
     var phaseLine = PHASES.map(function(ph, i){
       return (en ? "P" + ph.id : ph.id + "단계") + " " + phaseCounts[i];
+    }).join(" · ");
+    var topicLine = TYPES.filter(function(x){ return typeCount[x.id] > 0; }).map(function(x){
+      return typeLabel(x) + " " + typeCount[x.id];
     }).join(" · ");
 
     var H = [];
@@ -3571,6 +3580,7 @@ html,body{touch-action:manipulation}
       '<th style="border:0.5pt solid #a9a19a;background:#f0ece6;padding:2pt;font-size:7pt;font-weight:bold;color:#1c1917">' + esc(S.thMark) + "</th></tr>" +
       eraRows + "</table>");
     H.push('<p class="cap" style="margin-top:2.5pt">' + esc(S.phaseLine.split("{list}").join(phaseLine)) + "</p>");
+    H.push('<p class="cap" style="margin-top:1pt">' + esc(S.topicLine.split("{list}").join(topicLine || S.dash)) + "</p>");
 
     H.push("<h2>" + esc(S.s2) + "</h2>");
     H.push('<p class="cap">' + esc(S.capMile.split("{n}").join(String(pick.length))) + "</p>");
