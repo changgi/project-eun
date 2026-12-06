@@ -2338,7 +2338,7 @@
     out.push(["자료 기준", "은평구시설관리공단 공개 연혁 자료 (확인 2026-04-08)"]);
     out.push(["출처", SITE_URL]);
     out.push(["생성", kstStamp(kstNow()) + " · 브라우저 안에서 생성(외부 전송 0B)"]);
-    out.push(["안내", "단계는 번호만, 시기는 눈금 없이 썼습니다. 2019 — 2024년은 공개 자료에 없어 비어 있습니다."]);
+    out.push(["안내", "연대·기간은 공개 연혁을 5년 단위로 나눈 편집상 구분이며(2020 — 2025는 6년), 2019 — 2024년은 공개 자료에 없어 비어 있습니다."]);
     return "﻿" + out.map(function(r){ return r.map(csvCell).join(","); }).join("\r\n") + "\r\n";
   }
   function tableCsvName(list, narrowed){
