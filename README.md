@@ -11,6 +11,22 @@
 
 ![첫 화면](docs/assets/hero.jpg)
 
+---
+
+## 브랜치 운영 (중요)
+
+이 저장소는 **두 브랜치가 서로 다른 배포면을 담당**합니다. 한쪽만 고치면 다른 쪽이 낡은 채로 남습니다.
+
+| 브랜치 | 담당 | 트리거 |
+|---|---|---|
+| **`main`** | **원본·기준 브랜치** · GitHub Pages(`/docs`, `project-eun.archives.ai.kr`) | Pages 빌드 |
+| `master` | Vercel prebuilt 배포 전용 — `.github/workflows/deploy-prebuilt.yml`이 `push: branches: [master]` | Vercel 배포 |
+
+- **모든 변경은 `main`에서** 만들고, 배포할 때 `master`로 머지합니다(`git checkout master && git merge main`). 두 브랜치의 트리는 항상 같아야 합니다.
+- `master`를 Pages 소스로 바꾸면 `docs/CNAME`·최신 쇼케이스가 빠져 도메인·문서가 깨집니다. Pages 소스는 `main` / `docs`로 유지하세요.
+- 2026-12-06까지 `master`가 낡은 `docs/` 사본(주제별 줄 이전 버전, `CNAME` 없음)을 들고 있었고, 2026-12-07 `main`과 동기화했습니다.
+
+
 > GitHub Pages 쇼케이스(`docs/index.html`)에는 **단계별 연혁 타임라인 프리뷰**(24건 · 5단계, 연도 축에서 항목으로 바로 이동)와 함께 **키워드 검색·연대/단계/주제 필터·UTF-8 BOM CSV 내려받기**, **연대별 분포 바와 시대×유형 100% 누적 분포**, **기관·인물·법령 핵심 키워드 칩**(누르면 즉시 검색, 조건별 건수), **1클릭 3형식 인용(KCI · BibTeX · RIS)** 과 **.bib/.ris 일괄 내려받기**, **두 시기 비교 패널**(연혁 카드 두 건의 배경·성과·전환점)과 **두 시기 비교 조사 보고서(.doc)**, 지금 조건의 건수·분포·주요 이정표를 추린 **종합 요약서(.doc)**, 심사·공유용 **A4 1장 연구 브리핑(.doc)**, **한국어/영어 전환(KO·EN — 화면과 CSV·문서 내보내기 모두)** 이 있습니다. 엑셀에서 바로 열람할 수 있습니다.
 
 ---
