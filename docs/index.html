@@ -321,6 +321,11 @@
   .ts-sum i{background:var(--copper-t);color:var(--copper-d)}
   .ts-sum.done{background:var(--copper);border-color:var(--copper);color:#fff}
   .ts-sum.done i{background:rgba(250,249,247,.28);color:#fff}
+  .ts-brief{border-style:dashed;border-color:var(--copper-d);color:var(--copper-d);font-weight:600}
+  .ts-brief:hover{background:var(--copper-t);border-style:solid}
+  .ts-brief i{background:var(--copper-t);color:var(--copper-d);font-style:normal}
+  .ts-brief.done{background:var(--copper-d);border-color:var(--copper-d);border-style:solid;color:#fff}
+  .ts-brief.done i{background:rgba(250,249,247,.28);color:#fff}
 
   /* 발표 대본(.doc) · 연혁 기념일(.ics) — 한 세그먼트로 묶은 두 버튼 */
   .ts-tools{display:inline-flex;flex:none;border:1px solid var(--copper);border-radius:3px;overflow:hidden;background:#fff}
@@ -924,12 +929,12 @@
     </div>
     <figure class="shot">
       <span class="shot-tag">LIVE PREVIEW</span>
-      <img src="assets/hero.jpg" alt="은평구시설관리공단 기관변천사 사이트 첫 화면" width="1200" height="750">
+      <img src="assets/hero.jpg" alt="은평구시설관리공단 기관변천사 사이트 첫 화면" data-en-alt="First screen of the Eunpyeong-gu Facility Management Corporation history site" width="1200" height="750">
       <figcaption><span>project-eun.vercel.app</span><span>1440 × 900</span></figcaption>
     </figure>
   </div>
   <div class="wrap">
-    <div class="stats" aria-label="기관 요약">
+    <div class="stats" aria-label="기관 요약" data-en-aria="The institution at a glance">
       <div class="stat"><p class="num"><b data-count="20">20</b><small data-en="yrs">년</small></p><span data-en="Since founding">설립 이후</span></div>
       <div class="stat"><p class="num"><b data-count="8">8</b><small data-en="chairs">대</small></p><span data-en="Chairs to date">역대 이사장</span></div>
       <div class="stat"><p class="num"><b data-count="1271">1,271</b><small data-en="spaces">면</small></p><span data-en="Parking spaces">주차면수</span></div>
@@ -1076,6 +1081,9 @@
         <button class="ts-csv ts-doc ts-sum" id="tlSum" type="button" title="지금 조건의 건수·연대별 분포표·주요 이정표를 담은 A4 공문서형 종합 요약서(.doc) — 브라우저 안에서만 생성, 외부 전송 없음" data-en-title="An A4 summary sheet (.doc) with the current count, the era and topic tables and the major milestones — built in the browser, nothing sent">
           <span aria-hidden="true">📖</span> <span id="sumLabel" data-en="20-year summary (.doc)">은평 기록관 20년 연혁 종합 요약서(.doc)</span> <i id="sumCount">24건</i>
         </button>
+        <button class="ts-csv ts-doc ts-brief" id="tlBrief" type="button" title="연구자가 바로 제출·공유할 수 있는 A4 1장 요약 연구 브리핑(.doc) — 핵심 수치·연대별 분포·주요 이정표·인용·한계를 한 장에. UTF-8 BOM HTML-doc(Word 호환), 브라우저 안에서만 생성, 외부 전송 없음" data-en-title="A one-page A4 research brief (.doc) ready to submit or share — key figures, era distribution, milestones, citation and limits on one sheet. UTF-8 BOM HTML-doc (Word compatible), built in the browser, nothing sent">
+          <span aria-hidden="true">📋</span> <span id="briefLabel" data-en="Research brief (A4, .doc)">연구 브리핑(A4 1장, .doc)</span> <i>1p</i>
+        </button>
         <div class="ts-tools" role="group" aria-label="발표 대본·연혁 기념일 내려받기" data-en-aria="Download the speaking script and the anniversary calendar">
           <button class="ts-tool" id="tlOnb" type="button" title="지금 조건의 연혁과 5단계 서사로 만든 신규 직원 온보딩·기관 소개 발표 요약·대본(.doc) — 5단계 핵심 포인트·발표 멘트·Q&A·KCI 출처, 브라우저 안에서만 생성, 외부 전송 없음" data-en-title="An onboarding and briefing script (.doc) built from the records in view and the five phases — key points, speaking notes, Q&A and KCI sources, made in the browser with nothing sent">
             <span aria-hidden="true">🎤</span> <span id="onbLabel" data-en="Talk script (.doc)">발표 대본(.doc)</span> <i id="onbCount">24건</i>
@@ -1165,11 +1173,11 @@
     </div>
     <div class="shots">
       <figure>
-        <img src="assets/timeline.jpg" alt="연혁 섹션 — 단계 탭과 세로 타임라인" width="1200" height="600">
+        <img src="assets/timeline.jpg" alt="연혁 섹션 — 단계 탭과 세로 타임라인" data-en-alt="Timeline section — phase tabs and a vertical timeline" width="1200" height="600">
         <figcaption><span data-en="Timeline · phase tabs and a vertical list">연혁 · 단계 탭과 세로 타임라인</span><span>1440 × 900</span></figcaption>
       </figure>
       <div class="band">
-        <div class="phone"><img src="assets/mobile.jpg" alt="모바일 화면" width="390" height="844"></div>
+        <div class="phone"><img src="assets/mobile.jpg" alt="모바일 화면" data-en-alt="Mobile view" width="390" height="844"></div>
         <div>
           <p class="bk">Mobile · 390px</p>
           <h3 data-en="The same story, running vertically">같은 서사가 세로로 이어집니다</h3>
@@ -1178,7 +1186,7 @@
         </div>
       </div>
       <figure>
-        <img src="assets/gallery.jpg" alt="시설 갤러리 섹션" width="1200" height="566">
+        <img src="assets/gallery.jpg" alt="시설 갤러리 섹션" data-en-alt="Facility gallery section" width="1200" height="566">
         <figcaption><span data-en="Facility gallery · sports centre · pool · football ground · climbing wall">시설 갤러리 · 체육센터 · 수영장 · 축구장 · 암벽장</span><span>1440 × 900</span></figcaption>
       </figure>
     </div>
@@ -1353,7 +1361,7 @@
       <p data-en="Source: Eunpyeong-gu Facility Management Corporation public history records (checked 8 Apr 2026)">출처: 은평구시설관리공단 공개 연혁 자료 (확인 2026-04-08)</p>
       <p data-en="Licence: Korea Open Government Licence type 1 · facility photographs from the corporation's public images">라이선스: 공공누리 제1유형 · 시설 사진은 공단 공개 이미지</p>
       <p data-en="© 2026 Song Chang-gi. All rights reserved.">© 2026 송창기. All rights reserved.</p>
-      <p class="mono">v1.3.0 · <span data-en="last updated 2026-12-06">최종 갱신 2026-12-06</span></p>
+      <p class="mono">v1.4.0 · <span data-en="last updated 2026-12-06">최종 갱신 2026-12-06</span></p>
     </div>
   </div>
 </footer>
@@ -1480,6 +1488,7 @@
       condType:"주제 {label}", allTypes:"전체 주제", typeTitle:"{label} 기록",
       mixTotal:"{n}건 · 4시대 · 5유형", mixEraTitle:"{label} · 눌러 이 연대만 보기", mixCount:"<b>{n}</b>건", mixEmpty:"기록 없음",
       sumLabel:"은평 기록관 20년 연혁 종합 요약서(.doc)", sumDone:"✓ 내려받음",
+      briefLabel:"연구 브리핑(A4 1장, .doc)", briefDone:"✓ 내려받음",
       onbLabel:"발표 대본(.doc)", onbDone:"✓ 내려받음",
       icsLabel:"연혁 기념일(.ics)", icsDone:"✓ 내려받음", icsUnit:"{n}일정",
       cmpDocLabel:"두 시기 비교 조사 보고서(.doc)", cmpDocDone:"✓ 내려받음",
@@ -1572,6 +1581,7 @@
       condType:"topic {label}", allTypes:"All topics", typeTitle:"{label} records",
       mixTotal:"{n} records · 4 eras · 5 topics", mixEraTitle:"{label} · click to see this era only", mixCount:"<b>{n}</b>", mixEmpty:"none",
       sumLabel:"20-year summary (.doc)", sumDone:"✓ Downloaded",
+      briefLabel:"Research brief (A4, .doc)", briefDone:"✓ Downloaded",
       onbLabel:"Talk script (.doc)", onbDone:"✓ Downloaded",
       icsLabel:"Anniversaries (.ics)", icsDone:"✓ Downloaded", icsUnit:"{n} events",
       cmpDocLabel:"Two-period comparison report (.doc)", cmpDocDone:"✓ Downloaded",
@@ -2318,30 +2328,38 @@
 
   /* 비교표 CSV — UTF-8 BOM · CRLF · 주제 구성 5열과 조건·출처를 함께 */
   function buildTableCsv(list){
+    var en = lang === "en";
     var total = list.length;
-    var head = ["연대", "기간", "건수", "비중(%)", "주요", "단계", "첫 기록", "마지막 기록", "연당 건수", "최다 주제",
-      "법령·제도", "조직·기관", "시스템·인증", "사업·시설", "평가·수상"];
+    var head = en
+      ? ["Era", "Period", "Records", "Share (%)", "Major", "Phases", "First record", "Last record", "Records per year", "Leading topic",
+        "Law · institution", "Organisation", "System · certification", "Service · facility", "Award · evaluation"]
+      : ["연대", "기간", "건수", "비중(%)", "주요", "단계", "첫 기록", "마지막 기록", "연당 건수", "최다 주제",
+        "법령·제도", "조직·기관", "시스템·인증", "사업·시설", "평가·수상"];
     function line(label, r, from, to){
       return [label, from + " — " + to, r.n, r.n ? r.share.toFixed(1) : "0.0", r.major,
         r.phases.length ? phaseRangeText(r.phases) : "", r.first, r.last,
-        r.n ? r.density.toFixed(2) : "0.00", r.top ? typeDef(r.top.id).ko : (r.tie > 1 ? "공동 " + r.kinds + "종" : ""),
+        r.n ? r.density.toFixed(2) : "0.00",
+        r.top ? typeLabel(r.top) : (r.tie > 1 ? (en ? "tied " + r.kinds : "공동 " + r.kinds + "종") : ""),
         r.types.law, r.types.org, r.types.sys, r.types.biz, r.types.eval];
     }
     var out = [head];
     ERAS.forEach(function(p){
       out.push(line(p.label, eraRow(p, list.filter(function(e){ return eraOf(e.date) === p.y; }), total), p.from, p.to));
     });
-    out.push(line("합계(현재 조건)", eraRow({from: state.from, to: state.to}, list, total), state.from, state.to));
+    out.push(line(en ? "Total (current selection)" : "합계(현재 조건)", eraRow({from: state.from, to: state.to}, list, total), state.from, state.to));
     out.push([]);
-    out.push(["조건", conditionText() || "전체 연혁"]);
-    out.push(["연도 범위", state.from + " — " + state.to]);
-    out.push(["자료 기준", "은평구시설관리공단 공개 연혁 자료 (확인 2026-04-08)"]);
-    out.push(["출처", SITE_URL]);
-    out.push(["생성", kstStamp(kstNow()) + " · 브라우저 안에서 생성(외부 전송 0B)"]);
-    out.push(["안내", "단계는 번호만, 시기는 눈금 없이 썼습니다. 2019 — 2024년은 공개 자료에 없어 비어 있습니다."]);
-    return "﻿" + out.map(function(r){ return r.map(csvCell).join(","); }).join("\r\n") + "\r\n";
+    out.push([en ? "Condition" : "조건", conditionText() || (en ? "All records" : "전체 연혁")]);
+    out.push([en ? "Year range" : "연도 범위", state.from + " — " + state.to]);
+    out.push([en ? "Source basis" : "자료 기준", en ? SRC_FULL_EN : SRC_FULL]);
+    out.push([en ? "Source" : "출처", SITE_URL]);
+    out.push([en ? "Generated" : "생성", kstStamp(kstNow()) + (en ? " · built in the browser (0 B sent)" : " · 브라우저 안에서 생성(외부 전송 0B)")]);
+    out.push([en ? "Note" : "안내", en
+      ? "Eras are a five-year editorial grouping of the published timeline (2020 — 2025 covers six years); no records are published for 2019 — 2024, so that span is empty."
+      : "연대·기간은 공개 연혁을 5년 단위로 나눈 편집상 구분이며(2020 — 2025는 6년), 2019 — 2024년은 공개 자료에 없어 비어 있습니다."]);
+    return "\uFEFF" + out.map(function(r){ return r.map(csvCell).join(","); }).join("\r\n") + "\r\n";
   }
   function tableCsvName(list, narrowed){
+    if(lang === "en") return "eunpyeong-era-comparison-" + (narrowed ? "filtered-" : "") + kstDate(kstNow()) + "-" + list.length + "records.csv";
     return "은평구시설관리공단-연대-비교표-" + (narrowed ? "조건-" : "") + kstDate(kstNow()) + "-" + list.length + "건.csv";
   }
   function downloadTableCsv(list, narrowed){
@@ -2583,6 +2601,10 @@
       sumBtn.disabled = shown.length === 0;
       sumBtn.setAttribute("aria-disabled", shown.length === 0 ? "true" : "false");
     }
+    if(briefBtn){
+      briefBtn.disabled = shown.length === 0;
+      briefBtn.setAttribute("aria-disabled", shown.length === 0 ? "true" : "false");
+    }
     if(onbCountEl) onbCountEl.textContent = T("nRec", {n: shown.length});
     if(onbBtn){
       onbBtn.disabled = shown.length === 0;
@@ -2606,7 +2628,7 @@
       var base = hasFilter()
         ? T("liveFiltered", {n: shown.length, all: all}) + (conditionText() ? '<span class="sep">·</span>' + esc(conditionText()) : "")
         : T("liveAll", {n: all}) + "<span class='sep'>·</span>";
-      liveEl.innerHTML = base + (shown.length && hasFilter() ? '<span class="sep">·</span>' + (lang === "en" ? "CSV · .doc · .ics · .bib/.ris · .zip ready" : "CSV · .doc · .ics · .bib/.ris · .zip 내려받기 가능") : "") +
+      liveEl.innerHTML = base + (shown.length && hasFilter() ? '<span class="sep">·</span>' + (lang === "en" ? "CSV · .doc · A4 brief · .ics · .bib/.ris · .zip ready" : "CSV · .doc · A4 브리핑 · .ics · .bib/.ris · .zip 내려받기 가능") : "") +
         '<span class="ts-hint"><kbd>/</kbd> ' + (lang === "en" ? "search · <kbd>Esc</kbd> to clear" : "검색 · <kbd>Esc</kbd> 지우기") + '</span>';
     }
     renderCompare();
@@ -2691,17 +2713,21 @@
     return /[",\r\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
   }
   function buildCsv(list){
-    var out = [["연번", "레코드번호", "단계", "연대", "날짜", "구분", "사건", "설명", "출처"]];
+    var en = lang === "en";
+    var out = [[en ? "No." : "연번", en ? "Record no." : "레코드번호", en ? "Phase" : "단계", en ? "Era" : "연대",
+      en ? "Date" : "날짜", en ? "Kind" : "구분", en ? "Event" : "사건", en ? "Description" : "설명", en ? "Source" : "출처"]];
     list.forEach(function(e, i){
       var k = TL.indexOf(e);
       out.push([
-        i + 1, k >= 0 ? recNo(k) : "", phaseText(e), eraText(e), e.date, e.hi ? "주요" : "일반",
-        e.title, e.desc, "은평구시설관리공단 공개 연혁 자료 (확인 2026-04-08)"
+        i + 1, k >= 0 ? recNo(k) : "", phaseLabel(PHASES[e.phase - 1]), eraText(e), e.date,
+        e.hi ? T("rMajor") : T("rNormal"), tt(e), tdd(e),
+        en ? SRC_FULL_EN : SRC_FULL
       ]);
     });
     return "\uFEFF" + out.map(function(r){ return r.map(csvCell).join(","); }).join("\r\n") + "\r\n";
   }
   function csvName(list, narrowed){
+    if(lang === "en") return "eunpyeong-timeline-" + (narrowed ? "filtered" : "all") + "-" + today() + "-" + list.length + "records.csv";
     return "은평구시설관리공단-연혁-" + (narrowed ? "검색결과" : "전체") + "-" + today() + "-" + list.length + "건.csv";
   }
   function downloadCsv(list, narrowed){
@@ -2741,6 +2767,7 @@
   var docCountEl = document.getElementById("docCount");
   var docSeq = 0;
   var SRC_FULL = "은평구시설관리공단 공개 연혁 자료 (확인 2026-04-08)";
+  var SRC_FULL_EN = "Published timeline of the Eunpyeong-gu Facility Management Corporation (checked 2026-04-08)";
   var SRC_SHORT = "연혁";
   var DASH = "—";
 
@@ -2766,12 +2793,74 @@
     return s;
   }
 
+  /* 연혁 조사 보고서 — KO/EN 공통 (현재 화면 언어로 생성, 원문 서지·레코드번호·날짜 유지) */
+  var DOC_T = {
+    ko: {
+      kicker: "은평구시설관리공단 · 기관변천사 조사",
+      title: "20년 연혁 조사 보고서",
+      sub: "2005 — 2025 · 5단계 · {n}건", subCond: " (조회 조건 적용)",
+      docNo: "문서번호", stamp: "작성일시", basis: "자료 기준", count: "수록 건수", cond: "조회 조건",
+      countVal: "{n}건 / 전체 {all}건", condNone: "전체 — 조건 없음",
+      sign: "결재", signDraft: "담당", signRev: "검토", signApp: "승인",
+      s1: "1. 조사 개요", s2: "2. 연대별 분포", s3: "3. 사료 상세", s4: "4. 확인 사항과 한계",
+      p1: "본 보고서는 은평구시설관리공단의 2005년 설립부터 2025년까지 20년 기관변천을 연대별로 정리한 것이다. 시기마다 어떤 사건이 얼마나 있었는지를 한 문서에서 확인할 수 있도록, 연혁 화면의 조회 결과를 그대로 옮겨 담았다.",
+      p2: "<b>조사 범위</b> — 공단이 공개한 연혁 {all}건 가운데 조회 조건에 해당하는 {n}건. 조회 조건: {cond}.",
+      p3: "<b>정리 방법</b> — 공개 자료의 문구·날짜·직함을 그대로 옮겨 적었고, 확인되지 않은 항목은 추정으로 채우지 않았다. 5단계 구분(설립·확장·인증·고도화·현재)은 사건의 성격에 따른 편집상 구분이며 공단의 공식 구분은 아니다.",
+      p4: "<b>유의 사항</b> — 2019년부터 2024년까지의 연혁은 공개 자료에 없어 해당 기간이 비어 있다. 제6대 이사장의 재임 기간도 확인되지 않아 수록하지 않았다.",
+      cap1: "표 1. 연대별 분포 막대 ({n}건 기준, 칸 안의 숫자는 건수)",
+      cap2: "표 2. 연대별 요약",
+      cap3: "표 3. 연혁 사료 {n}건 — 날짜·사건·설명은 공개 자료 기재 그대로",
+      thEra: "연대", thPeriod: "기간", thCount: "건수", thShare: "비중", thMark: "대표 사건",
+      dNo: "연번", dEra: "연대", dPhase: "단계", dDate: "날짜", dKind: "구분", dEvent: "사건", dDesc: "설명", dSrc: "출처",
+      srcShort: "연혁",
+      sum: "가장 많은 연대는 {maxEra}({maxC}건, {maxP})이고, 가장 적은 연대는 {minEra}({minC}건, {minP})이다. 건수는 공개 자료에 실린 항목 수이며 실제 활동량과 같지 않다.",
+      note1: "[1] 출처: {src}. 수록한 모든 항목이 이 자료에서 나왔으며, 항목별 별도 출처 표기는 공개 자료에 없다.",
+      limits: ["① 자료 기준일은 2026-04-08이며, 그 뒤에 공개된 자료는 반영하지 않았다.",
+        "② 2019 — 2024년 연혁은 공개 자료에 없어 비어 있다.",
+        "③ 제6대 이사장의 재임 기간은 확인되지 않아 수록하지 않았다.",
+        "④ 5단계 구분은 사건 성격에 따른 편집상 구분이다.",
+        "⑤ 이 보고서는 화면의 조회 조건을 그대로 반영하므로, 조건과 건수는 생성 시점 기준이다.",
+        "⑥ 이 문서는 공개 연혁 자료를 정리한 조사 문서이며, 은평구시설관리공단의 공식 문서가 아니다. 연혁 화면에서 외부 전송 없이 생성되었다."],
+      file: "은평구시설관리공단-연혁조사보고서", all: "전체", filtered: "검색결과", unit: "건"
+    },
+    en: {
+      kicker: "Eunpyeong-gu Facility Management Corporation · institutional history research",
+      title: "Twenty-year timeline research report",
+      sub: "2005 — 2025 · 5 phases · {n} records", subCond: " (filtered)",
+      docNo: "Document no.", stamp: "Prepared", basis: "Source basis", count: "Records", cond: "Selection",
+      countVal: "{n} of {all}", condNone: "All records — no filter",
+      sign: "Approval", signDraft: "Drafted", signRev: "Reviewed", signApp: "Approved",
+      s1: "1. Scope", s2: "2. Distribution by era", s3: "3. The records", s4: "4. Limits",
+      p1: "This report arranges twenty years of institutional change at the Eunpyeong-gu Facility Management Corporation, from its founding in 2005 to 2025, by era. It carries the timeline screen's current selection into one document so that what happened when, and how much of it, can be read in one place.",
+      p2: "<b>Scope</b> — {n} of the {all} records published by the corporation match the current selection. Selection: {cond}.",
+      p3: "<b>Method</b> — wording, dates and titles are copied from the published record; nothing unconfirmed is filled in. The five phases (founding, expansion, certification, refinement, present) are an editorial grouping by the nature of each event, not the corporation's own classification.",
+      p4: "<b>Note</b> — no records are published for 2019 to 2024, so that span is empty. The sixth chair's term is not confirmed and is left out.",
+      cap1: "Table 1. Records by era ({n} records; the number in each cell is a count)",
+      cap2: "Table 2. Era summary",
+      cap3: "Table 3. The {n} records — dates, events and descriptions as published",
+      thEra: "Era", thPeriod: "Period", thCount: "Records", thShare: "Share", thMark: "Representative record",
+      dNo: "No.", dEra: "Era", dPhase: "Phase", dDate: "Date", dKind: "Kind", dEvent: "Event", dDesc: "Description", dSrc: "Source",
+      srcShort: "Timeline",
+      sum: "The busiest era is {maxEra} ({maxC} records, {maxP}); the quietest is {minEra} ({minC}, {minP}). Counts are the number of items in the published record and do not equal actual activity.",
+      note1: "[1] Source: {src}. Every item comes from this source; the published record gives no separate source for each entry.",
+      limits: ["(1) The source basis is 8 April 2026; material published after that date is not reflected.",
+        "(2) No records are published for 2019–2024, so that span is empty.",
+        "(3) The sixth chair's term is not confirmed and is left out.",
+        "(4) The five phases are an editorial grouping by the nature of each event.",
+        "(5) The report reflects the screen's selection, so the conditions and counts are those at the moment of generation.",
+        "(6) This document arranges published timeline material; it is not an official document of the corporation. It was generated on the timeline screen and sent nowhere."],
+      file: "eunpyeong-timeline-research-report", all: "all", filtered: "filtered", unit: ""
+    }
+  };
+
   function buildDoc(list, narrowed){
+    var en = lang === "en";
+    var S = DOC_T[lang] || DOC_T.ko;
     var t = kstNow();
     docSeq += 1;
     var docNo = "EUN-TL-" + t.y + "-" + pad2(t.m) + pad2(t.d) + "-" + pad3(docSeq);
     var stamp = kstStamp(t);
-    var cond = conditionText() || "전체 — 조건 없음";
+    var cond = conditionText() || S.condNone;
     var n = list.length, all = TL.length;
     var counts = ERAS.map(function(p){ return list.filter(function(e){ return eraOf(e.date) === p.y; }).length; });
     var dTotal = 0;
@@ -2780,15 +2869,16 @@
       var rows = list.filter(function(e){ return eraOf(e.date) === p.y; });
       var pick = null;
       rows.forEach(function(e){ if(!pick && e.hi) pick = e; });
-      return pick ? pick.title : (rows[0] ? rows[0].title : DASH);
+      return pick ? tt(pick) : (rows[0] ? tt(rows[0]) : DASH);
     });
     var summary = "";
     if(n){
       var mx = 0, mn = 0;
       counts.forEach(function(c, i){ if(c > counts[mx]) mx = i; if(c < counts[mn]) mn = i; });
-      summary = "가장 많은 연대는 " + ERAS[mx].label + "(" + counts[mx] + "건, " + pctText(counts[mx], dTotal) + ")이고, " +
-        "가장 적은 연대는 " + ERAS[mn].label + "(" + counts[mn] + "건, " + pctText(counts[mn], dTotal) + ")이다. " +
-        "건수는 공개 자료에 실린 항목 수이며 실제 활동량과 같지 않다.";
+      summary = S.sum.split("{maxEra}").join(ERAS[mx].label)
+        .split("{maxC}").join(String(counts[mx])).split("{maxP}").join(pctText(counts[mx], dTotal))
+        .split("{minEra}").join(ERAS[mn].label)
+        .split("{minC}").join(String(counts[mn])).split("{minP}").join(pctText(counts[mn], dTotal));
     }
 
     /* 표 1 — 분포 막대 */
@@ -2818,7 +2908,7 @@
         "<td " + tdSt("center") + ">" + pctText(counts[i], dTotal) + "</td>" +
         "<td " + tdSt("left") + ">" + esc(tops[i]) + "</td></tr>";
     });
-    var distTable = docTable([12, 20, 9, 11, 48], ["연대", "기간", "건수", "비중", "대표 사건"], distBody);
+    var distTable = docTable([12, 20, 9, 11, 48], [S.thEra, S.thPeriod, S.thCount, S.thShare, S.thMark], distBody);
 
     /* 표 3 — 사료 상세 */
     var detailBody = "";
@@ -2826,28 +2916,28 @@
       detailBody += "<tr>" +
         "<td " + tdSt("center", "font-size:8pt") + ">" + (i + 1) + "</td>" +
         "<td " + tdSt("center", "font-size:8pt") + ">" + esc(ERA_SHORT[eraIndex(eraOf(e.date))]) + "</td>" +
-        "<td " + tdSt("center", "font-size:8pt") + ">" + esc(phaseText(e)) + "</td>" +
+        "<td " + tdSt("center", "font-size:8pt") + ">" + esc(phaseLabel(PHASES[e.phase - 1])) + "</td>" +
         "<td " + tdSt("center", "font-size:8pt;font-family:Consolas,monospace") + ">" + esc(e.date) + "</td>" +
-        "<td " + tdSt("center", "font-size:8pt") + ">" + (e.hi ? "주요" : "일반") + "</td>" +
-        "<td " + tdSt("left", "font-size:8pt;font-weight:bold") + ">" + esc(e.title) + "</td>" +
-        "<td " + tdSt("left", "font-size:8pt") + ">" + esc(e.desc) + "</td>" +
-        "<td " + tdSt("center", "font-size:8pt") + ">" + esc(SRC_SHORT) + "[1]</td></tr>";
+        "<td " + tdSt("center", "font-size:8pt") + ">" + (e.hi ? T("rMajor") : T("rNormal")) + "</td>" +
+        "<td " + tdSt("left", "font-size:8pt;font-weight:bold") + ">" + esc(tt(e)) + "</td>" +
+        "<td " + tdSt("left", "font-size:8pt") + ">" + esc(tdd(e)) + "</td>" +
+        "<td " + tdSt("center", "font-size:8pt") + ">" + esc(S.srcShort) + "[1]</td></tr>";
     });
-    var detailTable = docTable([5, 9, 12, 14, 5, 22, 26, 7], ["연번", "연대", "단계", "날짜", "구분", "사건", "설명", "출처"], detailBody);
+    var detailTable = docTable([5, 9, 12, 14, 5, 22, 26, 7], [S.dNo, S.dEra, S.dPhase, S.dDate, S.dKind, S.dEvent, S.dDesc, S.dSrc], detailBody);
 
     var signTable = '<table cellspacing="0" cellpadding="0" align="right" style="width:44%;border-collapse:collapse;table-layout:fixed;margin:2pt 0 4pt"><tr>' +
-      '<th rowspan="2" ' + TH_ST + ' style="border:0.5pt solid #a9a19a;background:#f0ece6;width:16%">결재</th>' +
-      '<th style="border:0.5pt solid #a9a19a;background:#f7f5f1;width:28%;font-size:8.5pt;font-weight:normal">담당</th>' +
-      '<th style="border:0.5pt solid #a9a19a;background:#f7f5f1;width:28%;font-size:8.5pt;font-weight:normal">검토</th>' +
-      '<th style="border:0.5pt solid #a9a19a;background:#f7f5f1;width:28%;font-size:8.5pt;font-weight:normal">승인</th></tr>' +
+      '<th rowspan="2" ' + TH_ST + ' style="border:0.5pt solid #a9a19a;background:#f0ece6;width:16%">' + S.sign + '</th>' +
+      '<th style="border:0.5pt solid #a9a19a;background:#f7f5f1;width:28%;font-size:8.5pt;font-weight:normal">' + S.signDraft + '</th>' +
+      '<th style="border:0.5pt solid #a9a19a;background:#f7f5f1;width:28%;font-size:8.5pt;font-weight:normal">' + S.signRev + '</th>' +
+      '<th style="border:0.5pt solid #a9a19a;background:#f7f5f1;width:28%;font-size:8.5pt;font-weight:normal">' + S.signApp + '</th></tr>' +
       '<tr><td style="border:0.5pt solid #cfc9c0;height:24pt">&nbsp;</td><td style="border:0.5pt solid #cfc9c0;height:24pt">&nbsp;</td><td style="border:0.5pt solid #cfc9c0;height:24pt">&nbsp;</td></tr></table>';
 
     var H = [];
     H.push("\uFEFF<!DOCTYPE html>");
-    H.push('<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40" lang="ko">');
+    H.push('<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40" lang="' + (en ? "en" : "ko") + '">');
     H.push("<head>");
     H.push('<meta http-equiv="Content-Type" content="text/html; charset=utf-8">');
-    H.push("<title>은평구시설관리공단 20년 연혁 조사 보고서 " + kstDate(t) + "</title>");
+    H.push("<title>" + esc(S.title) + " " + kstDate(t) + "</title>");
     H.push("<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom><w:DoNotOptimizeForBrowser/></w:WordDocument></xml><![endif]-->");
     H.push("<style>");
     H.push("@page WordSection1{size:210mm 297mm;margin:19mm 17mm 18mm 17mm;mso-page-orientation:portrait;mso-header-margin:12mm;mso-paper-source:0}");
@@ -2865,56 +2955,50 @@
     H.push(".note{font-size:8.5pt;color:#57534e;line-height:1.6}");
     H.push(".foot{font-size:8pt;color:#78716c;margin-top:12pt;padding-top:6pt;border-top:0.5pt solid #d4d0cb;line-height:1.55}");
     H.push("</style></head>");
-    H.push('<body lang="KO"><div class="WordSection1">');
+    H.push('<body lang="' + (en ? "EN" : "KO") + '"><div class="WordSection1">');
 
-    H.push('<p class="kicker">은평구시설관리공단 · 기관변천사 조사</p>');
-    H.push("<h1>20년 연혁 조사 보고서</h1>");
-    H.push('<p class="sub">2005 ' + DASH + ' 2025 · 5단계 · ' + n + "건" + (narrowed ? " (조회 조건 적용)" : "") + "</p>");
+    H.push('<p class="kicker">' + esc(S.kicker) + "</p>");
+    H.push("<h1>" + esc(S.title) + "</h1>");
+    H.push('<p class="sub">' + S.sub.split("{n}").join(String(n)) + (narrowed ? S.subCond : "") + "</p>");
     H.push('<div class="rule"></div>');
 
     H.push('<table class="meta" cellspacing="0" cellpadding="0" style="width:100%;border-collapse:collapse;table-layout:fixed"><colgroup><col style="width:14%"><col style="width:36%"><col style="width:14%"><col style="width:36%"></colgroup>');
-    H.push("<tr><th " + TH_ST + ' style="border:0.5pt solid #cfc9c0;background:#f5f2ec;font-size:8.5pt">문서번호</th><td ' + tdSt("left", "font-family:Consolas,monospace") + ">" + docNo + "</td>" +
-      "<th " + TH_ST + ' style="border:0.5pt solid #cfc9c0;background:#f5f2ec;font-size:8.5pt">작성일시</th><td ' + tdSt("left") + ">" + esc(stamp) + "</td></tr>");
-    H.push("<tr><th " + TH_ST + ' style="border:0.5pt solid #cfc9c0;background:#f5f2ec;font-size:8.5pt">자료 기준</th><td ' + tdSt("left") + ">" + esc(SRC_FULL).replace(" (확인 2026-04-08)", "<br>(확인 2026-04-08)") + "</td>" +
-      "<th " + TH_ST + ' style="border:0.5pt solid #cfc9c0;background:#f5f2ec;font-size:8.5pt">수록 건수</th><td ' + tdSt("left") + ">" + n + "건 / 전체 " + all + "건</td></tr>");
-    H.push("<tr><th " + TH_ST + ' style="border:0.5pt solid #cfc9c0;background:#f5f2ec;font-size:8.5pt">조회 조건</th><td colspan="3" ' + tdSt("left") + ">" + esc(cond) + "</td></tr>");
+    H.push("<tr><th " + TH_ST + ' style="border:0.5pt solid #cfc9c0;background:#f5f2ec;font-size:8.5pt">' + esc(S.docNo) + '</th><td ' + tdSt("left", "font-family:Consolas,monospace") + ">" + docNo + "</td>" +
+      "<th " + TH_ST + ' style="border:0.5pt solid #cfc9c0;background:#f5f2ec;font-size:8.5pt">' + esc(S.stamp) + '</th><td ' + tdSt("left") + ">" + esc(stamp) + "</td></tr>");
+    H.push("<tr><th " + TH_ST + ' style="border:0.5pt solid #cfc9c0;background:#f5f2ec;font-size:8.5pt">' + esc(S.basis) + '</th><td ' + tdSt("left") + ">" + esc(en ? SRC_FULL_EN : SRC_FULL).replace(" (checked 2026-04-08)", "<br>(checked 2026-04-08)").replace(" (확인 2026-04-08)", "<br>(확인 2026-04-08)") + "</td>" +
+      "<th " + TH_ST + ' style="border:0.5pt solid #cfc9c0;background:#f5f2ec;font-size:8.5pt">' + esc(S.count) + '</th><td ' + tdSt("left") + ">" + S.countVal.split("{n}").join(String(n)).split("{all}").join(String(all)) + "</td></tr>");
+    H.push("<tr><th " + TH_ST + ' style="border:0.5pt solid #cfc9c0;background:#f5f2ec;font-size:8.5pt">' + esc(S.cond) + '</th><td colspan="3" ' + tdSt("left") + ">" + esc(cond) + "</td></tr>");
     H.push("</table>");
 
     H.push('<table cellspacing="0" cellpadding="0" style="width:100%;border-collapse:collapse;margin:0 0 4pt"><tr>' +
       '<td style="width:54%;border:none;padding:0">&nbsp;</td>' +
       '<td style="width:46%;border:none;padding:0">' + signTable + "</td></tr></table>");
 
-    H.push("<h2>1. 조사 개요</h2>");
-    H.push("<p>본 보고서는 은평구시설관리공단의 2005년 설립부터 2025년까지 20년 기관변천을 연대별로 정리한 것이다. 시기마다 어떤 사건이 얼마나 있었는지를 한 문서에서 확인할 수 있도록, 연혁 화면의 조회 결과를 그대로 옮겨 담았다.</p>");
-    H.push("<p><b>조사 범위</b> — 공단이 공개한 연혁 " + all + "건 가운데 조회 조건에 해당하는 " + n + "건. 조회 조건: " + esc(cond) + ".</p>");
-    H.push("<p><b>정리 방법</b> — 공개 자료의 문구·날짜·직함을 그대로 옮겨 적었고, 확인되지 않은 항목은 추정으로 채우지 않았다. 5단계 구분(설립·확장·인증·고도화·현재)은 사건의 성격에 따른 편집상 구분이며 공단의 공식 구분은 아니다.</p>");
-    H.push("<p><b>유의 사항</b> — 2019년부터 2024년까지의 연혁은 공개 자료에 없어 해당 기간이 비어 있다. 제6대 이사장의 재임 기간도 확인되지 않아 수록하지 않았다.</p>");
+    H.push("<h2>" + esc(S.s1) + "</h2>");
+    H.push("<p>" + esc(S.p1) + "</p>");
+    H.push("<p>" + S.p2.split("{all}").join(String(all)).split("{n}").join(String(n)).split("{cond}").join(esc(cond)) + "</p>");
+    H.push("<p>" + S.p3 + "</p>");
+    H.push("<p>" + S.p4 + "</p>");
 
-    H.push("<h2>2. 연대별 분포</h2>");
-    H.push('<p class="cap">표 1. 연대별 분포 막대 (' + n + '건 기준, 칸 안의 숫자는 건수)</p>');
+    H.push("<h2>" + esc(S.s2) + "</h2>");
+    H.push('<p class="cap">' + esc(S.cap1.split("{n}").join(String(n))) + "</p>");
     H.push(barTable);
-    H.push('<p class="cap">표 2. 연대별 요약</p>');
+    H.push('<p class="cap">' + esc(S.cap2) + "</p>");
     H.push(distTable);
     if(summary) H.push('<p class="note" style="margin-top:5pt">' + esc(summary) + "</p>");
 
-    H.push("<h2>3. 사료 상세</h2>");
-    H.push('<p class="cap">표 3. 연혁 사료 ' + n + '건 — 날짜·사건·설명은 공개 자료 기재 그대로</p>');
+    H.push("<h2>" + esc(S.s3) + "</h2>");
+    H.push('<p class="cap">' + esc(S.cap3.split("{n}").join(String(n))) + "</p>");
     H.push(detailTable);
-    H.push('<p class="note" style="margin-top:4pt">[1] 출처: ' + esc(SRC_FULL) + '. 수록한 모든 항목이 이 자료에서 나왔으며, 항목별 별도 출처 표기는 공개 자료에 없다.</p>');
+    H.push('<p class="note" style="margin-top:4pt">' + esc(S.note1.split("{src}").join(en ? SRC_FULL_EN : SRC_FULL)) + "</p>");
 
-    H.push("<h2>4. 확인 사항과 한계</h2>");
-    H.push('<p class="note">① 자료 기준일은 2026-04-08이며, 그 뒤에 공개된 자료는 반영하지 않았다.<br>' +
-      "② 2019 — 2024년 연혁은 공개 자료에 없어 비어 있다.<br>" +
-      "③ 제6대 이사장의 재임 기간은 확인되지 않아 수록하지 않았다.<br>" +
-      "④ 5단계 구분은 사건 성격에 따른 편집상 구분이다.<br>" +
-      "⑤ 이 보고서는 화면의 조회 조건을 그대로 반영하므로, 조건과 건수는 생성 시점 기준이다.<br>" +
-      "⑥ 이 문서는 공개 연혁 자료를 정리한 조사 문서이며, 은평구시설관리공단의 공식 문서가 아니다. 연혁 화면에서 외부 전송 없이 생성되었다.</p>");
-
+    H.push("<h2>" + esc(S.s4) + "</h2>");
+    H.push('<p class="note">' + S.limits.map(esc).join("<br>") + "</p>");
 
     H.push("</div>");
     H.push("</body></html>");
 
-    var name = "은평구시설관리공단-연혁조사보고서-" + kstDate(t) + "-" + (narrowed ? "검색결과" : "전체") + "-" + n + "건.doc";
+    var name = S.file + "-" + kstDate(t) + "-" + (narrowed ? S.filtered : S.all) + "-" + n + S.unit + ".doc";
     return { html: H.join("\r\n"), name: name, docNo: docNo, stamp: stamp, count: n };
   }
 
@@ -3274,13 +3358,265 @@
     if(built) flashSum(sumBtn);
   });
 
+  /* ══════════════════════════════════════════════════════════════════════
+     A4 1장 요약 연구 브리핑(.doc) — 연구자가 바로 제출·공유하는 한 장
+     UTF-8 BOM · Word 호환 HTML-doc · 브라우저 안에서만 생성(외부 전송 0)
+     ══════════════════════════════════════════════════════════════════════ */
+  var briefBtn = document.getElementById("tlBrief");
+  var briefLabelEl = document.getElementById("briefLabel");
+  var briefSeq = 0;
+  var BRIEF_T = {
+    ko: {
+      kicker: "은평구시설관리공단 · 기관변천사 연구 브리핑",
+      title: "20년 기관변천 연구 브리핑",
+      sub: "2005 — 2025 · 5단계 · {n}건 (공개 연혁 {all}건 중)",
+      subCond: " · 조회 조건 적용",
+      docNo: "문서번호", stamp: "작성일시", basis: "자료 기준", langF: "출력 언어",
+      basisVal: "은평구시설관리공단 공개 연혁 자료 (확인 2026-04-08)",
+      langVal: "한국어",
+      condLine: "조회 조건: {cond}",
+      condNone: "전체 — 조건 없음",
+      statN: "수록 건수", statPhase: "단계", statMajor: "주요 기록", statTopic: "최다 주제",
+      phaseLine: "단계별 — {list}",
+      unitN: "건", unitPhase: "단계", unitMajor: "건", unitTopicUnit: "건",
+      s1: "1. 연대별 분포", s2: "2. 주요 이정표", s3: "3. 한 줄 해석", s4: "4. 인용·출처", s5: "5. 확인 사항",
+      thEra: "연대", thCount: "건수", thShare: "비중", thTop: "최다 주제", thMark: "대표 기록",
+      thTotal: "합계", dash: "—",
+      capMile: "연혁에서 강조된 주요 기록 가운데 {n}건을 시간순으로",
+      capShare: "비중은 이 브리핑에 담긴 {n}건 기준",
+      citeLabel: "인용", citeNote: "자료 전체를 인용할 때 — 레코드별 인용(KCI·BibTeX·RIS)은 화면의 ❝ 버튼에서 복사할 수 있습니다.",
+      lim1: "자료 기준일은 2026-04-08이며, 그 뒤에 공개된 자료는 반영하지 않았습니다.",
+      lim2: "2019 — 2024년 연혁은 공개 자료에 없어 비어 있습니다.",
+      lim3: "제6대 이사장의 재임 기간은 확인되지 않아 수록하지 않았습니다.",
+      lim4: "5단계와 주제·유형은 사건 성격에 따른 편집상 구분이며 공단의 공식 구분이 아닙니다.",
+      foot: "{docNo} · {stamp} · 은평구시설관리공단 공개 연혁 기준 · 브라우저에서만 생성(외부 전송 0B) · 공식 문서가 아닙니다.",
+      file: "은평구시설관리공단-연구브리핑", all: "전체", filtered: "검색결과", unit: "건"
+    },
+    en: {
+      kicker: "Eunpyeong-gu Facility Management Corporation · research brief",
+      title: "Twenty years of institutional change — research brief",
+      sub: "2005 — 2025 · 5 phases · {n} of {all} published records",
+      subCond: " · filtered",
+      docNo: "Document no.", stamp: "Prepared", basis: "Source basis", langF: "Language",
+      basisVal: "Published timeline of the Eunpyeong-gu Facility Management Corporation (checked 8 Apr 2026)",
+      langVal: "English",
+      condLine: "Selection: {cond}",
+      condNone: "All records — no filter",
+      statN: "Records", statPhase: "Phases", statMajor: "Major records", statTopic: "Leading topic",
+      phaseLine: "By phase — {list}",
+      unitN: "", unitPhase: "", unitMajor: "", unitTopicUnit: "",
+      s1: "1. Records by era", s2: "2. Milestones", s3: "3. Reading in brief", s4: "4. Citation and source", s5: "5. Limits",
+      thEra: "Era", thCount: "Records", thShare: "Share", thTop: "Leading topic", thMark: "Representative record",
+      thTotal: "Total", dash: "—",
+      capMile: "{n} of the records flagged as major, in date order",
+      capShare: "Shares are of the {n} records in this brief",
+      citeLabel: "Cite", citeNote: "For the dataset as a whole — per-record citations (KCI · BibTeX · RIS) copy from the ❝ button in the timeline.",
+      lim1: "The source basis is 8 April 2026; material published after that date is not reflected.",
+      lim2: "No records are published for 2019–2024, so that span is empty.",
+      lim3: "The sixth chair's term is not confirmed and is left out.",
+      lim4: "The five phases and the topic types are an editorial grouping, not the corporation's own classification.",
+      foot: "{docNo} · {stamp} · based on the published timeline · built in the browser (0 B sent) · not an official document.",
+      file: "eunpyeong-research-brief", all: "all", filtered: "filtered", unit: ""
+    }
+  };
+
+  function briefRow(label, n, share, top, mark, strong){
+    var S = BRIEF_T[lang] || BRIEF_T.ko;
+    var bg = strong ? "background:#f5f2ec;" : "";
+    var w = strong ? "font-weight:bold;" : "";
+    return "<tr>" +
+      "<td style=\"border:0.5pt solid #cfc9c0;padding:1.8pt 3.5pt;text-align:left;font-size:7.8pt;" + bg + w + "\">" + esc(label) + "</td>" +
+      "<td style=\"border:0.5pt solid #cfc9c0;padding:1.8pt 3.5pt;text-align:center;font-size:7.8pt;" + bg + w + "\">" + n + "</td>" +
+      "<td style=\"border:0.5pt solid #cfc9c0;padding:1.8pt 3.5pt;text-align:center;font-size:7.8pt;" + bg + "\">" + share + "</td>" +
+      "<td style=\"border:0.5pt solid #cfc9c0;padding:1.8pt 3.5pt;text-align:left;font-size:7.8pt;" + bg + "\">" + esc(top) + "</td>" +
+      "<td style=\"border:0.5pt solid #cfc9c0;padding:1.8pt 3.5pt;text-align:left;font-size:7.8pt;" + bg + "\">" + esc(mark) + "</td></tr>";
+  }
+
+  function buildBriefDoc(list, narrowed){
+    var en = lang === "en";
+    var S = BRIEF_T[lang] || BRIEF_T.ko;
+    var t = kstNow();
+    briefSeq += 1;
+    var docNo = "EUN-BRF-" + t.y + "-" + pad2(t.m) + pad2(t.d) + "-" + pad3(briefSeq);
+    var stamp = kstStamp(t);
+    if(en){
+      var WD = {"일":"Sun","월":"Mon","화":"Tue","수":"Wed","목":"Thu","금":"Fri","토":"Sat"};
+      stamp = stamp.replace(/\((.)\)/, function(m, c){ return "(" + (WD[c] || c) + ")"; });
+    }
+    var cond = conditionText() || S.condNone;
+    var n = list.length, all = TL.length;
+    var phases = [], majors = [], typeCount = {};
+    TYPES.forEach(function(x){ typeCount[x.id] = 0; });
+    list.forEach(function(e){
+      if(phases.indexOf(e.phase) < 0) phases.push(e.phase);
+      if(e.hi) majors.push(e);
+      typeCount[typeOf(e)] += 1;
+    });
+    var ttop = topTypeOf(typeCount);
+    var topicText = ttop.top ? typeLabel(ttop.top) + " " + ttop.max + (en ? "" : "건")
+      : (ttop.tie > 1 ? (en ? "tied " + ttop.kinds : "공동 " + ttop.kinds + "종") : S.dash);
+
+    /* 1. 연대별 분포 — 접힌 5행(합계 포함) */
+    var eraRows = "";
+    ERAS.forEach(function(p){
+      var rows = list.filter(function(e){ return eraOf(e.date) === p.y; });
+      var tc = {};
+      TYPES.forEach(function(x){ tc[x.id] = 0; });
+      rows.forEach(function(e){ tc[typeOf(e)] += 1; });
+      var tp = topTypeOf(tc);
+      var mark = null;
+      rows.forEach(function(e){ if(!mark && e.hi) mark = e; });
+      if(!mark && rows.length) mark = rows[0];
+      eraRows += briefRow(p.label, rows.length, rows.length ? pctText(rows.length, n) : S.dash,
+        tp.top ? typeLabel(tp.top) : (tp.tie > 1 ? (en ? "tied " + tp.kinds : "공동 " + tp.kinds + "종") : S.dash),
+        mark ? tt(mark) : S.dash, false);
+    });
+    eraRows += briefRow(S.thTotal, n, n ? "100.0%" : "0.0%", topicText, "", true);
+
+    /* 2. 주요 이정표 — 최대 5건, 시간순으로 고르게 */
+    var pick = majors.slice();
+    if(pick.length > 5){
+      var idx = [0, Math.round((pick.length - 1) / 4), Math.round((pick.length - 1) / 2), Math.round((pick.length - 1) * 3 / 4), pick.length - 1];
+      var uniq = [];
+      idx.forEach(function(i){ if(uniq.indexOf(i) < 0) uniq.push(i); });
+      pick = uniq.map(function(i){ return pick[i]; });
+    }
+    if(!pick.length) pick = list.slice(0, 5);
+    var mileRows = pick.map(function(e){
+      return "<tr>" +
+        "<td style=\"border-bottom:0.5pt solid #e8e5e1;padding:1.8pt 3.5pt;font-family:Consolas,monospace;font-size:7.6pt;white-space:nowrap;vertical-align:top\">" + esc(e.date) + "</td>" +
+        "<td style=\"border-bottom:0.5pt solid #e8e5e1;padding:1.8pt 3.5pt;font-size:7.4pt;color:#57534e;white-space:nowrap;vertical-align:top\">" + esc(phaseLabel(PHASES[e.phase - 1])) + "</td>" +
+        "<td style=\"border-bottom:0.5pt solid #e8e5e1;padding:1.8pt 3.5pt;font-size:7.8pt;color:#1c1917;vertical-align:top\">" + esc(tt(e)) + "</td></tr>";
+    }).join("");
+
+    /* 3. 한 줄 해석 — 표와 연혁에서 계산한 값만 */
+    var counts = ERAS.map(function(p){ return list.filter(function(e){ return eraOf(e.date) === p.y; }).length; });
+    var mx = 0, mn = 0;
+    counts.forEach(function(c, i){ if(c > counts[mx]) mx = i; if(c < counts[mn]) mn = i; });
+    var read1 = n ? (en
+      ? "The busiest era is " + ERAS[mx].label + " (" + counts[mx] + " records, " + pctText(counts[mx], n) + "); the quietest is " + ERAS[mn].label + " (" + counts[mn] + ", " + pctText(counts[mn], n) + ")."
+      : "가장 많은 연대는 " + ERAS[mx].label + "(" + counts[mx] + "건, " + pctText(counts[mx], n) + ")이고, 가장 적은 연대는 " + ERAS[mn].label + "(" + counts[mn] + "건, " + pctText(counts[mn], n) + ")입니다.") : "";
+    var last = list[list.length - 1];
+    var read2 = last ? (en
+      ? "The latest record in view is " + last.date + ", " + tt(last) + "; the brief carries " + n + " of the " + all + " published records."
+      : "가장 최근 기록은 " + last.date + " " + tt(last) + "이며, 이 브리핑은 공개 연혁 " + all + "건 가운데 " + n + "건을 담았습니다.") : "";
+    var read3 = ttop.top ? (en
+      ? "By topic, " + typeLabel(ttop.top) + " is the largest group with " + ttop.max + " records."
+      : "주제로 보면 " + typeLabel(ttop.top) + "이 " + ttop.max + "건으로 가장 많습니다.") : "";
+
+    /* 4. 인용 — 자료 전체 1줄 */
+    var cite = citationAuthor() + ". (" + t.y + "). " + (en ? SOURCE_EN : SOURCE_KO) + ". " + SITE_URL +
+      " (" + (en ? enCheckDate() : koCheckDate()) + (en ? " accessed)" : " 확인)") + ".";
+
+    var phaseCounts = PHASES.map(function(ph){ return list.filter(function(e){ return e.phase === ph.id; }).length; });
+    var phaseLine = PHASES.map(function(ph, i){
+      return (en ? "P" + ph.id : ph.id + "단계") + " " + phaseCounts[i];
+    }).join(" · ");
+
+    var H = [];
+    H.push("\uFEFF<!DOCTYPE html>");
+    H.push('<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40" lang="' + (en ? "en" : "ko") + '">');
+    H.push("<head>");
+    H.push('<meta http-equiv="Content-Type" content="text/html; charset=utf-8">');
+    H.push("<title>" + esc(S.title) + " " + kstDate(t) + "</title>");
+    H.push("<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom><w:DoNotOptimizeForBrowser/></w:WordDocument></xml><![endif]-->");
+    H.push("<style>");
+    H.push("@page WordSection1{size:210mm 297mm;margin:12mm 14mm 11mm 14mm;mso-page-orientation:portrait;mso-header-margin:8mm;mso-footer-margin:8mm;mso-paper-source:0}");
+    H.push("div.WordSection1{page:WordSection1}");
+    H.push("body{font-family:'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo','Noto Sans KR',sans-serif;font-size:8.4pt;line-height:1.42;color:#292524;margin:0}");
+    H.push("p{margin:0 0 3.5pt}");
+    H.push("h1{font-family:'Batang','바탕','Nanum Myeongjo',serif;font-size:16.5pt;font-weight:bold;letter-spacing:-.6pt;margin:1pt 0 2pt;line-height:1.25;color:#1c1917}");
+    H.push("h2{font-family:'Batang','바탕',serif;font-size:9.4pt;font-weight:bold;margin:8pt 0 3.5pt;padding-bottom:1.5pt;border-bottom:0.8pt solid #9a5b3c;color:#1c1917}");
+    H.push(".kicker{font-family:Consolas,monospace;font-size:7.4pt;letter-spacing:.9pt;color:#9a5b3c;margin:0 0 1pt}");
+    H.push(".sub{font-size:8pt;color:#57534e;margin:0 0 5pt}");
+    H.push(".rule{border-top:1.2pt solid #1c1917;margin:0 0 6pt;height:0;font-size:0;line-height:0}");
+    H.push(".meta{font-family:Consolas,monospace;font-size:6.8pt;color:#57534e;line-height:1.5;margin:0 0 5pt}");
+    H.push(".cap{font-size:7pt;color:#78716c;margin:0 0 2pt}");
+    H.push(".note{font-size:7.2pt;color:#57534e;line-height:1.5;margin:0 0 2.5pt}");
+    H.push(".cite{font-size:7.4pt;color:#292524;background:#faf8f5;border:0.5pt solid #e8e5e1;padding:3pt 4pt;line-height:1.45;margin:0 0 2.5pt}");
+    H.push(".foot{font-size:6.6pt;color:#78716c;margin-top:6pt;padding-top:3pt;border-top:0.5pt solid #d4d0cb;line-height:1.45}");
+    H.push("@media screen{body{padding:12mm 14mm;max-width:210mm;margin:0 auto;box-sizing:border-box;background:#fff;min-height:297mm}}");
+    H.push("</style></head>");
+    H.push('<body lang="' + (en ? "EN" : "KO") + '"><div class="WordSection1">');
+
+    H.push('<p class="kicker">' + esc(S.kicker) + "</p>");
+    H.push("<h1>" + esc(S.title) + "</h1>");
+    H.push('<p class="sub">' + S.sub.split("{n}").join(String(n)).split("{all}").join(String(all)) + (narrowed ? S.subCond : "") + "</p>");
+    H.push('<p class="meta">' + esc(S.docNo) + " " + docNo + " · " + esc(S.stamp) + " " + esc(stamp) + " · " + esc(S.basis) + " " + esc(S.basisVal) + " · " + esc(S.langF) + " " + esc(S.langVal) + "</p>");
+    H.push('<p class="meta">' + esc(S.condLine.split("{cond}").join(cond)) + "</p>");
+    H.push('<div class="rule"></div>');
+
+    /* 핵심 수치 4칸 */
+    var statCell = function(v, u, k){
+      return '<td style="width:25%;border:0.5pt solid #e8e5e1;background:#faf8f5;padding:4pt 5pt 3.5pt;vertical-align:top">' +
+        '<p style="margin:0;font-family:Consolas,monospace;font-size:14.5pt;font-weight:bold;line-height:1.1;color:#1c1917">' + v + '<span style="font-size:7.4pt;font-weight:normal;color:#78716c;margin-left:2pt">' + u + "</span></p>" +
+        '<p style="margin:2pt 0 0;font-size:6.8pt;letter-spacing:.02em;color:#57534e">' + esc(k) + "</p></td>";
+    };
+    H.push('<table cellspacing="0" cellpadding="0" style="width:100%;border-collapse:separate;border-spacing:2pt 0;table-layout:fixed;margin:0 0 5pt"><tr>' +
+      statCell(n, S.unitN, S.statN) + statCell(phases.length, S.unitPhase, S.statPhase) +
+      statCell(majors.length, S.unitMajor, S.statMajor) +
+      statCell(ttop.top ? ttop.max : (ttop.kinds ? ttop.kinds : 0), S.unitTopicUnit, ttop.top ? (S.statTopic + (en ? " · " : " · ") + typeLabel(ttop.top)) : S.statTopic) + "</tr></table>");
+
+    H.push("<h2>" + esc(S.s1) + "</h2>");
+    H.push('<p class="cap">' + esc(S.capShare.split("{n}").join(String(n))) + "</p>");
+    H.push('<table cellspacing="0" cellpadding="0" style="width:100%;border-collapse:collapse;table-layout:fixed"><colgroup><col style="width:15%"><col style="width:8%"><col style="width:9%"><col style="width:20%"><col style="width:48%"></colgroup>' +
+      "<tr>" +
+      '<th style="border:0.5pt solid #a9a19a;background:#f0ece6;padding:2pt 3.5pt;font-size:7pt;font-weight:bold;color:#1c1917">' + esc(S.thEra) + "</th>" +
+      '<th style="border:0.5pt solid #a9a19a;background:#f0ece6;padding:2pt;font-size:7pt;font-weight:bold;color:#1c1917">' + esc(S.thCount) + "</th>" +
+      '<th style="border:0.5pt solid #a9a19a;background:#f0ece6;padding:2pt;font-size:7pt;font-weight:bold;color:#1c1917">' + esc(S.thShare) + "</th>" +
+      '<th style="border:0.5pt solid #a9a19a;background:#f0ece6;padding:2pt;font-size:7pt;font-weight:bold;color:#1c1917">' + esc(S.thTop) + "</th>" +
+      '<th style="border:0.5pt solid #a9a19a;background:#f0ece6;padding:2pt;font-size:7pt;font-weight:bold;color:#1c1917">' + esc(S.thMark) + "</th></tr>" +
+      eraRows + "</table>");
+    H.push('<p class="cap" style="margin-top:2.5pt">' + esc(S.phaseLine.split("{list}").join(phaseLine)) + "</p>");
+
+    H.push("<h2>" + esc(S.s2) + "</h2>");
+    H.push('<p class="cap">' + esc(S.capMile.split("{n}").join(String(pick.length))) + "</p>");
+    H.push('<table cellspacing="0" cellpadding="0" style="width:100%;border-collapse:collapse;table-layout:fixed"><colgroup><col style="width:15%"><col style="width:18%"><col style="width:67%"></colgroup>' + mileRows + "</table>");
+
+    H.push("<h2>" + esc(S.s3) + "</h2>");
+    H.push('<p class="note">' + [read1, read2, read3].filter(Boolean).map(esc).join("<br>") + "</p>");
+
+    H.push("<h2>" + esc(S.s4) + "</h2>");
+    H.push('<p class="cite"><b>' + esc(S.citeLabel) + ".</b> " + esc(cite) + "</p>");
+    H.push('<p class="note">' + esc(S.citeNote) + "</p>");
+
+    H.push("<h2>" + esc(S.s5) + "</h2>");
+    H.push('<p class="note">' + [S.lim1, S.lim2, S.lim3, S.lim4].map(function(x, i){ return (en ? "(" + (i + 1) + ") " : "①②③④".charAt(i) + " ") + x; }).map(esc).join("<br>") + "</p>");
+
+    H.push('<p class="foot">' + esc(S.foot.split("{docNo}").join(docNo).split("{stamp}").join(stamp)) + "</p>");
+    H.push("</div>");
+    H.push("</body></html>");
+
+    var name = S.file + "-" + kstDate(t) + "-" + (narrowed ? S.filtered : S.all) + "-" + n + S.unit + ".doc";
+    return { html: H.join("\r\n"), name: name, docNo: docNo, stamp: stamp, count: n };
+  }
+
+  function downloadBriefDoc(list, narrowed){
+    if(!list.length) return null;
+    var built = buildBriefDoc(list, narrowed);
+    var blob = new Blob([built.html], {type: "application/msword;charset=utf-8"});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url; a.download = built.name; a.style.display = "none";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
+    return built;
+  }
+  if(briefBtn) briefBtn.addEventListener("click", function(){
+    var built = downloadBriefDoc(filtered(), hasFilter());
+    if(!built) return;
+    briefBtn.classList.add("done");
+    if(briefLabelEl) briefLabelEl.textContent = T("briefDone");
+    setTimeout(function(){ briefBtn.classList.remove("done"); if(briefLabelEl) briefLabelEl.textContent = T("briefLabel"); }, 1900);
+  });
+
   var orgDoc = document.getElementById("orgDoc");
   if(orgDoc) orgDoc.addEventListener("click", function(){
     var built = downloadDoc(TL, false);
     if(!built) return;
     var prev = orgDoc.innerHTML;
     orgDoc.classList.add("done");
-    orgDoc.textContent = "✓ 전체 " + TL.length + "건 보고서";
+    orgDoc.textContent = T("orgDocDone", {n: TL.length});
     setTimeout(function(){ orgDoc.classList.remove("done"); orgDoc.innerHTML = prev; }, 1900);
   });
 
@@ -4842,6 +5178,10 @@
     document.querySelectorAll("[data-en-placeholder]").forEach(function(el){
       if(el.dataset.koPlaceholder === undefined) el.dataset.koPlaceholder = el.getAttribute("placeholder") || "";
       el.setAttribute("placeholder", l === "en" ? el.dataset.enPlaceholder : el.dataset.koPlaceholder);
+    });
+    document.querySelectorAll("[data-en-alt]").forEach(function(el){
+      if(el.dataset.koAlt === undefined) el.dataset.koAlt = el.getAttribute("alt") || "";
+      el.setAttribute("alt", l === "en" ? el.dataset.enAlt : el.dataset.koAlt);
     });
     document.title = TITLES[l];
     var md = document.querySelector('meta[name="description"]');
