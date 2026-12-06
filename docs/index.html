@@ -3378,6 +3378,7 @@
       condNone: "전체 — 조건 없음",
       statN: "수록 건수", statPhase: "단계", statMajor: "주요 기록", statTopic: "최다 주제",
       phaseLine: "단계별 — {list}",
+      topicLine: "주제별 — {list}",
       unitN: "건", unitPhase: "개", unitMajor: "건", unitTopicUnit: "건",
       s1: "1. 연대별 분포", s2: "2. 주요 이정표", s3: "3. 한 줄 해석", s4: "4. 인용·출처", s5: "5. 확인 사항",
       thEra: "연대", thCount: "건수", thShare: "비중", thTop: "최다 주제", thMark: "대표 기록",
@@ -3404,6 +3405,7 @@
       condNone: "All records — no filter",
       statN: "Records", statPhase: "Phases", statMajor: "Major records", statTopic: "Leading topic",
       phaseLine: "By phase — {list}",
+      topicLine: "By topic — {list}",
       unitN: "", unitPhase: "", unitMajor: "", unitTopicUnit: "",
       s1: "1. Records by era", s2: "2. Milestones", s3: "3. Reading in brief", s4: "4. Citation and source", s5: "5. Limits",
       thEra: "Era", thCount: "Records", thShare: "Share", thTop: "Leading topic", thMark: "Representative record",
@@ -3516,6 +3518,9 @@
     var phaseLine = PHASES.map(function(ph, i){
       return (en ? "P" + ph.id : ph.id + "단계") + " " + phaseCounts[i];
     }).join(" · ");
+    var topicLine = TYPES.filter(function(x){ return typeCount[x.id] > 0; }).map(function(x){
+      return typeLabel(x) + " " + typeCount[x.id];
+    }).join(" · ");
 
     var H = [];
     H.push("\uFEFF<!DOCTYPE html>");
@@ -3572,6 +3577,7 @@
       '<th style="border:0.5pt solid #a9a19a;background:#f0ece6;padding:2pt;font-size:7pt;font-weight:bold;color:#1c1917">' + esc(S.thMark) + "</th></tr>" +
       eraRows + "</table>");
     H.push('<p class="cap" style="margin-top:2.5pt">' + esc(S.phaseLine.split("{list}").join(phaseLine)) + "</p>");
+    H.push('<p class="cap" style="margin-top:1pt">' + esc(S.topicLine.split("{list}").join(topicLine || S.dash)) + "</p>");
 
     H.push("<h2>" + esc(S.s2) + "</h2>");
     H.push('<p class="cap">' + esc(S.capMile.split("{n}").join(String(pick.length))) + "</p>");
