@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#faf9f7">
 <title>은평구시설관리공단 기관변천사 — 인터랙티브 웹사이트 쇼케이스</title>
 <meta name="description" content="은평구시설관리공단 20년의 기관변천사를 스크롤 서사와 타임라인으로 담은 인터랙티브 웹사이트. 연혁 24건·5단계·역대 이사장·사업현황을 한눈에.">
 <link rel="canonical" href="https://changgi.github.io/project-eun/">
@@ -17,6 +18,8 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600&display=swap">
 <style>
+html,body{touch-action:manipulation}
+
   :root{
     --paper:#faf9f7; --paper2:#f5f3f0; --paper3:#ece9e4;
     --ink:#1c1917; --ink2:#292524; --body:#44403c; --muted:#78716c; --soft:#a8a29e;
@@ -826,7 +829,7 @@
   .sp-range input[type=range]::-moz-range-track{height:44px;background:transparent;border:0}
   .sp-range input[type=range]::-moz-range-thumb{pointer-events:auto;width:18px;height:18px;border-radius:50%;background:#fff;
     border:2px solid var(--copper);box-shadow:0 1px 3px rgba(28,25,23,.28);cursor:grab}
-  .sp-range input[type=range]:focus{outline:none}
+  .sp-range input[type=range]:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:10px}
   .sp-range input[type=range]:focus-visible::-webkit-slider-thumb{outline:2px solid var(--ink);outline-offset:2px;box-shadow:0 0 0 5px rgba(154,91,60,.22)}
   .sp-range input[type=range]:focus-visible::-moz-range-thumb{outline:2px solid var(--ink);outline-offset:2px}
   .sp-scale{display:flex;justify-content:space-between;padding:0 4px;margin:-6px 0 9px;
