@@ -79,7 +79,8 @@ useLayoutEffect(() => {
 
 - 모든 섹션은 시맨틱 태그(`section`, `ol`, `figure`)로 구성했습니다.
 - 모션은 `prefers-reduced-motion`에서 끌 수 있어야 합니다. GSAP 호출을 조건부로 감싸는 것이 다음 과제입니다(현재 일부만 적용).
-- 탭 UI는 `aria-selected`·키보드 이동을 지원하지 않습니다. 접근성 보강 시 `role="tablist"`로 바꾸는 것이 우선입니다.
+- **연혁 연도 축**(`#axis`, 2026-12-07) — 점 하나가 연혁 한 건입니다. 24개 점은 로빙 탭인덱스(첫 점만 `tabindex=0`)로 묶여 있어 `Tab` 한 번으로 축에 들어오고, `←/→`·`Home/End`로 점을 옮긴 뒤 `Enter/Space`로 해당 연혁 카드로 이동합니다. 이동하면 `#axisLive`(aria-live=polite)가 “날짜 제목 로 이동했습니다”를 읽어 주고, 그 점에 `aria-current="true"`가 붙습니다. 점의 시각 크기(9px)는 그대로 두고 `::before`로 히트 영역을 사방 8px 넓혀(≈25×25) WCAG 2.5.8 최소 타깃을 만족합니다. 모바일에서는 이미 44×44입니다.
+- **단계·연대·주제 필터**는 `aria-pressed` 토글 버튼 그룹(`role="group"`)입니다. Next.js 쇼케이스의 `TimelineSection` 단계 탭은 2026-12-07부터 `role="tablist"`·`aria-selected`·`←/→·Home/End` 이동을 지원합니다.
 
 ## 7. 배포
 
@@ -125,4 +126,4 @@ GitHub Pages는 별도 경로입니다. `main` 브랜치의 `/docs`를 그대로
 
 1. 사이트의 타임라인은 한 번에 한 단계(5건)만 보여 줍니다. 전체 24건을 훑는 보기(누적 타임라인)를 추가하면 변천의 밀도를 더 잘 보여 줄 수 있습니다. — 쇼케이스 페이지의 타임라인 프리뷰가 이 방식의 예시입니다.
 2. 외부 이미지(efmc.or.kr) 의존. 저장소 내부로 옮기면 외부 변경에 영향받지 않습니다.
-3. 단계 탭의 접근성(`role="tablist"`·키보드 이동)과 GSAP 모션의 `prefers-reduced-motion` 전면 적용.
+3. GSAP 모션의 `prefers-reduced-motion` 전면 적용(현재 일부) — 축·탭 키보드 이동은 2026-12-07 반영.
