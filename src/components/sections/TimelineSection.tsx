@@ -70,15 +70,37 @@ export default function TimelineSection() {
           </h2>
         </div>
 
-        {/* Phase Filters — text tab style */}
-        <div className="flex flex-wrap gap-6 mb-14 border-b border-surface-border">
+        {/* Phase Filters — text tab style (키보드 ←/→ · Home/End 지원) */}
+        <div
+          role="tablist"
+          aria-label="연혁 단계"
+          className="flex flex-wrap gap-6 mb-14 border-b border-surface-border"
+          onKeyDown={(e) => {
+            const keys = ['ArrowLeft', 'ArrowRight', 'Home', 'End'];
+            if (!keys.includes(e.key)) return;
+            e.preventDefault();
+            const idx = phases.findIndex((p) => p.id === activePhase);
+            let next = idx;
+            if (e.key === 'ArrowLeft') next = (idx - 1 + phases.length) % phases.length;
+            if (e.key === 'ArrowRight') next = (idx + 1) % phases.length;
+            if (e.key === 'Home') next = 0;
+            if (e.key === 'End') next = phases.length - 1;
+            setActivePhase(phases[next].id);
+            document.getElementById(`timeline-tab-${phases[next].id}`)?.focus();
+          }}
+        >
           {phases.map((phase) => {
             const isActive = activePhase === phase.id;
             return (
               <button
                 key={phase.id}
+                id={`timeline-tab-${phase.id}`}
+                role="tab"
+                aria-selected={isActive}
+                aria-controls="timeline-panel"
+                tabIndex={isActive ? 0 : -1}
                 onClick={() => setActivePhase(phase.id)}
-                className="relative pb-3 text-[13px] font-medium transition-colors duration-200"
+                className="relative pb-3 text-[13px] font-medium transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#222222]"
                 style={{
                   color: isActive ? '#222222' : '#999999',
                 }}
@@ -98,7 +120,13 @@ export default function TimelineSection() {
         </div>
 
         {/* Timeline */}
-        <div className="relative max-w-3xl">
+        <div
+          id="timeline-panel"
+          role="tabpanel"
+          aria-labelledby={`timeline-tab-${activePhase}`}
+          tabIndex={0}
+          className="relative max-w-3xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#222222]"
+        >
           {/* Vertical line */}
           <div className="absolute left-0 top-0 bottom-0 w-px bg-surface-border" />
 
