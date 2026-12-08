@@ -9,7 +9,11 @@
 <link rel="canonical" href="https://project-eun.archives.ai.kr/">
 <meta property="og:title" content="은평구시설관리공단 기관변천사">
 <meta property="og:description" content="주차장·체육시설·공공시설 관리를 넘어 구민의 일상을 함께한 20년의 발자취 — 인터랙티브 기관변천사">
-<meta property="og:image" content="https://project-eun.archives.ai.kr/assets/hero.jpg">
+<meta property="og:image" content="https://project-eun.archives.ai.kr/assets/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="은평구시설관리공단 기관변천사 — 20년 연혁 타임라인">
 <meta property="og:url" content="https://project-eun.archives.ai.kr/">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231c1917'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' fill='%23faf9f7' text-anchor='middle'%3E%EC%9D%80%3C/text%3E%3C/svg%3E">
@@ -895,6 +899,20 @@ html,body{touch-action:manipulation}
     .tb th,.tb td{padding:7px 6px}
   }
 
+  /* 🔗 G1 허브 연계 — ?q= 로 넘어온 검색어를 3도구(법령 챗봇·보존기간·NARA)로 잇는다 */
+  .xhand{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 0;padding:12px 14px;
+    border:1px dashed var(--line2);border-radius:10px;background:var(--paper2)}
+  .xhand[hidden]{display:none}
+  .xhand .xhand-k{display:inline-flex;flex-wrap:wrap;gap:5px;align-items:baseline;font-size:12.5px;
+    color:var(--muted);letter-spacing:-.01em}
+  .xhand .xhand-q{font-family:var(--mono);font-size:12px;color:var(--ink);letter-spacing:0}
+  .xhand a{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--line2);
+    border-radius:999px;background:#fff;color:var(--ink);font-size:13px;font-weight:600;text-decoration:none;
+    transition:border-color .18s,background-color .18s,color .18s}
+  .xhand a:hover,.xhand a:focus-visible{border-color:var(--copper);background:var(--copper-t);color:var(--copper-d)}
+  @media (max-width:700px){.xhand{padding:10px 12px}.xhand a{font-size:12.5px;padding:7px 12px}}
+  @media (prefers-reduced-motion:reduce){.xhand a{transition:none}}
+
 </style>
 <meta name="twitter:card" content="summary_large_image">
 </head>
@@ -1116,6 +1134,13 @@ html,body{touch-action:manipulation}
         <div class="ts-group" id="typeChips" role="group" aria-label="주제·유형 필터" data-en-aria="Topic and type filter"><span class="lbl" data-en="Topic">🏷️ 주제</span></div>
       </div>
       <p class="ts-live" id="tlLive" aria-live="polite">전체 <b>24건</b> · 5단계<span class="sep">·</span>연도 슬라이더 · 주제·유형 5종 · 기관·인물·법령 키워드 · UTF-8 BOM CSV · 비교표 · .doc · .ics · .bib/.ris · .zip<span class="ts-hint"><kbd>/</kbd> 검색 · <kbd>Esc</kbd> 지우기</span></p>
+    </div>
+
+    <div class="xhand" id="tlXhand" hidden>
+      <span class="xhand-k"><span data-en="🔗 Continue with this query">🔗 이어서 분석하기</span> <b class="xhand-q" id="tlXq"></b></span>
+      <a id="tlXlaw" href="https://archives-law-chatbot.onrender.com/" target="_blank" rel="noopener" data-en="⚖️ Law &amp; statute chatbot ↗">⚖️ 법령·조문 챗봇 ↗</a>
+      <a id="tlXbm" href="https://archive-bm-tools-web.archives.ai.kr/promo/" target="_blank" rel="noopener" data-en="⏱️ Retention check ↗">⏱️ 보존기간 판정 ↗</a>
+      <a id="tlXnara" href="https://nara-ai-project.archives.ai.kr/" target="_blank" rel="noopener" data-en="🏛️ NARA case search ↗">🏛️ NARA 사례 검색 ↗</a>
     </div>
 
     <div class="tl-empty" id="tlEmpty" hidden>
@@ -1962,19 +1987,25 @@ html,body{touch-action:manipulation}
     tdBar.innerHTML = "";
     counts.forEach(function(n, i){
       var y = ERAS[i].y, on = state.era === y;
-      var b = document.createElement("button");
-      b.type = "button";
+      /* 0건 구간은 누를 것이 없으므로 단추가 아니라 장식(span)으로 그린다 — 3px 단추는 44px 터치 기준을 깨고,
+         스크린리더에도 누를 수 없는 단추로 읽히면 혼란만 준다. 연대 이름·0건은 아래 범례가 그대로 알린다. */
+      var b = document.createElement(n ? "button" : "span");
+      if(n) b.type = "button";
       b.className = "td-seg" + (on ? " on" : "");
       b.style.background = ERA_COLORS[i];
       b.style.color = ERA_INK[i];
       b.style.flexGrow = String(n);
       b.dataset.era = String(y);
       b.dataset.zero = n ? "0" : "1";
-      b.setAttribute("aria-pressed", on ? "true" : "false");
-      b.setAttribute("aria-label", ERAS[i].label + " " + T("nRec", {n: n}) + " " + pctText(n, total));
-      b.title = ERAS[i].label + " · " + T("nRec", {n: n}) + " (" + pctText(n, total) + ")" + (n ? (lang === "en" ? " — click to see this era only" : " — 눌러 이 연대만 보기") : "");
-      b.innerHTML = n ? "<span>" + n + "</span>" : "";
-      b.addEventListener("click", function(){ setEra(state.era === y ? 0 : y); });
+      if(n){
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+        b.setAttribute("aria-label", ERAS[i].label + " " + T("nRec", {n: n}) + " " + pctText(n, total));
+        b.title = ERAS[i].label + " · " + T("nRec", {n: n}) + " (" + pctText(n, total) + ")" + (lang === "en" ? " — click to see this era only" : " — 눌러 이 연대만 보기");
+        b.innerHTML = "<span>" + n + "</span>";
+        b.addEventListener("click", function(){ setEra(state.era === y ? 0 : y); });
+      } else {
+        b.setAttribute("aria-hidden", "true");
+      }
       tdBar.appendChild(b);
     });
     if(tdLegend){
@@ -2657,6 +2688,7 @@ html,body{touch-action:manipulation}
         '<span class="ts-hint"><kbd>/</kbd> ' + (lang === "en" ? "search · <kbd>Esc</kbd> to clear" : "검색 · <kbd>Esc</kbd> 지우기") + '</span>';
     }
     renderCompare();
+    syncHandoff();
   }
 
   function setPhase(p){ state.phase = p; update(); }
@@ -2690,6 +2722,27 @@ html,body{touch-action:manipulation}
     state.era = 0; state.phase = 0; state.type = "";
     state.from = SPAN_MIN; state.to = SPAN_MAX;
     update();
+  }
+
+  /* ── 🔗 G1 허브 연계 ───────────────────────────────────────────────────────
+     계약: ?q=<검색어> — 3도구(법령 챗봇 · 보존기간 판정기 · NARA-AI)도 같은 ?q= 를 받는다.
+     검색어는 textContent 로만 쓰고 href 는 encodeURIComponent 로 만든다. 값이 없으면 상자는 숨는다. */
+  var XH = { law: "https://archives-law-chatbot.onrender.com/",
+             bm: "https://archive-bm-tools-web.archives.ai.kr/promo/",
+             nara: "https://nara-ai-project.archives.ai.kr/" };
+  var xhEl = document.getElementById("tlXhand");
+  var xhQ = document.getElementById("tlXq");
+  function xhHref(base, q){ return base + (base.indexOf("?") >= 0 ? "&" : "?") + "q=" + encodeURIComponent(q); }
+  function syncHandoff(){
+    if(!xhEl) return;
+    var q = state.q.trim();
+    xhEl.hidden = !q;
+    if(!q) return;
+    if(xhQ) xhQ.textContent = "\u201c" + q + "\u201d";
+    [["tlXlaw", "law"], ["tlXbm", "bm"], ["tlXnara", "nara"]].forEach(function(p){
+      var a = document.getElementById(p[0]);
+      if(a) a.setAttribute("href", xhHref(XH[p[1]], q));
+    });
   }
 
   if(queryEl){
@@ -5278,6 +5331,20 @@ html,body{touch-action:manipulation}
   }catch(e){}
   setLang(initLang, false);
 
+  /* 🔗 ?q= — 다른 기록관리 도구에서 넘어온 검색어로 연혁을 바로 좁힌다 (없으면 그대로) */
+  try{
+    var inQ = (new URLSearchParams(location.search).get("q") || "")
+      .replace(/[\u0000-\u001f\u007f]+/g, " ").replace(/\s+/g, " ").trim().slice(0, 120);
+    if(inQ){
+      setQuery(inQ);
+      var tsEl = document.getElementById("timeline-search");
+      if(tsEl && tsEl.getBoundingClientRect){
+        var y = tsEl.getBoundingClientRect().top + (window.pageYOffset || 0) - 96;
+        window.scrollTo({ top: y > 0 ? y : 0, behavior: "instant" });
+      }
+    }
+  }catch(e){ /* 잘못된 URL·옛 브라우저: 기본 화면 그대로 */ }
+
   /* 인용 URL(#rec-N)로 들어오면 그 레코드로 이동 */
   try{
     var hm = /^#rec-(\d+)$/.exec(String(location.hash || ""));
@@ -5288,5 +5355,6 @@ html,body{touch-action:manipulation}
   }catch(e){}
 })();
 </script>
+<script src="https://changgi.archives.ai.kr/hub/hub-nav.js" data-group="g1" defer></script>
 </body>
 </html>
