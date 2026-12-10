@@ -108,7 +108,7 @@ export default function BusinessSection() {
                       transition={{ delay: i * 0.05 }}
                       className="flex items-center gap-4 py-4 first:pt-0 last:pb-0"
                     >
-                      <span className="text-xl flex-shrink-0 w-8 text-center">{item.icon}</span>
+                      <span className="font-mono text-[11px] tracking-[0.12em] text-brand-muted flex-shrink-0 w-8">{String(i + 1).padStart(2, '0')}</span>
                       <span className="text-[15px] font-medium text-brand">
                         {item.name}
                       </span>

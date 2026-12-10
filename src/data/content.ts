@@ -14,7 +14,6 @@ export interface HeroData {
 }
 
 export interface OverviewItem {
-  icon: string;
   title: string;
   description: string;
 }
@@ -41,7 +40,6 @@ export interface Leader {
 }
 
 export interface BusinessItem {
-  icon: string;
   name: string;
 }
 
@@ -92,10 +90,10 @@ export const heroData: HeroData = {
 };
 
 export const overviewData: OverviewItem[] = [
-  { icon: "\u{1F3DB}\uFE0F", title: "설립 근거", description: "서울특별시 은평구 시설관리공단 설치 및 운영에 관한 조례 (2005.8.10 제정)" },
-  { icon: "\u{1F4C5}", title: "법인 설립", description: "2006년 8월 22일 법인 설립 등기 완료, 자본금 5억 원" },
-  { icon: "\u{1F4CD}", title: "현재 위치", description: "서울특별시 은평구 통일로 684, 미래청 4층 (서울혁신파크)" },
-  { icon: "\u{1F310}", title: "홈페이지", description: "efmc.or.kr — 주차, 체육, 시설관리 통합 서비스 제공" },
+  { title: "설립 근거", description: "서울특별시 은평구 시설관리공단 설치 및 운영에 관한 조례 (2005.8.10 제정)" },
+  { title: "법인 설립", description: "2006년 8월 22일 법인 설립 등기 완료, 자본금 5억 원" },
+  { title: "현재 위치", description: "서울특별시 은평구 통일로 684, 미래청 4층 (서울혁신파크)" },
+  { title: "홈페이지", description: "efmc.or.kr — 주차, 체육, 시설관리 통합 서비스 제공" },
 ];
 
 export const phases: Phase[] = [
@@ -155,37 +153,37 @@ export const leadersData: Leader[] = [
 export const businessTabs: BusinessTab[] = [
   {
     id: "parking",
-    label: "\u{1F697} 주차사업",
+    label: "주차사업",
     items: [
-      { icon: "\u{1F17F}\uFE0F", name: "공영주차장 직영 8개소" },
-      { icon: "\u{1F464}", name: "민간위탁 주차장 3개소" },
-      { icon: "\u{1F4CA}", name: "총 1,271면 운영" },
-      { icon: "\u{1F3E0}", name: "거주자우선주차구획 사업" },
+      { name: "공영주차장 직영 8개소" },
+      { name: "민간위탁 주차장 3개소" },
+      { name: "총 1,271면 운영" },
+      { name: "거주자우선주차구획 사업" },
     ],
   },
   {
     id: "sports",
-    label: "\u26BD 체육사업",
+    label: "체육사업",
     items: [
-      { icon: "\u{1F3CA}", name: "은평구민체육센터" },
-      { icon: "\u26BD", name: "은평구립축구장" },
-      { icon: "\u{1F3C0}", name: "은평다목적체육관" },
-      { icon: "\u{1F3BE}", name: "은평구립테니스장" },
-      { icon: "\u{1F3CA}", name: "은평 청여울수영장" },
-      { icon: "\u{1F9D7}", name: "은평인공암벽장 / 익스트림은평 (2025 신규)" },
+      { name: "은평구민체육센터" },
+      { name: "은평구립축구장" },
+      { name: "은평다목적체육관" },
+      { name: "은평구립테니스장" },
+      { name: "은평 청여울수영장" },
+      { name: "은평인공암벽장 / 익스트림은평 (2025 신규)" },
     ],
   },
   {
     id: "facility",
-    label: "\u{1F3D7}\uFE0F 시설관리",
+    label: "시설관리",
     items: [
-      { icon: "\u{1F3DB}\uFE0F", name: "은평구청사 \u00B7 구의회 환경관리" },
-      { icon: "\u{1F3E5}", name: "보건소(보건지소) 환경관리" },
-      { icon: "\u{1F3EF}", name: "은평역사한옥박물관 환경관리" },
-      { icon: "\u{1F333}", name: "불광천 \u00B7 어린이공원 \u00B7 마을마당 관리" },
-      { icon: "\u{1F4A7}", name: "은평뉴타운 실개천 \u00B7 교통섬 관리" },
-      { icon: "\u267B\uFE0F", name: "자원업사이클링 사업" },
-      { icon: "\u{1F468}\u200D\u{1F469}\u200D\u{1F467}", name: "구립경로당 시설 관리" },
+      { name: "은평구청사 \u00B7 구의회 환경관리" },
+      { name: "보건소(보건지소) 환경관리" },
+      { name: "은평역사한옥박물관 환경관리" },
+      { name: "불광천 \u00B7 어린이공원 \u00B7 마을마당 관리" },
+      { name: "은평뉴타운 실개천 \u00B7 교통섬 관리" },
+      { name: "자원업사이클링 사업" },
+      { name: "구립경로당 시설 관리" },
     ],
   },
 ];
@@ -204,16 +202,16 @@ export interface GalleryItem {
 }
 
 export const galleryData: GalleryItem[] = [
-  { src: 'https://efmc.or.kr/File/Download/95e2dfbb02ea3b23b2d847cf8d2d7885', alt: '은평구민체육센터 외관', title: '체육센터 외관' },
-  { src: 'https://efmc.or.kr/File/Download/6a260f97b8a6874aa8f8dbf7ed9833a8', alt: '은평구민체육센터 내부', title: '체육센터 내부' },
-  { src: 'https://efmc.or.kr/File/Download/42897bbcbbb13b948270c1df72ac9e4e', alt: '수영장 외관', title: '수영장 외관' },
-  { src: 'https://efmc.or.kr/File/Download/c6fb41110b16635bbcd0bd799c38dfb0', alt: '수영장 내부', title: '수영장 내부' },
-  { src: 'https://efmc.or.kr/File/Download/358577b4ad4451c28b1cd34719310782', alt: '축구장', title: '은평구립축구장' },
-  { src: 'https://efmc.or.kr/File/Download/8a791bac5351c7e016e659482f3df97e', alt: '인공암벽장', title: '인공암벽장' },
-  { src: 'https://efmc.or.kr/File/Download/e1af166151aada73128990d196be7d52', alt: '익스트림은평 실내', title: '익스트림은평' },
-  { src: 'https://efmc.or.kr/File/Download/3c522b641dd7bd62b6abe919e617c5af', alt: '클라이밍 파노라마', title: '클라이밍 파노라마' },
-  { src: 'https://efmc.or.kr/File/Download/15625f0d0b93d6f122e09e48ab536a64', alt: '캠핑장 전경', title: '캠핑장 전경' },
-  { src: 'https://efmc.or.kr/File/Download/6093a20a46fefd2668d3e399c1216da1', alt: '야외 클라이밍', title: '야외 클라이밍' },
+  { src: '/assets/gallery/95e2dfbb02ea.jpg', alt: '은평구민체육센터 외관', title: '체육센터 외관' },
+  { src: '/assets/gallery/6a260f97b8a6.jpg', alt: '은평구민체육센터 내부', title: '체육센터 내부' },
+  { src: '/assets/gallery/42897bbcbbb1.jpg', alt: '수영장 외관', title: '수영장 외관' },
+  { src: '/assets/gallery/c6fb41110b16.jpg', alt: '수영장 내부', title: '수영장 내부' },
+  { src: '/assets/gallery/358577b4ad44.jpg', alt: '축구장', title: '은평구립축구장' },
+  { src: '/assets/gallery/8a791bac5351.jpg', alt: '인공암벽장', title: '인공암벽장' },
+  { src: '/assets/gallery/e1af166151aa.jpg', alt: '익스트림은평 실내', title: '익스트림은평' },
+  { src: '/assets/gallery/3c522b641dd7.jpg', alt: '클라이밍 파노라마', title: '클라이밍 파노라마' },
+  { src: '/assets/gallery/15625f0d0b93.jpg', alt: '캠핑장 전경', title: '캠핑장 전경' },
+  { src: '/assets/gallery/6093a20a46fe.jpg', alt: '야외 클라이밍', title: '야외 클라이밍' },
 ];
 
 export const footerData: FooterData = {
