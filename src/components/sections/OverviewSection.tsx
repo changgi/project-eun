@@ -76,7 +76,7 @@ export default function OverviewSection() {
 
                 {/* Content */}
                 <div className="relative z-10 flex flex-col justify-end h-full p-7 lg:p-9">
-                  <span className="text-2xl mb-3">{item.icon}</span>
+                  <span className="font-mono text-[11px] tracking-[0.16em] text-white/60 mb-3">{String(i + 1).padStart(2, '0')}</span>
                   <h3 className="text-lg font-medium text-white mb-1.5">
                     {item.title}
                   </h3>
