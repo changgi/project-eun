@@ -18,7 +18,7 @@ export default function FeaturesSection() {
         gsap.from(headerRef.current.children, {
           opacity: 0,
           y: 40,
-          duration: 0.7,
+          duration: 0.35,
           stagger: 0.1,
           ease: 'power3.out',
           scrollTrigger: {
@@ -89,7 +89,7 @@ export default function FeaturesSection() {
               </span>
             </div>
 
-            <div key={activeIndex} className="transition-opacity duration-500">
+            <div key={activeIndex} className="transition-opacity duration-300">
               <h3 className="heading-serif text-2xl sm:text-3xl text-brand mb-4 leading-snug">
                 {currentFeature.title}
               </h3>
@@ -103,7 +103,7 @@ export default function FeaturesSection() {
               {featuresData.map((_, i) => (
                 <div
                   key={i}
-                  className="h-1 transition-[width,background-color] duration-200"
+                  className="h-1 transition-[background-color] duration-200"
                   style={{
                     width: i === activeIndex ? '32px' : '8px',
                     backgroundColor: i === activeIndex ? '#222222' : '#e0ddd8',

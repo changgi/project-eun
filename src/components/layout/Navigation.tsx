@@ -80,7 +80,7 @@ export default function Navigation() {
           {/* Logo */}
           <button
             onClick={() => gsap.to(window, { scrollTo: { y: 0 }, duration: 1.2, ease: 'power2.inOut' })}
-            className="heading-serif text-[15px] transition-colors duration-300"
+            className="heading-serif text-[15px] transition-colors duration-300 flex items-center min-h-11"
             style={{ color: useWhite ? '#ffffff' : '#222222' }}
           >
             은평구시설관리공단
@@ -128,22 +128,22 @@ export default function Navigation() {
 
           {/* Mobile hamburger */}
           <button
-            className="md:hidden w-6 h-5 relative z-[101]"
+            className="md:hidden w-11 h-11 -mr-2.5 relative z-[101] flex items-center justify-center"
             onClick={() => setMenuOpen(!menuOpen)}
             aria-label="Toggle menu"
           >
             <motion.span
-              className="block absolute left-0 w-full h-px"
+              className="block absolute left-2.5 right-2.5 h-px"
               style={{ backgroundColor: menuOpen ? '#222222' : (useWhite ? '#ffffff' : '#222222') }}
               animate={menuOpen ? { rotate: 45, top: '50%' } : { rotate: 0, top: '0%' }}
             />
             <motion.span
-              className="block absolute left-0 w-full h-px top-1/2"
+              className="block absolute left-2.5 right-2.5 h-px top-1/2"
               style={{ backgroundColor: menuOpen ? '#222222' : (useWhite ? '#ffffff' : '#222222') }}
               animate={menuOpen ? { opacity: 0 } : { opacity: 1 }}
             />
             <motion.span
-              className="block absolute left-0 w-full h-px"
+              className="block absolute left-2.5 right-2.5 h-px"
               style={{ backgroundColor: menuOpen ? '#222222' : (useWhite ? '#ffffff' : '#222222') }}
               animate={menuOpen ? { rotate: -45, top: '50%' } : { rotate: 0, top: '100%' }}
             />
@@ -165,7 +165,7 @@ export default function Navigation() {
                 <motion.button
                   key={link.id}
                   onClick={() => scrollTo(link.id)}
-                  className="heading-serif text-xl transition-colors duration-200"
+                  className="heading-serif text-xl transition-colors duration-200 min-h-11 px-3"
                   style={{
                     color: activeSection === link.id ? '#222222' : '#999999',
                   }}

@@ -23,7 +23,7 @@ export default function BusinessSection() {
     if (!headerRef.current) return;
     const ctx = gsap.context(() => {
       gsap.from(headerRef.current!.children, {
-        opacity: 0, y: 40, duration: 0.7, stagger: 0.1, ease: 'power3.out',
+        opacity: 0, y: 40, duration: 0.35, stagger: 0.1, ease: 'power3.out',
         scrollTrigger: { trigger: headerRef.current, start: 'top 85%', toggleActions: 'play none none none' },
       });
     }, headerRef);
@@ -51,7 +51,7 @@ export default function BusinessSection() {
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
-                className="relative pb-3 text-[14px] font-medium transition-colors duration-200"
+                className="relative pb-3 pt-2 min-h-11 text-[14px] font-medium transition-colors duration-200"
                 style={{ color: isActive ? '#222222' : '#999999' }}
                 onMouseEnter={(e) => { if (!isActive) e.currentTarget.style.color = '#555555'; }}
                 onMouseLeave={(e) => { if (!isActive) e.currentTarget.style.color = '#999999'; }}
