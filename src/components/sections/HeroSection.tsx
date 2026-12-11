@@ -6,74 +6,36 @@ import { heroData } from '@/data/content';
 
 export default function HeroSection() {
   return (
-    <section className="relative h-screen overflow-hidden bg-neutral-800" id="hero">
-      {/* Background image — CSS only, no ParallaxImage */}
-      <div className="absolute inset-0">
-        <img
-          width={1600}
-          height={1200}
-          src={IMAGES.hero.soccerField}
-          alt="은평구립축구장"
-          loading="eager"
-          className="w-full h-full object-cover"
-        />
-        {/* Dark overlay */}
-        <div
-          className="absolute inset-0"
-          style={{ background: 'linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,0.65))' }}
-        />
-      </div>
+    <section
+      id="hero"
+      className="relative bg-surface-bg border-b border-surface-border pt-28 pb-14 lg:pt-36 lg:pb-20"
+    >
+      <div className="max-w-[1200px] mx-auto px-6 lg:px-12 grid lg:grid-cols-[1.12fr_.88fr] gap-12 lg:gap-16 items-end">
+        {/* Copy */}
+        <div>
+          <p className="font-mono text-[10px] tracking-[0.2em] uppercase text-brand-muted">
+            {heroData.badge} · Eunpyeong-gu Facility Management
+          </p>
 
-      {/* Content */}
-      <div className="relative z-10 flex flex-col items-center justify-center h-full px-6 lg:px-12 pt-16">
-        <div className="text-center max-w-3xl mx-auto">
-          {/* Label */}
-          <span
-            className="hero-anim inline-block text-[12px] tracking-[0.2em] uppercase text-white/50 mb-6"
-            style={{ animationDelay: '0.2s', fontFamily: 'var(--font-serif)' }}
-          >
-            {heroData.badge}
-          </span>
-
-          {/* Title */}
-          <h1
-            className="hero-anim heading-serif text-[clamp(2.1rem,6.6vw,5.5rem)] leading-[1.08] text-white mb-5"
-            style={{ animationDelay: '0.4s' }}
-          >
+          <h1 className="heading-serif text-[clamp(2.2rem,5.2vw,4.5rem)] leading-[1.12] text-brand mt-6">
             은평구시설관리공단
             <br />
-            <span className="text-white/60">기관변천사</span>
+            <span className="text-brand-muted">기관변천사</span>
           </h1>
 
-          {/* Subtitle */}
-          <p
-            className="hero-anim text-[15px] sm:text-[17px] text-white/60 leading-relaxed max-w-[420px] mx-auto mb-12 whitespace-pre-line"
-            style={{ animationDelay: '0.6s' }}
-          >
+          <p className="text-[16px] text-brand-light leading-[1.85] max-w-[46ch] mt-7 whitespace-pre-line">
             {heroData.subtitle}
           </p>
 
-          {/* Divider */}
-          <div
-            className="hero-anim-scale w-16 h-px bg-white/30 mx-auto mb-12 origin-center"
-            style={{ animationDelay: '0.8s' }}
-          />
-
-          {/* Stats */}
-          <div className="grid grid-cols-2 gap-8 sm:flex sm:flex-wrap sm:justify-center sm:gap-14">
+          {/* Hairline stat row */}
+          <div className="mt-12 pt-6 border-t border-surface-border grid grid-cols-2 sm:grid-cols-4 gap-x-6 gap-y-6">
             {heroData.stats.map((stat, i) => (
-              <div
-                key={i}
-                className="hero-anim text-center"
-                style={{ animationDelay: `${1.0 + i * 0.1}s` }}
-              >
-                <div className="text-3xl sm:text-[2.5rem] font-light text-white tabular-nums leading-none">
+              <div key={i}>
+                <div className="heading-serif text-[2rem] leading-none text-brand tabular-nums">
                   <CountUp end={stat.value} />
-                  <span className="text-base font-normal text-white/40 ml-0.5">
-                    {stat.unit}
-                  </span>
+                  <span className="text-[13px] font-normal text-brand-muted ml-1">{stat.unit}</span>
                 </div>
-                <p className="text-[10px] text-white/40 mt-2 tracking-[0.15em] uppercase">
+                <p className="font-mono text-[10px] text-brand-muted mt-2 tracking-[0.12em]">
                   {stat.label}
                 </p>
               </div>
@@ -81,14 +43,23 @@ export default function HeroSection() {
           </div>
         </div>
 
-        {/* Scroll hint */}
-        <div
-          className="hero-anim-fade absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3"
-          style={{ animationDelay: '1.6s' }}
-        >
-          <span className="text-[10px] tracking-[0.2em] uppercase text-white/30">Scroll</span>
-          <div className="w-px h-10 bg-white/30 scroll-line-anim" />
-        </div>
+        {/* Framed plate */}
+        <figure className="relative">
+          <div className="border border-surface-border bg-white p-2">
+            <img
+              width={1600}
+              height={1200}
+              src={IMAGES.hero.soccerField}
+              alt="은평구립축구장 — 공단이 운영하는 체육시설"
+              loading="eager"
+              className="w-full aspect-[4/3] object-cover"
+            />
+          </div>
+          <figcaption className="flex justify-between gap-4 font-mono text-[10px] text-brand-muted mt-2">
+            <span>은평구립축구장</span>
+            <span>사진 · 공단 공개 이미지</span>
+          </figcaption>
+        </figure>
       </div>
     </section>
   );

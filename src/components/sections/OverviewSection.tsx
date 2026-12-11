@@ -102,8 +102,8 @@ export default function OverviewSection() {
           overlay
           overlayOpacity={0.45}
         >
-          <div className="flex items-center justify-center h-[50vh]">
-            <p className="heading-serif text-[clamp(1.5rem,4vw,2.5rem)] text-white/80 text-center px-6">
+          <div className="flex items-center justify-center h-[50vh] px-6">
+            <p className="heading-serif text-[clamp(1.2rem,3vw,2rem)] text-brand bg-[#faf9f7] border border-[#e0ddd8] text-center px-7 py-5">
               은평구의 일상을 함께하는 20년
             </p>
           </div>
