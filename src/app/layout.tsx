@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import "./globals.css";
 
+export const viewport = { themeColor: "#faf9f7", colorScheme: "light" as const };
+
 const SITE = "https://project-eun.vercel.app";
 
 export const metadata: Metadata = {

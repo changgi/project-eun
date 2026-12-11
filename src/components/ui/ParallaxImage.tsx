@@ -52,6 +52,8 @@ export default function ParallaxImage({
   return (
     <div ref={containerRef} className={`relative overflow-hidden ${className}`}>
       <img
+          width={1600}
+          height={1200}
         ref={imgRef}
         src={src}
         alt={alt}
