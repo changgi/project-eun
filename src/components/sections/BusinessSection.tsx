@@ -93,7 +93,7 @@ export default function BusinessSection() {
                 />
                 {/* Subtle overlay with tab name */}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent flex items-end p-6 lg:p-8">
-                  <h3 className="heading-serif text-xl lg:text-2xl text-white">
+                  <h3 className="heading-serif text-xl lg:text-2xl text-white bg-[#1c1917] inline-block px-4 py-2">
                     {currentTab.label}
                   </h3>
                 </div>
