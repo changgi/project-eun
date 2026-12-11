@@ -84,7 +84,7 @@ export default function LeadersSection() {
                 {/* Period */}
                 <p
                   className="text-[11px] leading-snug"
-                  style={{ color: isCurrent ? 'rgba(255,255,255,0.4)' : '#6b6560' }}
+                  style={{ color: isCurrent ? 'rgba(255,255,255,0.62)' : '#6b6560' }}
                 >
                   {leader.period}
                 </p>
