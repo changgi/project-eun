@@ -62,8 +62,6 @@ export default function OverviewSection() {
               >
                 {/* Background image */}
                 <img
-          width={1600}
-          height={1200}
                   src={cardImages[i]}
                   alt={item.title}
                   loading="lazy"
@@ -74,7 +72,7 @@ export default function OverviewSection() {
                 />
 
                 {/* Gradient overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-black/10 group-hover:from-black/80 transition-colors duration-300" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-black/10 group-hover:from-black/80 transition-all duration-500" />
 
                 {/* Content */}
                 <div className="relative z-10 flex flex-col justify-end h-full p-7 lg:p-9">

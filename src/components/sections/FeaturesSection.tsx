@@ -70,7 +70,7 @@ export default function FeaturesSection() {
           {/* Watermark Number */}
           <div className="absolute right-0 top-1/2 -translate-y-1/2 pointer-events-none select-none">
             <span
-              className="text-[clamp(10rem,25vw,20rem)] font-bold leading-none text-warm-200 transition-colors duration-300"
+              className="text-[clamp(10rem,25vw,20rem)] font-bold leading-none text-warm-200 transition-all duration-500"
               key={activeIndex}
             >
               {currentFeature.num}
@@ -103,7 +103,7 @@ export default function FeaturesSection() {
               {featuresData.map((_, i) => (
                 <div
                   key={i}
-                  className="h-1 transition-[width,background-color] duration-200"
+                  className="h-1 transition-all duration-300"
                   style={{
                     width: i === activeIndex ? '32px' : '8px',
                     backgroundColor: i === activeIndex ? '#222222' : '#e0ddd8',

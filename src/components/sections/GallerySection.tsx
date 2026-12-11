@@ -83,8 +83,6 @@ export default function GallerySection() {
               onClick={() => openLightbox(i)}
             >
               <img
-          width={1600}
-          height={1200}
                 src={item.src}
                 alt={item.alt}
                 loading="lazy"
@@ -97,8 +95,8 @@ export default function GallerySection() {
                 }}
               />
               {/* Hover overlay */}
-              <div className="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-colors duration-300 flex items-end">
-                <div className="p-3 lg:p-4 translate-y-3 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-[opacity,transform] duration-300">
+              <div className="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-all duration-300 flex items-end">
+                <div className="p-3 lg:p-4 translate-y-3 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-300">
                   <span className="text-[12px] font-medium text-white">
                     {item.title}
                   </span>
@@ -132,8 +130,6 @@ export default function GallerySection() {
               transition={{ duration: 0.2 }}
             >
               <img
-          width={1600}
-          height={1200}
                 src={galleryData[lightboxIndex].src}
                 alt={galleryData[lightboxIndex].alt}
                 className="max-w-full max-h-[85vh] object-contain"

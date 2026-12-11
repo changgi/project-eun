@@ -10,8 +10,6 @@ export default function HeroSection() {
       {/* Background image — CSS only, no ParallaxImage */}
       <div className="absolute inset-0">
         <img
-          width={1600}
-          height={1200}
           src={IMAGES.hero.soccerField}
           alt="은평구립축구장"
           loading="eager"

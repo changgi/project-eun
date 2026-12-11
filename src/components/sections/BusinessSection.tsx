@@ -81,8 +81,6 @@ export default function BusinessSection() {
               {/* Left: Image */}
               <div className="relative overflow-hidden aspect-[4/3] lg:aspect-auto">
                 <img
-          width={1600}
-          height={1200}
                   src={tabImages[currentTab.id]}
                   alt={currentTab.label}
                   className="w-full h-full object-cover"
