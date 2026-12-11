@@ -17,7 +17,7 @@ export default function HeroSection() {
             {heroData.badge} · Eunpyeong-gu Facility Management
           </p>
 
-          <h1 className="heading-serif text-[clamp(2.2rem,5.2vw,4.5rem)] leading-[1.12] text-brand mt-6">
+          <h1 className="heading-serif text-[clamp(1.9rem,3.9vw,3.3rem)] leading-[1.18] text-brand mt-6 break-keep">
             은평구시설관리공단
             <br />
             <span className="text-brand-muted">기관변천사</span>
