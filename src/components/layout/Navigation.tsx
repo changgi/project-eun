@@ -115,7 +115,7 @@ export default function Navigation() {
                   {link.label}
                   {/* Active / Hover underline */}
                   <span
-                    className="absolute bottom-0 left-0 right-0 h-px transition-all duration-200 origin-left scale-x-0 group-hover:scale-x-100"
+                    className="absolute bottom-0 left-0 right-0 h-px transition-transform duration-200 origin-left scale-x-0 group-hover:scale-x-100"
                     style={{
                       backgroundColor: useWhite ? '#ffffff' : '#222222',
                       transform: isActive ? 'scaleX(1)' : undefined,
