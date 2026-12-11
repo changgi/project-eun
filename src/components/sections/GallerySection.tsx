@@ -96,13 +96,10 @@ export default function GallerySection() {
                   el.style.minHeight = '100%';
                 }}
               />
-              {/* Hover overlay */}
-              <div className="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-colors duration-300 flex items-end">
-                <div className="p-3 lg:p-4 translate-y-3 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-[opacity,transform] duration-300">
-                  <span className="text-[12px] font-medium text-white">
-                    {item.title}
-                  </span>
-                </div>
+              {/* Caption plate */}
+              <div className="absolute inset-x-0 bottom-0 bg-[#1c1917] px-3 py-2 flex items-center justify-between gap-2 translate-y-1 group-hover:translate-y-0 transition-transform duration-200">
+                <span className="text-[12px] font-medium text-white">{item.title}</span>
+                <span className="font-mono text-[10px] text-[#c9c2b9]">{String(i + 1).padStart(2, '0')}</span>
               </div>
             </div>
           ))}

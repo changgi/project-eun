@@ -73,16 +73,13 @@ export default function OverviewSection() {
                   }}
                 />
 
-                {/* Gradient overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-black/10 group-hover:from-black/80 transition-colors duration-300" />
-
-                {/* Content */}
-                <div className="relative z-10 flex flex-col justify-end h-full p-7 lg:p-9">
-                  <span className="font-mono text-[11px] tracking-[0.16em] text-white/60 mb-3">{String(i + 1).padStart(2, '0')}</span>
+                {/* Ink caption plate — solid so the copy keeps its contrast */}
+                <div className="absolute inset-x-0 bottom-0 z-10 bg-[#1c1917] px-6 py-5 lg:px-7 lg:py-6">
+                  <span className="font-mono text-[11px] tracking-[0.16em] text-[#c9c2b9] block mb-2">{String(i + 1).padStart(2, '0')}</span>
                   <h3 className="text-lg font-medium text-white mb-1.5">
                     {item.title}
                   </h3>
-                  <p className="text-[14px] text-white/70 leading-relaxed max-w-md">
+                  <p className="text-[14px] text-[#d6d0c8] leading-relaxed max-w-md">
                     {item.description}
                   </p>
                 </div>
