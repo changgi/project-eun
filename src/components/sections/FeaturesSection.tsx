@@ -70,7 +70,7 @@ export default function FeaturesSection() {
           {/* Watermark Number */}
           <div className="absolute right-0 top-1/2 -translate-y-1/2 pointer-events-none select-none">
             <span
-              className="text-[clamp(10rem,25vw,20rem)] font-bold leading-none text-warm-200 transition-colors duration-300"
+              className="text-[clamp(10rem,25vw,20rem)] font-bold leading-none text-[#a49c94] transition-colors duration-300"
               key={activeIndex}
             >
               {currentFeature.num}
