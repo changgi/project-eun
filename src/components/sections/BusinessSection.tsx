@@ -52,9 +52,9 @@ export default function BusinessSection() {
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
                 className="relative pb-3 pt-2 min-h-11 text-[14px] font-medium transition-colors duration-200"
-                style={{ color: isActive ? '#222222' : '#999999' }}
+                style={{ color: isActive ? '#222222' : '#6b6560' }}
                 onMouseEnter={(e) => { if (!isActive) e.currentTarget.style.color = '#555555'; }}
-                onMouseLeave={(e) => { if (!isActive) e.currentTarget.style.color = '#999999'; }}
+                onMouseLeave={(e) => { if (!isActive) e.currentTarget.style.color = '#6b6560'; }}
               >
                 {tab.label}
                 <span
