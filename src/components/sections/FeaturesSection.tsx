@@ -103,11 +103,7 @@ export default function FeaturesSection() {
               {featuresData.map((_, i) => (
                 <div
                   key={i}
-<<<<<<< HEAD
-                  className="h-1 transition-[width,background-color] duration-200"
-=======
                   className="h-1 transition-[background-color] duration-200"
->>>>>>> main
                   style={{
                     width: i === activeIndex ? '32px' : '8px',
                     backgroundColor: i === activeIndex ? '#222222' : '#e0ddd8',
