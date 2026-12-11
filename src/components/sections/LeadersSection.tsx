@@ -57,7 +57,7 @@ export default function LeadersSection() {
                 {/* 기수 */}
                 <p
                   className="text-[10px] font-medium tracking-[0.12em] uppercase mb-4"
-                  style={{ color: isCurrent ? 'rgba(255,255,255,0.45)' : '#999999' }}
+                  style={{ color: isCurrent ? 'rgba(255,255,255,0.45)' : '#6b6560' }}
                 >
                   {leader.gen}
                 </p>
@@ -84,7 +84,7 @@ export default function LeadersSection() {
                 {/* Period */}
                 <p
                   className="text-[11px] leading-snug"
-                  style={{ color: isCurrent ? 'rgba(255,255,255,0.4)' : '#999999' }}
+                  style={{ color: isCurrent ? 'rgba(255,255,255,0.4)' : '#6b6560' }}
                 >
                   {leader.period}
                 </p>
