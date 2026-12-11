@@ -48,7 +48,7 @@ export default function Footer() {
               <a
                 key={s.href}
                 href={s.href}
-                className="text-[12.5px] text-white/60 hover:text-white underline-offset-4 hover:underline"
+                className="text-[12.5px] text-white/60 hover:text-white underline-offset-4 hover:underline inline-flex items-center min-h-11 sm:min-h-0"
               >
                 {s.name}
               </a>
