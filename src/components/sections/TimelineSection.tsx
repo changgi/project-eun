@@ -19,7 +19,7 @@ export default function TimelineSection() {
       gsap.from(headerRef.current!.children, {
         opacity: 0,
         y: 40,
-        duration: 0.7,
+        duration: 0.35,
         stagger: 0.1,
         ease: 'power3.out',
         scrollTrigger: {
@@ -100,7 +100,7 @@ export default function TimelineSection() {
                 aria-controls="timeline-panel"
                 tabIndex={isActive ? 0 : -1}
                 onClick={() => setActivePhase(phase.id)}
-                className="relative pb-3 text-[13px] font-medium transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#222222]"
+                className="relative pb-3 pt-2 min-h-11 text-[13px] font-medium transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#222222]"
                 style={{
                   color: isActive ? '#222222' : '#999999',
                 }}

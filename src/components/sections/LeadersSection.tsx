@@ -13,7 +13,7 @@ export default function LeadersSection() {
 
     const ctx = gsap.context(() => {
       gsap.from(headerRef.current!.children, {
-        opacity: 0, y: 40, duration: 0.7, stagger: 0.1, ease: 'power3.out',
+        opacity: 0, y: 40, duration: 0.35, stagger: 0.1, ease: 'power3.out',
         scrollTrigger: { trigger: headerRef.current, start: 'top 85%', toggleActions: 'play none none none' },
       });
 

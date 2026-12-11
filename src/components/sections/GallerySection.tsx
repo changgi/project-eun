@@ -14,7 +14,7 @@ export default function GallerySection() {
     if (!headerRef.current || !gridRef.current) return;
     const ctx = gsap.context(() => {
       gsap.from(headerRef.current!.children, {
-        opacity: 0, y: 40, duration: 0.7, stagger: 0.1, ease: 'power3.out',
+        opacity: 0, y: 40, duration: 0.35, stagger: 0.1, ease: 'power3.out',
         scrollTrigger: { trigger: headerRef.current, start: 'top 85%', toggleActions: 'play none none none' },
       });
       const cards = gridRef.current!.querySelectorAll('.gallery-tile');
@@ -89,7 +89,7 @@ export default function GallerySection() {
                 alt={item.alt}
                 loading="lazy"
                 data-fallback=""
-                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                 onError={(e) => {
                   const el = e.target as HTMLImageElement;
                   el.style.background = '#e8e5e1';

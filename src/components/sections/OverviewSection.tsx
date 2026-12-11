@@ -23,13 +23,13 @@ export default function OverviewSection() {
 
     const ctx = gsap.context(() => {
       gsap.from(headerRef.current!.children, {
-        opacity: 0, y: 40, duration: 0.7, stagger: 0.1, ease: 'power3.out',
+        opacity: 0, y: 40, duration: 0.35, stagger: 0.1, ease: 'power3.out',
         scrollTrigger: { trigger: headerRef.current, start: 'top 85%', toggleActions: 'play none none none' },
       });
 
       const cards = cardsRef.current!.querySelectorAll('.overview-card');
       gsap.from(cards, {
-        opacity: 0, y: 50, duration: 0.8, stagger: 0.12, ease: 'power3.out',
+        opacity: 0, y: 50, duration: 0.4, stagger: 0.12, ease: 'power3.out',
         scrollTrigger: { trigger: cardsRef.current, start: 'top 80%', toggleActions: 'play none none none' },
       });
     }, cardsRef);
@@ -67,7 +67,7 @@ export default function OverviewSection() {
                   src={cardImages[i]}
                   alt={item.title}
                   loading="lazy"
-                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                   onError={(e) => {
                     (e.target as HTMLImageElement).style.background = '#e8e5e1';
                   }}

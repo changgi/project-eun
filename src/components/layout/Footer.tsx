@@ -22,7 +22,7 @@ export default function Footer() {
       gsap.from(brandRef.current!.children, {
         opacity: 0,
         y: 24,
-        duration: 0.7,
+        duration: 0.35,
         stagger: 0.08,
         ease: 'power3.out',
         scrollTrigger: {
