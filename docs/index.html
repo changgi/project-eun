@@ -1389,7 +1389,7 @@ html,body{touch-action:manipulation}
     <div class="foot-suite" aria-label="기록관리 MCP 3종 · 구조 도판" data-en-aria="Records management MCP suite · architecture">
       <span class="k" data-en="Records management suite">기록관리 제품군</span>
       <a href="https://changgi.archives.ai.kr/architecture.html" data-en="Architecture — 3 plates">구조 도판 3장</a>
-      <a href="https://changgi.archives.ai.kr/hub/" data-en="Product hub — 218 items">제품군 허브 · 218점</a>
+      <a href="https://changgi.archives.ai.kr/hub/" data-en="Product hub — 223 items">제품군 허브 · 223점</a>
       <a href="https://archive-tools-web.archives.ai.kr/">archive-tools</a>
       <a href="https://korea-archive-mcp.vercel.app/channels">korea-archive-mcp</a>
       <a href="https://archive-bm-tools-web.archives.ai.kr/">archive-bm-tools</a>
@@ -2880,7 +2880,22 @@ html,body{touch-action:manipulation}
       wd: ["일", "월", "화", "수", "목", "금", "토"][d.getUTCDay()] };
   }
   function kstDate(t){ return t.y + "-" + pad2(t.m) + "-" + pad2(t.d); }
-  function kstStamp(t){ return kstDate(t) + " " + pad2(t.h) + ":" + pad2(t.mi) + " (" + t.wd + ") KST"; }
+  /* 문서 생성 시점의 화면 언어를 따른다 — 영문 화면에서 만든 .doc에 한국어 요일·한국어 폰트명이 남지 않도록 */
+  var KST_WD_EN = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  var KST_WD_KO = ["일", "월", "화", "수", "목", "금", "토"];
+  function docLangEn(){ return document.documentElement.lang === "en"; }
+  function kstStamp(t){
+    var wd = docLangEn() ? KST_WD_EN[KST_WD_KO.indexOf(t.wd)] || t.wd : t.wd;
+    return kstDate(t) + " " + pad2(t.h) + ":" + pad2(t.mi) + " (" + wd + ") KST";
+  }
+  /* 내보내기 문서용 폰트 스택 — 영문 문서에는 영문 폰트만 적는다(한국어 폰트명은 KO 문서 전용) */
+  function docFont(kind){
+    var en = docLangEn();
+    if(kind === "h")  return en ? "'Georgia','Times New Roman',serif" : "'Batang','바탕','Nanum Myeongjo',serif";
+    if(kind === "hm") return en ? "'Georgia',serif" : "'Batang','바탕',serif";
+    if(kind === "bm") return en ? "'Segoe UI','Calibri',sans-serif" : "'Malgun Gothic','맑은 고딕',sans-serif";
+    return en ? "'Segoe UI','Calibri',Arial,sans-serif" : "'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo','Noto Sans KR',sans-serif";
+  }
 
   function tdSt(align, extra){ return 'style="border:0.5pt solid #cfc9c0;padding:2.2pt 4pt;vertical-align:top;font-size:8.5pt;line-height:1.38;mso-line-height-rule:exactly;word-break:keep-all;text-align:' + align + ';' + (extra || "") + '"'; }
   var TH_ST = 'style="border:0.5pt solid #a9a19a;background:#f0ece6;padding:2.5pt 4pt;font-size:8pt;font-weight:bold;text-align:center;vertical-align:middle;color:#1c1917"';
@@ -3043,10 +3058,10 @@ html,body{touch-action:manipulation}
     H.push("<style>");
     H.push("@page WordSection1{size:210mm 297mm;margin:19mm 17mm 18mm 17mm;mso-page-orientation:portrait;mso-header-margin:12mm;mso-paper-source:0}");
     H.push("div.WordSection1{page:WordSection1}");
-    H.push("body{font-family:'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo','Noto Sans KR',sans-serif;font-size:10pt;line-height:1.62;color:#1c1917;margin:0}");
+    H.push("body{font-family:" + docFont("b") + ";font-size:10pt;line-height:1.62;color:#1c1917;margin:0}");
     H.push("p{margin:0 0 6pt}");
-    H.push("h1{font-family:'Batang','바탕','Nanum Myeongjo',serif;font-size:21pt;font-weight:bold;letter-spacing:-1pt;margin:3pt 0 3pt;line-height:1.3}");
-    H.push("h2{font-family:'Batang','바탕',serif;font-size:12pt;font-weight:bold;margin:15pt 0 6pt;padding-bottom:3pt;border-bottom:1pt solid #9a5b3c}");
+    H.push("h1{font-family:" + docFont("h") + ";font-size:21pt;font-weight:bold;letter-spacing:-1pt;margin:3pt 0 3pt;line-height:1.3}");
+    H.push("h2{font-family:" + docFont("hm") + ";font-size:12pt;font-weight:bold;margin:15pt 0 6pt;padding-bottom:3pt;border-bottom:1pt solid #9a5b3c}");
     H.push(".kicker{font-family:Consolas,monospace;font-size:8.5pt;letter-spacing:1pt;color:#9a5b3c;margin:0 0 2pt}");
     H.push(".sub{font-size:9.5pt;color:#57534e;margin:0 0 10pt}");
     H.push(".rule{border-top:1.5pt solid #1c1917;margin:0 0 12pt;height:0;font-size:0;line-height:0}");
@@ -3372,10 +3387,10 @@ html,body{touch-action:manipulation}
     H.push("<style>");
     H.push("@page WordSection1{size:210mm 297mm;margin:19mm 17mm 18mm 17mm;mso-page-orientation:portrait;mso-header-margin:12mm;mso-paper-source:0}");
     H.push("div.WordSection1{page:WordSection1}");
-    H.push("body{font-family:'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo','Noto Sans KR',sans-serif;font-size:10pt;line-height:1.62;color:#1c1917;margin:0}");
+    H.push("body{font-family:" + docFont("b") + ";font-size:10pt;line-height:1.62;color:#1c1917;margin:0}");
     H.push("p{margin:0 0 6pt}");
-    H.push("h1{font-family:'Batang','바탕','Nanum Myeongjo',serif;font-size:21pt;font-weight:bold;letter-spacing:-1pt;margin:3pt 0 3pt;line-height:1.3}");
-    H.push("h2{font-family:'Batang','바탕',serif;font-size:12pt;font-weight:bold;margin:15pt 0 6pt;padding-bottom:3pt;border-bottom:1pt solid #9a5b3c}");
+    H.push("h1{font-family:" + docFont("h") + ";font-size:21pt;font-weight:bold;letter-spacing:-1pt;margin:3pt 0 3pt;line-height:1.3}");
+    H.push("h2{font-family:" + docFont("hm") + ";font-size:12pt;font-weight:bold;margin:15pt 0 6pt;padding-bottom:3pt;border-bottom:1pt solid #9a5b3c}");
     H.push(".kicker{font-family:Consolas,monospace;font-size:8.5pt;letter-spacing:1pt;color:#9a5b3c;margin:0 0 2pt}");
     H.push(".sub{font-size:9.5pt;color:#57534e;margin:0 0 10pt}");
     H.push(".rule{border-top:1.5pt solid #1c1917;margin:0 0 12pt;height:0;font-size:0;line-height:0}");
@@ -3633,10 +3648,10 @@ html,body{touch-action:manipulation}
     H.push("<style>");
     H.push("@page WordSection1{size:210mm 297mm;margin:12mm 14mm 11mm 14mm;mso-page-orientation:portrait;mso-header-margin:8mm;mso-footer-margin:8mm;mso-paper-source:0}");
     H.push("div.WordSection1{page:WordSection1}");
-    H.push("body{font-family:'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo','Noto Sans KR',sans-serif;font-size:8.4pt;line-height:1.42;color:#292524;margin:0}");
+    H.push("body{font-family:" + docFont("b") + ";font-size:8.4pt;line-height:1.42;color:#292524;margin:0}");
     H.push("p{margin:0 0 3.5pt}");
-    H.push("h1{font-family:'Batang','바탕','Nanum Myeongjo',serif;font-size:16.5pt;font-weight:bold;letter-spacing:-.6pt;margin:1pt 0 2pt;line-height:1.25;color:#1c1917}");
-    H.push("h2{font-family:'Batang','바탕',serif;font-size:9.4pt;font-weight:bold;margin:8pt 0 3.5pt;padding-bottom:1.5pt;border-bottom:0.8pt solid #9a5b3c;color:#1c1917}");
+    H.push("h1{font-family:" + docFont("h") + ";font-size:16.5pt;font-weight:bold;letter-spacing:-.6pt;margin:1pt 0 2pt;line-height:1.25;color:#1c1917}");
+    H.push("h2{font-family:" + docFont("hm") + ";font-size:9.4pt;font-weight:bold;margin:8pt 0 3.5pt;padding-bottom:1.5pt;border-bottom:0.8pt solid #9a5b3c;color:#1c1917}");
     H.push(".kicker{font-family:Consolas,monospace;font-size:7.4pt;letter-spacing:.9pt;color:#9a5b3c;margin:0 0 1pt}");
     H.push(".sub{font-size:8pt;color:#57534e;margin:0 0 5pt}");
     H.push(".rule{border-top:1.2pt solid #1c1917;margin:0 0 6pt;height:0;font-size:0;line-height:0}");
@@ -3748,12 +3763,7 @@ html,body{touch-action:manipulation}
     var t = kstNow();
     cmpDocSeq += 1;
     var docNo = "EUN-CMP-" + t.y + "-" + pad2(t.m) + pad2(t.d) + "-" + pad3(cmpDocSeq);
-    var stamp = kstStamp(t);
-    if(lang === "en"){
-      var wdEn = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-      var wdKo = ["일", "월", "화", "수", "목", "금", "토"];
-      stamp = stamp.replace("(" + t.wd + ")", "(" + wdEn[wdKo.indexOf(t.wd)] + ")");
-    }
+    var stamp = kstStamp(t);  /* kstStamp가 화면 언어에 맞는 요일을 낸다 */
     var A = sideOf(cmpA), B = sideOf(cmpB);
     var eA = A.e, eB = B.e;
     var rA = phaseRank(cmpA), rB = phaseRank(cmpB);
@@ -3828,10 +3838,10 @@ html,body{touch-action:manipulation}
     H.push("<style>");
     H.push("@page WordSection1{size:210mm 297mm;margin:19mm 17mm 18mm 17mm;mso-page-orientation:portrait;mso-header-margin:12mm;mso-paper-source:0}");
     H.push("div.WordSection1{page:WordSection1}");
-    H.push("body{font-family:'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo','Noto Sans KR',sans-serif;font-size:10pt;line-height:1.58;color:#1c1917;margin:0}");
+    H.push("body{font-family:" + docFont("b") + ";font-size:10pt;line-height:1.58;color:#1c1917;margin:0}");
     H.push("p{margin:0 0 5pt}");
-    H.push("h1{font-family:'Batang','바탕','Nanum Myeongjo',serif;font-size:20pt;font-weight:bold;letter-spacing:-1pt;margin:3pt 0 3pt;line-height:1.3}");
-    H.push("h2{font-family:'Batang','바탕',serif;font-size:12pt;font-weight:bold;margin:12pt 0 5pt;padding-bottom:3pt;border-bottom:1pt solid #9a5b3c;page-break-after:avoid}");
+    H.push("h1{font-family:" + docFont("h") + ";font-size:20pt;font-weight:bold;letter-spacing:-1pt;margin:3pt 0 3pt;line-height:1.3}");
+    H.push("h2{font-family:" + docFont("hm") + ";font-size:12pt;font-weight:bold;margin:12pt 0 5pt;padding-bottom:3pt;border-bottom:1pt solid #9a5b3c;page-break-after:avoid}");
     H.push(".kicker{font-family:Consolas,monospace;font-size:8.5pt;letter-spacing:1pt;color:#9a5b3c;margin:0 0 2pt}");
     H.push(".sub{font-size:9.5pt;color:#57534e;margin:0 0 10pt}");
     H.push(".rule{border-top:1.5pt solid #1c1917;margin:0 0 12pt;height:0;font-size:0;line-height:0}");
@@ -4718,12 +4728,12 @@ html,body{touch-action:manipulation}
     H.push("<style>");
     H.push("@page WordSection1{size:210mm 297mm;margin:19mm 17mm 18mm 17mm;mso-page-orientation:portrait;mso-header-margin:12mm;mso-paper-source:0}");
     H.push("div.WordSection1{page:WordSection1}");
-    H.push("body{font-family:'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo','Noto Sans KR',sans-serif;font-size:10pt;line-height:1.62;color:#1c1917;margin:0}");
+    H.push("body{font-family:" + docFont("b") + ";font-size:10pt;line-height:1.62;color:#1c1917;margin:0}");
     H.push("p{margin:0 0 6pt}");
-    H.push("h1{font-family:'Batang','바탕','Nanum Myeongjo',serif;font-size:21pt;font-weight:bold;letter-spacing:-1pt;margin:3pt 0 3pt;line-height:1.3}");
-    H.push("h2{font-family:'Batang','바탕',serif;font-size:12pt;font-weight:bold;margin:15pt 0 6pt;padding-bottom:3pt;border-bottom:1pt solid #9a5b3c;page-break-after:avoid}");
-    H.push("h3{font-family:'Batang','바탕',serif;font-size:11pt;font-weight:bold;margin:11pt 0 4pt;page-break-after:avoid}");
-    H.push("h3 .mut{font-family:'Malgun Gothic','맑은 고딕',sans-serif;font-size:8.5pt;font-weight:normal;color:#78716c;letter-spacing:0}");
+    H.push("h1{font-family:" + docFont("h") + ";font-size:21pt;font-weight:bold;letter-spacing:-1pt;margin:3pt 0 3pt;line-height:1.3}");
+    H.push("h2{font-family:" + docFont("hm") + ";font-size:12pt;font-weight:bold;margin:15pt 0 6pt;padding-bottom:3pt;border-bottom:1pt solid #9a5b3c;page-break-after:avoid}");
+    H.push("h3{font-family:" + docFont("hm") + ";font-size:11pt;font-weight:bold;margin:11pt 0 4pt;page-break-after:avoid}");
+    H.push("h3 .mut{font-family:" + docFont("bm") + ";font-size:8.5pt;font-weight:normal;color:#78716c;letter-spacing:0}");
     H.push(".kicker{font-family:Consolas,monospace;font-size:8.5pt;letter-spacing:1pt;color:#9a5b3c;margin:0 0 2pt}");
     H.push(".sub{font-size:9.5pt;color:#57534e;margin:0 0 10pt}");
     H.push(".rule{border-top:1.5pt solid #1c1917;margin:0 0 12pt;height:0;font-size:0;line-height:0}");
