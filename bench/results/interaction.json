@@ -1,0 +1,66 @@
+{
+  "target": "file:///workspace/work/project-eun/docs/index.html",
+  "viewport": "1440×900 · headless Chromium",
+  "metrics": {
+    "search_ms": {
+      "n": 5,
+      "median_ms": 6.1,
+      "min_ms": 1.7,
+      "max_ms": 8.9
+    },
+    "filter_ms": {
+      "n": 3,
+      "median_ms": 6.6,
+      "min_ms": 6.0,
+      "max_ms": 7.8
+    },
+    "export_ms": {
+      "n": 3,
+      "median_ms": 2312.7,
+      "min_ms": 38.9,
+      "max_ms": 2313.7
+    },
+    "load_ms": {
+      "n": 3,
+      "median_ms": 126.7,
+      "min_ms": 119.1,
+      "max_ms": 504.1
+    }
+  },
+  "details": [
+    {
+      "keyword": "주차",
+      "count": "3 / 24건",
+      "ms": 6.1
+    },
+    {
+      "keyword": "수영",
+      "count": "0 / 24건",
+      "ms": 2.7
+    },
+    {
+      "keyword": "인증",
+      "count": "5 / 24건",
+      "ms": 1.7
+    },
+    {
+      "keyword": "이사장",
+      "count": "6 / 24건",
+      "ms": 8.9
+    },
+    {
+      "keyword": "체육",
+      "count": "3 / 24건",
+      "ms": 8.6
+    },
+    {
+      "export": "은평구시설관리공단-연구브리핑-2026-12-14-검색결과-5건.doc"
+    },
+    {
+      "export": "은평구시설관리공단-연구브리핑-2026-12-14-검색결과-5건.doc"
+    },
+    {
+      "export": "은평구시설관리공단-연구브리핑-2026-12-14-검색결과-5건.doc"
+    }
+  ]
+}

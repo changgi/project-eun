@@ -1,5 +1,8 @@
 # 은평구시설관리공단 기관변천사
 
+> **공공기관 담당자의 연혁·기관사 정리: 손으로 3~5일 → 브라우저 한 장.**
+> 연혁 검색 6.1ms · 단계 필터 6.6ms · 인용 3형식 · A4 1장 보고서(.doc) 2.3초 · 회귀 테스트 23/23 통과
+
 주차장·체육시설·공공시설을 관리하던 은평구시설관리공단이 구청사·보건소·하천·공원·박물관까지 맡게 되기까지, **20년의 기관변천사를 스크롤 서사와 타임라인으로 읽는 인터랙티브 웹사이트**입니다. Next.js 16 App Router 위에 GSAP ScrollTrigger와 Framer Motion을 얹었고, 모든 문구·연혁은 정적 데이터 한 곳(`src/data/content.ts`)에서 관리합니다.
 
 | 구분 | 주소 |
@@ -8,8 +11,27 @@
 | 📚 **쇼케이스 · 문서 (GitHub Pages)** | <https://changgi.github.io/project-eun/> |
 | 🧭 프로젝트 문서 | [docs/PROJECT.md](docs/PROJECT.md) |
 | 🛠 기술 문서 | [docs/TECHNICAL.md](docs/TECHNICAL.md) |
+| 📊 실측 | [docs/BENCHMARK.md](docs/BENCHMARK.md) |
+| 🔒 망분리 | [docs/OFFLINE_LOCAL_SLLM.md](docs/OFFLINE_LOCAL_SLLM.md) |
 
 ![첫 화면](docs/assets/hero.jpg)
+
+---
+
+## 10초 요약 — 공공기관 연혁·기관사 정리
+
+기관은 홈페이지·백서·기념사업·감사 대비로 **연혁과 기관사**를 정리해야 합니다. 지금은 담당자가 문서·사진·옛 홈페이지를 뒤져
+연표를 만들고, 보고서 서식을 손으로 맞춥니다. 이 사이트는 그 일을 **브라우저 한 장**으로 바꿉니다(서버·DB 없음).
+
+| 담당자가 하던 일 | Before (손으로) | After (이 페이지) | 다른 기관에도 |
+|---|---|---|---|
+| 연혁 찾기 | 문서·사진 뒤져 연표 작성 | 키워드 검색 **6.1ms** · 5단계 필터 6.6ms | `content.ts` 한 곳에 연혁만 넣으면 그대로 |
+| 근거·출처 달기 | 출처 표기를 손으로 | 인용 1클릭 3형식(KCI · BibTeX · RIS) · `.bib/.ris` 일괄 | 인용 형식 고정, 기관명만 교체 |
+| 보고·결재 | 워드 서식 맞추기(20~30분, 추정) | A4 1장 브리핑`.doc` **2.3초** · 회의록·요약서·패키지 | 부서 서식은 문서 생성기 한 곳에서 수정 |
+
+- **검증** — 회귀 테스트 **23/23 통과**(KO/EN · 내보내기 6종 · 1920/390 넘침 0 · 콘솔 오류 0)
+- **숫자** — [docs/BENCHMARK.md](docs/BENCHMARK.md)에 표본·조건·한계와 함께 적었습니다('Before'는 추정이라고 표시). 검색·분류 모델의 정확도(precision·recall)는 주장하지 않습니다 — 규칙 기반 부분일치 검색이라 그 지표가 의미를 갖지 않습니다
+- **망분리** — 폰트까지 자체 호스팅(CDN 0) · 서버 없음 · 문서 생성도 브라우저 안. 초안이 필요하면 이 PC의 로컬 sLLM(Ollama · vLLM · EXAONE/Gemma · 127.0.0.1)로. [docs/OFFLINE_LOCAL_SLLM.md](docs/OFFLINE_LOCAL_SLLM.md)
 
 ---
 
