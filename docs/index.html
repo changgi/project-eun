@@ -18,6 +18,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="은평구시설관리공단 기관변천사 — 20년 연혁 타임라인">
 <meta property="og:url" content="https://project-eun.archives.ai.kr/">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231c1917'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' fill='%23faf9f7' text-anchor='middle'%3E%EC%9D%80%3C/text%3E%3C/svg%3E">
 <link rel="apple-touch-icon" sizes="180x180" type="image/png" href="./apple-touch-icon.png">
@@ -81,6 +82,11 @@ html,body{touch-action:manipulation}
   .hero h1 span{color:var(--soft);display:block}
   .hero h1 .h1-a{color:var(--ink)}
   .hero .lead{margin-top:18px;font-size:15px;line-height:1.9;color:var(--muted);max-width:26em}
+  .ba{margin-top:22px;border-top:1px solid var(--line);max-width:30em}
+  .ba div{display:grid;grid-template-columns:64px 1fr;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);
+    font-size:13.5px;line-height:1.7;color:var(--muted)}
+  .ba b{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);padding-top:4px}
+  .ba div:last-child b{color:var(--accent)}
   .hero .actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:26px}
   .hero .meta{margin-top:24px;display:flex;flex-wrap:wrap;gap:6px}
   .hero .meta span{font-family:var(--mono);font-size:10.5px;color:var(--muted);border:1px solid var(--line2);border-radius:2px;padding:3px 9px;background:#fff}
@@ -955,6 +961,11 @@ html,body{touch-action:manipulation}
       <p class="eyebrow"><span data-en="Archive · Eunpyeong-gu Facilities">Archive · 은평구시설관리공단</span></p>
       <h1><span class="h1-a" data-en="Eunpyeong-gu Facilities">은평구시설관리공단</span><span data-en="A 20-year institutional history">기관변천사</span></h1>
       <p class="lead" data-en="From car parks and sports centres to the district office, health centre, streams, parks and a museum. Twenty-four records and five phases, read as a scrolling narrative in an interactive site.">주차장과 체육시설을 관리하던 공단이 구청사·보건소·하천·공원·박물관까지 맡게 되기까지. 24건의 연혁과 5단계 변화를 스크롤 서사로 읽는 인터랙티브 웹사이트입니다.</p>
+      <div class="ba" aria-label="수작업과 자동의 차이">
+        <div><b data-en="Before">전</b><span data-en="Compiling 20 years of institutional history by hand — digging through records, photos and old web pages.">기관 연혁·기관사를 손으로 정리 — 문서·사진·옛 홈페이지를 뒤져 연표를 만든다</span></div>
+        <div><b data-en="After">후</b><span data-en="24 records searchable in 6.1 ms, five phases, three citation formats, and an A4 one-page brief produced in the browser.">연혁 24건 검색 6.1ms · 5단계 · 인용 3형식 · A4 1장 브리핑(.doc)까지 브라우저에서</span></div>
+        <div><b data-en="Your agency">우리 기관</b><span data-en="Replace content.ts with your own records — no code change, same features.">`content.ts` 한 곳만 바꾸면 다른 기관·다른 연혁으로 같은 기능, 코드 수정 없음</span></div>
+      </div>
       <div class="actions">
         <a class="cta" href="https://project-eun.vercel.app" target="_blank" rel="noopener"><span data-en="Open the site ↗">사이트 열기 ↗</span></a>
         <a class="cta ghost" href="https://github.com/changgi/project-eun" target="_blank" rel="noopener"><span data-en="View source">소스 보기</span></a>
@@ -1368,6 +1379,55 @@ html,body{touch-action:manipulation}
           <tr><td style="padding:9px 12px;border-top:1px solid var(--line);color:var(--ink)" data-en="Images">이미지</td><td style="padding:9px 12px;border-top:1px solid var(--line)" data-en="10 facility photographs (corporation public images)">시설 사진 10장 (공단 공개 이미지)</td><td style="padding:9px 12px;border-top:1px solid var(--line)" class="mono">src/data/images.ts</td></tr>
         </tbody>
       </table>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="bench">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="sec-no" data-en="08 / Measured">08 / 실측</p>
+        <h2 data-en="Measured — sample, condition and limit">실측 — 표본·조건·한계를 붙인 숫자</h2>
+        <p data-en="Measured on 2026-12-14 in headless Chromium 1440×900 against this page, plus the repository's own 23-check regression test. Scripts and raw JSON are committed.">2026-12-14 · 이 페이지를 headless Chromium(1440×900)으로 열어 잰 값과 저장소의 회귀 테스트 23검사 결과입니다. 측정 스크립트와 원자료 JSON을 함께 두었습니다.</p>
+      </div>
+    </div>
+    <div style="overflow-x:auto;border:1px solid var(--line);background:#fff">
+      <table style="width:100%;border-collapse:collapse;font-size:12.5px;min-width:680px">
+        <thead><tr style="background:var(--paper2)">
+          <th style="text-align:left;padding:9px 12px;font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--soft);font-weight:500" data-en="Item">항목</th>
+          <th style="text-align:left;padding:9px 12px;font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--soft);font-weight:500" data-en="Sample · condition">표본 · 측정 조건</th>
+          <th style="text-align:left;padding:9px 12px;font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--soft);font-weight:500" data-en="Measured">측정값</th>
+          <th style="text-align:left;padding:9px 12px;font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--soft);font-weight:500" data-en="Before → After">Before → After</th>
+          <th style="text-align:left;padding:9px 12px;font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--soft);font-weight:500" data-en="Limit">한계</th>
+        </tr></thead>
+        <tbody>
+          <tr><td style="padding:9px 12px;border-top:1px solid var(--line);color:var(--ink)" data-en="Regression test">회귀 테스트</td><td style="padding:9px 12px;border-top:1px solid var(--line)" data-en="23 checks · KO/EN · exports · overflow">23검사 · KO/EN · 내보내기 · 넘침</td><td style="padding:9px 12px;border-top:1px solid var(--line)"><b data-en="23 / 23 passed">23 / 23 통과</b></td><td style="padding:9px 12px;border-top:1px solid var(--line)" data-en="Manual check per language → 1 run">언어 2벌 수동 점검 → 1회 실행</td><td style="padding:9px 12px;border-top:1px solid var(--line)" data-en="Same browser and machine">같은 브라우저·같은 머신 조건</td></tr>
+          <tr><td style="padding:9px 12px;border-top:1px solid var(--line);color:var(--ink)" data-en="Search response">검색 응답</td><td style="padding:9px 12px;border-top:1px solid var(--line)" data-en="5 keywords · 24 records">키워드 5개 · 연혁 24건</td><td style="padding:9px 12px;border-top:1px solid var(--line)"><b>6.1ms</b> (1.7~8.9ms)</td><td style="padding:9px 12px;border-top:1px solid var(--line)" data-en="Scroll the timeline → type">연표를 눈으로 찾기 → 타이핑</td><td style="padding:9px 12px;border-top:1px solid var(--line)" data-en="Searches the 24 records only — facility names are not indexed">연혁 24건만 검색 — 시설명은 색인 밖('수영' 0건)</td></tr>
+          <tr><td style="padding:9px 12px;border-top:1px solid var(--line);color:var(--ink)" data-en="Phase filter">단계 필터</td><td style="padding:9px 12px;border-top:1px solid var(--line)" data-en="3 chips">단계 칩 3개</td><td style="padding:9px 12px;border-top:1px solid var(--line)"><b>6.6ms</b></td><td style="padding:9px 12px;border-top:1px solid var(--line)" data-en="Manual re-sort → one click">손으로 다시 나누기 → 1클릭</td><td style="padding:9px 12px;border-top:1px solid var(--line)" data-en="Small data — timing is layout, not database">자료가 작아 이 시간은 조판 시간</td></tr>
+          <tr><td style="padding:9px 12px;border-top:1px solid var(--line);color:var(--ink)" data-en="A4 one-page brief (.doc)">A4 1장 브리핑(.doc)</td><td style="padding:9px 12px;border-top:1px solid var(--line)" data-en="3 runs · in-browser generation">3회 · 브라우저 안 생성</td><td style="padding:9px 12px;border-top:1px solid var(--line)"><b data-en="2.3 s">2.3초</b> <span data-en="(range 0.04–2.3 s)">(편차 0.04~2.3초)</span></td><td style="padding:9px 12px;border-top:1px solid var(--line)" data-en="Word formatting by hand → one click">워드 서식 손작업 → 1클릭</td><td style="padding:9px 12px;border-top:1px solid var(--line)" data-en="First run includes download plumbing; median is pessimistic">회차 편차 큼 — 중앙값은 보수적</td></tr>
+          <tr><td style="padding:9px 12px;border-top:1px solid var(--line);color:var(--ink)" data-en="First screen load">첫 화면 로드</td><td style="padding:9px 12px;border-top:1px solid var(--line)" data-en="3 runs · local file · 348KB HTML">3회 · 로컬 파일 · HTML 348KB</td><td style="padding:9px 12px;border-top:1px solid var(--line)"><b>126.7ms</b></td><td style="padding:9px 12px;border-top:1px solid var(--line)">—</td><td style="padding:9px 12px;border-top:1px solid var(--line)" data-en="Fonts now self-hosted; no CDN round trip">폰트 자체 호스팅 — CDN 왕복 없음</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top:14px;font-size:12.5px;color:var(--soft);line-height:1.8" data-en="'Before' effort is an estimate, not a measurement. Measured values carry their sample and condition in the table. No accuracy claim is made: search is a rule-based substring filter, so precision and recall would only echo the implementation. Full table: docs/BENCHMARK.md">'Before'의 수작업 시간은 측정값이 아니라 추정입니다. 측정값은 표본·조건과 함께 적었습니다. 검색은 규칙 기반 부분일치라 모델 정확도(precision·recall)는 주장하지 않습니다 — 전체 표는 <span class="mono">docs/BENCHMARK.md</span>.</p>
+  </div>
+</section>
+
+<section class="block" id="offline">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <p class="sec-no" data-en="09 / Air-gapped">09 / 망분리</p>
+        <h2 data-en="Works in a closed network">폐쇄망에서도 같은 화면</h2>
+        <p data-en="The showcase is a static page with self-hosted fonts and no backend. Copy the docs folder into the internal web server and it runs unchanged. Drafts and summaries can use a local sLLM on 127.0.0.1.">쇼케이스는 폰트까지 자체 호스팅하는 정적 페이지입니다. <span class="mono">docs/</span> 폴터를 내부 웹서버에 그대로 올리면 되고, 연혁 초안·요약이 필요하면 이 PC의 로컬 sLLM(127.0.0.1)으로 돌립니다.</p>
+      </div>
+    </div>
+    <div class="stack">
+      <div class="tech"><p class="k" data-en="Source">원본</p><b data-en="Never leaves">나가지 않음</b><span data-en="No backend, no analytics, no upload">백엔드·분석·업로드 없음</span></div>
+      <div class="tech"><p class="k" data-en="Fonts">폰트</p><b data-en="Self-hosted">자체 호스팅</b><span data-en="2 woff2 · 1.9MB · no CDN">woff2 2종 · 1.9MB · CDN 0</span></div>
+      <div class="tech"><p class="k" data-en="Drafts">초안·요약</p><b data-en="Local sLLM">로컬 sLLM</b><span data-en="Ollama · vLLM · 127.0.0.1">Ollama · vLLM · 127.0.0.1</span></div>
+      <div class="tech"><p class="k" data-en="Judgement">판단</p><b data-en="People decide">사람이 판단</b><span data-en="Records and dates are copied, not generated">연혁·날짜는 옮겨 적고, 생성하지 않음</span></div>
     </div>
   </div>
 </section>

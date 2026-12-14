@@ -1,5 +1,9 @@
-/* 자체 호스팅 — 외부 CDN 요청 0. 원본: Google Fonts / Pretendard (SIL OFL 1.1) */
+/* 자체 호스팅 — 외부 CDN 요청 0. 원본: Google Fonts / Pretendard (SIL OFL 1.1)
+ * 폐쇄망 반입 시 이 폴더만 있으면 같은 화면이 나온다. 라이선스 전문은 OFL.txt.
+ * Noto Serif KR은 가변(wght 100–900) 파일을 그대로 두었다 — 새 문구를 넣어도 글자가 빠지지 않는다.
+ */
 @font-face{font-family:"Pretendard Variable";font-style:normal;font-weight:100 900;font-display:swap;src:url("pretendard-var.woff2") format("woff2")}
 @font-face{font-family:"Noto Serif KR";font-style:normal;font-weight:100 900;font-display:swap;src:url("noto-serif-kr-var.woff2") format("woff2")}
 
 @font-face{font-family:"Pretendard";font-style:normal;font-weight:100 900;font-display:swap;src:url("pretendard-var.woff2") format("woff2")}
+@font-face{font-family:"Noto Serif CJK KR";font-style:normal;font-weight:100 900;font-display:swap;src:url("noto-serif-kr-var.woff2") format("woff2")}
