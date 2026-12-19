@@ -113,6 +113,19 @@ Node 20 이상을 권장합니다. 환경변수는 필요하지 않습니다(완
 
 ---
 
+## 🚦 게이트 (자기시험 · 문서 수치)
+
+```bash
+python3 tests/test_security.py               # 보안 회귀 시험 8개 (표준 라이브러리만 — CI 에서 그대로 실행)
+python3 scripts/gate_selftest.py             # 게이트 자기시험 — 결함을 넣어 실제로 멈추는지(4케이스)
+python3 scripts/verify_doc_sync.py --gate    # 문서–코드 수치 동기화 — 지난 값이 현재 주장으로 남으면 실패
+```
+
+`scripts/gate_selftest.json` 이 `python3 tests/test_security.py`(docs/index.html 의 HTML 이스케이프 · ?q= 연계 링크 인코딩 · ?q= 제어문자/120자 정리)를 결함 주입 대상으로 삼는다(esc() 이스케이프 제거 · encodeURIComponent 제거 · 120자 제한 제거).
+문서 수치는 `scripts/doc_sync_facts.json`(연혁 24건 · 5단계 · 시설 사진 10장)을 저장소 실물과 대조한다.
+
+---
+
 ## 콘텐츠 수정
 
 연혁·문구·인사 정보는 전부 `src/data/content.ts`에 있습니다.
