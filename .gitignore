@@ -36,6 +36,9 @@ yarn-error.log*
 # vercel
 .vercel
 
+# verify 산출물
+.verify/
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
