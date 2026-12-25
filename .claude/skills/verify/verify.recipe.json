@@ -1,0 +1,71 @@
+{
+  "schema": "verify-recipe.v1",
+  "project": "project-eun",
+  "stack": "nextjs",
+  "build": [
+    "npm ci --no-audit --no-fund",
+    "npm run build"
+  ],
+  "launch": {
+    "command": "npm run start",
+    "port": 3000,
+    "health_url": "http://127.0.0.1:3000/",
+    "ready_timeout_s": 60
+  },
+  "checks": [
+    {
+      "name": "home-200",
+      "command": "curl -s -o /dev/null -w \"%{http_code}\" http://127.0.0.1:3000/",
+      "expect": {
+        "exit_code": 0,
+        "contains": "200"
+      }
+    },
+    {
+      "name": "home-title",
+      "command": "curl -s http://127.0.0.1:3000/ | grep -o \"은평구시설관리공단\" | head -1",
+      "expect": {
+        "exit_code": 0,
+        "contains": "은평구시설관리공단"
+      }
+    },
+    {
+      "name": "security-regression",
+      "command": "python3 tests/test_security.py",
+      "expect": {
+        "exit_code": 0,
+        "contains": "OK"
+      }
+    },
+    {
+      "name": "gate-selftest",
+      "command": "python3 scripts/gate_selftest.py",
+      "expect": {
+        "exit_code": 0,
+        "contains": "실패 0"
+      }
+    },
+    {
+      "name": "doc-sync",
+      "command": "python3 scripts/verify_doc_sync.py --gate",
+      "expect": {
+        "exit_code": 0,
+        "contains": "판정: 통과"
+      }
+    },
+    {
+      "name": "showcase-regression",
+      "command": "python3 tests/func_test.py",
+      "expect": {
+        "exit_code": 0,
+        "contains": "23 / 23 passed"
+      }
+    }
+  ],
+  "budgets": {
+    "ready_ms": 5000,
+    "ci_p90_minutes": 5
+  },
+  "timeout_s": 900,
+  "skip_policy": "fail"
+}
